@@ -44,7 +44,7 @@ def time_plan(deck):
 def render_script(deck, target, introduction):
     text = [f"# {introduction}", "", "**展示人：程文博**。" + time_plan(deck)]
     if target.parent.name == "briefing":
-        text += ["", "彩排时打开本机工作台首页，准备一个可写入的下载目录。第 5 页在工作台提出价格问题，核对研究条件；再打开同条件的归档成稿，点价格引用、读原表并下载 PDF。回到第 6 页讲解两种框架的工具收据。"]
+        text += ["", "彩排时打开本机工作台首页，准备一个可写入的下载目录。第 5 页在工作台提出价格问题，核对研究条件；再打开同条件的归档成稿，点价格引用、读原表并下载 PDF。回到第 6 页，说明模型查询怎样对应到返回结果，以及简报出现缺项后如何排查。"]
     elapsed = 0
     for idx, slide in enumerate(deck["slides"], 1):
         start, elapsed = elapsed, elapsed + slide["seconds"]
@@ -63,7 +63,7 @@ def render_outline(deck):
     for i, slide in enumerate(deck["slides"], 1):
         purpose = slide["summary"]
         lines.append(f"| {i} | {slide['title']} | {slide['seconds']} 秒 | {purpose} |")
-    lines.extend(["", "范围收缩见第 2 页，资料库和范围确认见第 3、4 页。第 5 页用于操作，第 6–8 页说明框架与实现，第 9 页对照验证，第 10 页说明协作，第 11 页列出下一次试验。",
+    lines.extend(["", "第 2 页说明收窄到光伏后想做的系统，第 3、4 页讲行业调研与资料复用。第 5 页现场确认范围并核对出处，第 6–8 页结合取数、缺项和写作路径讲架构借鉴，第 9 页对照验证，第 10 页说明协作，第 11 页列出下一次试验。",
         "", "[DeepSeek Harness 工具往返图](media/deepseek-harness-mcp.svg) · [Pi CLI 事件图](media/pi-cli-events.svg) · [项目双路径图](media/report-runtime.svg)", "", "[逐页讲稿](讲稿.md) · [组内彩排稿](../briefing/中期汇报完整讲稿.md) · [设计报告](../report/report.md) · [运行材料](../evidence/README.md)"])
     (PPT / "中期PPT框架.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
