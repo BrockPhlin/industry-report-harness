@@ -27,7 +27,7 @@
           "y": 197,
           "w": 1140,
           "h": 90,
-          "size": 58,
+          "size": 53,
           "color": "#003F88",
           "bold": false,
           "font": "title"
@@ -39,7 +39,7 @@
           "y": 350,
           "w": 1100,
           "h": 56,
-          "size": 35,
+          "size": 32,
           "color": "#003F88",
           "bold": false
         },
@@ -48,9 +48,9 @@
           "text": "面向光伏产业研究员的报告生成工作台",
           "x": 75,
           "y": 447,
-          "w": 1100,
+          "w": 675,
           "h": 55,
-          "size": 32,
+          "size": 29,
           "color": "#003F88",
           "bold": true
         },
@@ -59,9 +59,9 @@
           "text": "第 11 组组长：程文博",
           "x": 75,
           "y": 511,
-          "w": 1100,
+          "w": 675,
           "h": 41,
-          "size": 27,
+          "size": 25,
           "color": "#233042",
           "bold": false
         },
@@ -70,9 +70,9 @@
           "text": "组员：田亦洁、李佳雨、许子萌、崔大元、郭润航",
           "x": 75,
           "y": 557,
-          "w": 1120,
+          "w": 675,
           "h": 41,
-          "size": 27,
+          "size": 25,
           "color": "#233042",
           "bold": false
         },
@@ -81,137 +81,176 @@
           "text": "展示人：程文博",
           "x": 75,
           "y": 604,
-          "w": 1100,
+          "w": 675,
           "h": 42,
-          "size": 27,
+          "size": 25,
           "color": "#233042",
+          "bold": false
+        },
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/workbench-start.png",
+          "x": 750,
+          "y": 432,
+          "w": 455,
+          "h": 164
+        },
+        {
+          "type": "text",
+          "text": "工作台首页　·　提问、选择资料、打开已有成稿",
+          "x": 750,
+          "y": 606,
+          "w": 460,
+          "h": 46,
+          "size": 18,
+          "color": "#52647C",
           "bold": false
         }
       ],
-      "speech": "老师、同学们好，我是程文博。我们小组做了一个给光伏产业研究员用的工作台。今天我会现场演示，研究员提一个问题以后，系统怎样查资料、写草稿，又怎样让人核对。",
+      "speech": "老师、同学们好，我是第十一组的程文博。右下角是我们做的光伏研究工作台。今天我用一个组件价格问题，给大家看它怎么查资料、写草稿，以及研究员怎么核对。",
       "cue": "介绍工作台和使用者后翻页。",
       "sources": [],
       "summary": "介绍本组开发的光伏产业研究工作台。",
-      "notes": "老师、同学们好，我是程文博。我们小组做了一个给光伏产业研究员用的工作台。今天我会现场演示，研究员提一个问题以后，系统怎样查资料、写草稿，又怎样让人核对。\n\n操作提示　介绍工作台和使用者后翻页。\n\n核对材料\n"
+      "notes": "老师、同学们好，我是第十一组的程文博。右下角是我们做的光伏研究工作台。今天我用一个组件价格问题，给大家看它怎么查资料、写草稿，以及研究员怎么核对。\n\n操作提示　介绍工作台和使用者后翻页。\n\n核对材料\n"
     },
     {
       "id": "scope",
       "section": "听取老师的建议，我们把研究范围收窄到光伏产业",
       "title": "听取老师的建议，我们把研究范围收窄到光伏产业",
-      "subtitle": "开题时设想覆盖多个行业。中期先选定一种使用场景：光伏产业研究员要更新一份分析报告。",
+      "subtitle": "开题想覆盖多个行业。老师建议我们先挑一个做深，我们选了光伏研究员每年都会遇到的一件事。",
       "seconds": 30,
       "items": [
         {
           "type": "text",
-          "text": "我们希望做一个光伏研究员可以反复使用的工作台",
+          "text": "今年的年报出来了，去年的研究怎样接着做？",
           "x": 65,
-          "y": 173,
+          "y": 156,
           "w": 1150,
-          "h": 65,
-          "size": 37,
+          "h": 55,
+          "size": 32,
           "color": "#003F88",
           "bold": true
         },
         {
           "type": "text",
-          "text": "今年查过的资料，明年更新报告时还能接着用。",
+          "text": "我们希望研究员打开上次的成果，知道当时用了哪张表，再围绕这次的问题补资料。",
           "x": 65,
-          "y": 255,
+          "y": 223,
           "w": 1145,
-          "h": 58,
-          "size": 30,
+          "h": 48,
+          "size": 23,
           "color": "#233042",
           "bold": false
         },
         {
           "type": "box",
           "x": 65,
-          "y": 363,
+          "y": 304,
+          "w": 570,
+          "h": 244,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "研究员在工作台里做什么",
+          "x": 84,
+          "y": 323,
+          "w": 530,
+          "h": 38,
+          "size": 25,
+          "color": "#003F88",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": "提问　明确组件或电站、地区和年份。\n起草　按已经确认的范围取数、按章起草。\n复核　点正文出处号查原表，确认后导出。",
+          "x": 84,
+          "y": 383,
+          "w": 535,
+          "h": 145,
+          "size": 22,
+          "color": "#233042",
+          "bold": false
+        },
+        {
+          "type": "text",
+          "text": "为什么光伏适合先做？",
+          "x": 673,
+          "y": 323,
+          "w": 525,
+          "h": 37,
+          "size": 25,
+          "color": "#003F88",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": "同一种组件在连续三年的公开调查里都有记录，老师也可以按同一张表复核。",
+          "x": 673,
+          "y": 378,
+          "w": 515,
+          "h": 70,
+          "size": 22,
+          "color": "#233042",
+          "bold": false
+        },
+        {
+          "type": "text",
+          "text": "年度典型价（元/W）",
+          "x": 673,
+          "y": 462,
+          "w": 515,
+          "h": 30,
+          "size": 19,
+          "color": "#52647C",
+          "bold": false
+        },
+        {
+          "type": "text",
+          "text": "2023 年 1.00　 ／　2024 年 0.70　 ／　2025 年 0.69",
+          "x": 673,
+          "y": 501,
+          "w": 535,
+          "h": 40,
+          "size": 21,
+          "color": "#003F88",
+          "bold": true
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 585,
           "w": 1150,
-          "h": 2,
-          "fill": "#CBD9E8"
+          "h": 62,
+          "fill": "#ECF3FA"
         },
         {
           "type": "text",
-          "text": "研究开始前",
-          "x": 65,
-          "y": 407,
-          "w": 345,
-          "h": 40,
-          "size": 25,
+          "text": "中期先跑通一次完整研究。以后更新同类报告时，我们希望系统还能主动找回以前的稿子。",
+          "x": 79,
+          "y": 601,
+          "w": 1118,
+          "h": 43,
+          "size": 21,
           "color": "#003F88",
           "bold": true
-        },
-        {
-          "type": "text",
-          "text": "研究员提出问题，和系统商量要看哪种产品、哪几年。",
-          "x": 65,
-          "y": 452,
-          "w": 345,
-          "h": 79,
-          "size": 23,
-          "color": "#233042",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "写作过程中",
-          "x": 455,
-          "y": 407,
-          "w": 345,
-          "h": 40,
-          "size": 25,
-          "color": "#003F88",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": "系统按题目查资料，把可核对的数字和出处一起带进草稿。",
-          "x": 455,
-          "y": 452,
-          "w": 345,
-          "h": 79,
-          "size": 23,
-          "color": "#233042",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "下一次更新时",
-          "x": 847,
-          "y": 407,
-          "w": 345,
-          "h": 40,
-          "size": 25,
-          "color": "#003F88",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": "研究员可以沿用查过的资料，再核对新发布的数据。",
-          "x": 847,
-          "y": 452,
-          "w": 345,
-          "h": 79,
-          "size": 23,
-          "color": "#233042",
-          "bold": false
         }
       ],
-      "speech": "上次开题，老师问我们，具体要帮哪个行业的人做什么。我们把范围收到了光伏。想象一位研究员，去年写过组件价格，今年拿到新年表，又要从头翻资料。我们想做一个他能一直用的工作台：先聊清这次要研究什么，再让系统接着已有资料往下查、按章起草。研究员能回到原表检查数字，明年更新时，这次查过的资料也还在。要做到这点，我们先去看行业里的人到底怎么统计。",
-      "cue": "先讲研究员第二年更新报告的情景，再翻到实际调研的三类来源。",
+      "speech": "假设我去年写过一份组件价格报告，今年年报出来了，我要更新它。哪些资料还能用？今年的数字去哪里找？这就是我们收窄选题以后想解决的问题。光伏有连续几年的公开年报，我们可以拿原表一项项检验系统。我们想让研究员提问题、定范围，把查资料和按章起草交给工作台，最后自己核对。先看我们为它找了哪些材料。",
+      "cue": "指右侧三年典型价。讲清愿景后翻到三份年度调查。",
       "sources": [
         "docs/code-guide.md",
-        "code/examples/module-price-scope.json"
+        "code/examples/module-price-scope.json",
+        "presentations/02-midterm/evidence/module-prices/report.md"
       ],
-      "summary": "把“收缩到光伏”落到一个使用者、一项重复发生的工作和一个产品目标。",
-      "notes": "上次开题，老师问我们，具体要帮哪个行业的人做什么。我们把范围收到了光伏。想象一位研究员，去年写过组件价格，今年拿到新年表，又要从头翻资料。我们想做一个他能一直用的工作台：先聊清这次要研究什么，再让系统接着已有资料往下查、按章起草。研究员能回到原表检查数字，明年更新时，这次查过的资料也还在。要做到这点，我们先去看行业里的人到底怎么统计。\n\n操作提示　先讲研究员第二年更新报告的情景，再翻到实际调研的三类来源。\n\n核对材料\ndocs/code-guide.md\ncode/examples/module-price-scope.json"
+      "summary": "以研究员更新组件价格报告的工作说明选光伏的理由与产品目标。",
+      "notes": "假设我去年写过一份组件价格报告，今年年报出来了，我要更新它。哪些资料还能用？今年的数字去哪里找？这就是我们收窄选题以后想解决的问题。光伏有连续几年的公开年报，我们可以拿原表一项项检验系统。我们想让研究员提问题、定范围，把查资料和按章起草交给工作台，最后自己核对。先看我们为它找了哪些材料。\n\n操作提示　指右侧三年典型价。讲清愿景后翻到三份年度调查。\n\n核对材料\ndocs/code-guide.md\ncode/examples/module-price-scope.json\npresentations/02-midterm/evidence/module-prices/report.md"
     },
     {
       "id": "library",
       "section": "选定光伏后，我们先查清每种资料能回答什么",
       "title": "选定光伏后，我们先查清每种资料能回答什么",
-      "subtitle": "调研从三个常见问题入手：工厂生产了多少组件、电网新增了多少装机、组件每瓦卖多少钱。",
+      "subtitle": "产量看制造端，装机看电网，组件价格回到年度调查的价格表。三个来源统计的是三件不同的事。",
       "seconds": 36,
       "items": [
         {
@@ -221,7 +260,7 @@
           "y": 164,
           "w": 500,
           "h": 40,
-          "size": 25,
+          "size": 23,
           "color": "#003F88",
           "bold": true
         },
@@ -232,7 +271,7 @@
           "y": 209,
           "w": 500,
           "h": 79,
-          "size": 23,
+          "size": 21,
           "color": "#233042",
           "bold": false
         },
@@ -243,7 +282,7 @@
           "y": 303,
           "w": 500,
           "h": 40,
-          "size": 25,
+          "size": 23,
           "color": "#003F88",
           "bold": true
         },
@@ -254,7 +293,7 @@
           "y": 348,
           "w": 500,
           "h": 79,
-          "size": 23,
+          "size": 21,
           "color": "#233042",
           "bold": false
         },
@@ -265,7 +304,7 @@
           "y": 442,
           "w": 500,
           "h": 40,
-          "size": 25,
+          "size": 23,
           "color": "#003F88",
           "bold": true
         },
@@ -276,7 +315,7 @@
           "y": 487,
           "w": 500,
           "h": 79,
-          "size": 23,
+          "size": 21,
           "color": "#233042",
           "bold": false
         },
@@ -295,7 +334,7 @@
           "y": 454,
           "w": 138,
           "h": 40,
-          "size": 22,
+          "size": 20,
           "bold": true,
           "color": "#003F88"
         },
@@ -314,7 +353,7 @@
           "y": 454,
           "w": 138,
           "h": 40,
-          "size": 22,
+          "size": 20,
           "bold": true,
           "color": "#003F88"
         },
@@ -333,18 +372,18 @@
           "y": 454,
           "w": 138,
           "h": 40,
-          "size": 22,
+          "size": 20,
           "bold": true,
           "color": "#003F88"
         },
         {
           "type": "text",
-          "text": "资料来源　IEA PVPS《中国光伏应用年度调查》封面",
+          "text": "IEA PVPS 中国年度调查。2024 年看表 6，2025 年看表 7。",
           "x": 602,
           "y": 525,
           "w": 606,
           "h": 55,
-          "size": 20,
+          "size": 18,
           "color": "#52647C"
         },
         {
@@ -357,12 +396,12 @@
         },
         {
           "type": "text",
-          "text": "调研资料目录：6 份光伏行业报告，另有 2 份跨行业报告供参考图表和章节写法。",
+          "text": "已整理 6 份光伏报告目录、2 份跨行业写作参考。年表给出年度价格；研究月度行情还要另找月度资料。",
           "x": 82,
           "y": 605,
           "w": 1115,
           "h": 42,
-          "size": 24,
+          "size": 20,
           "color": "#003F88",
           "bold": true
         }
@@ -385,159 +424,128 @@
     },
     {
       "id": "library-reuse",
-      "section": "做下一次研究时，上次查到的资料还能用",
-      "title": "做下一次研究时，上次查到的资料还能用",
-      "subtitle": "资料库从调研材料起步。每次研究从已接入的来源取数，成功取得的新材料可以留给以后的任务。",
-      "seconds": 40,
+      "section": "一条价格怎么存下来，下一份报告还能查得到？",
+      "title": "一条价格怎么存下来，下一份报告还能查得到？",
+      "subtitle": "举个实际例子：同一份年报可以当阅读材料。找到具体的表、列和单位以后，里面的数字也能成为事实依据。",
+      "seconds": 32,
       "items": [
         {
-          "type": "box",
-          "x": 65,
-          "y": 169,
-          "w": 485,
-          "h": 353,
-          "fill": "#ECF3FA"
-        },
-        {
           "type": "text",
-          "text": "一条实际入库的价格记录",
-          "x": 87,
-          "y": 192,
-          "w": 442,
+          "text": "原件　｜　2024 年中国年度调查",
+          "x": 65,
+          "y": 158,
+          "w": 572,
           "h": 40,
-          "size": 27,
+          "size": 25,
           "color": "#003F88",
           "bold": true
         },
         {
-          "type": "text",
-          "text": "0.70 元/W",
-          "x": 87,
-          "y": 252,
-          "w": 445,
-          "h": 75,
-          "size": 52,
-          "color": "#003F88",
-          "bold": true
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/pvps-2024-table6.png",
+          "x": 65,
+          "y": 215,
+          "w": 580,
+          "h": 149
         },
         {
           "type": "text",
-          "text": "2024 年 · 中国标准晶硅组件 · 典型价",
-          "x": 87,
-          "y": 343,
-          "w": 446,
-          "h": 65,
-          "size": 23,
+          "text": "表 6 的最后一列是典型价。同一行另外两列分别为最低 0.62 和最高 0.98 元/W。",
+          "x": 65,
+          "y": 388,
+          "w": 566,
+          "h": 105,
+          "size": 22,
           "color": "#233042",
           "bold": false
         },
         {
           "type": "text",
-          "text": "IEA PVPS 中国年度调查\n印刷页 11，表 6（PDF 第 13 页）",
-          "x": 87,
-          "y": 417,
-          "w": 448,
-          "h": 90,
-          "size": 23,
-          "color": "#233042",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "新查到一份资料",
-          "x": 592,
-          "y": 167,
-          "w": 610,
-          "h": 38,
-          "size": 26,
+          "text": "成稿里的 E5　｜　这次用到的记录",
+          "x": 678,
+          "y": 158,
+          "w": 540,
+          "h": 40,
+          "size": 25,
           "color": "#003F88",
           "bold": true
         },
         {
-          "type": "text",
-          "text": "保存发布方、原文位置、取数日期和可核对的值。",
-          "x": 592,
-          "y": 211,
-          "w": 610,
-          "h": 76,
-          "size": 23,
-          "color": "#233042",
-          "bold": false
+          "type": "table",
+          "rows": [
+            [
+              "记录项",
+              "实际内容"
+            ],
+            [
+              "地区、产品",
+              "中国 · 标准晶硅组件"
+            ],
+            [
+              "年份、指标",
+              "2024 · 典型价 0.70 元/W"
+            ],
+            [
+              "原表位置",
+              "PDF 第 13 页／印刷页 11，表 6"
+            ],
+            [
+              "原件指纹（节选）",
+              "7eb8ca73b827…"
+            ]
+          ],
+          "widths": [
+            0.38,
+            0.62
+          ],
+          "x": 678,
+          "y": 215,
+          "w": 538,
+          "h": 280,
+          "size": 19
         },
         {
           "type": "text",
-          "text": "下次查到同一份",
-          "x": 592,
-          "y": 292,
-          "w": 610,
-          "h": 38,
-          "size": 26,
+          "text": "读取同一原件时复用记录；来源更新时保留旧版。",
+          "x": 65,
+          "y": 523,
+          "w": 1147,
+          "h": 42,
+          "size": 22,
           "color": "#003F88",
           "bold": true
-        },
-        {
-          "type": "text",
-          "text": "原文相同就复用记录，避免重复入库。",
-          "x": 592,
-          "y": 336,
-          "w": 610,
-          "h": 76,
-          "size": 23,
-          "color": "#233042",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "来源更新了",
-          "x": 592,
-          "y": 417,
-          "w": 610,
-          "h": 38,
-          "size": 26,
-          "color": "#003F88",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": "保留旧版，按来源规则核验新版。已出报告仍能回查当时的证据。",
-          "x": 592,
-          "y": 461,
-          "w": 610,
-          "h": 76,
-          "size": 23,
-          "color": "#233042",
-          "bold": false
         },
         {
           "type": "box",
           "x": 65,
-          "y": 564,
+          "y": 585,
           "w": 1150,
-          "h": 70,
+          "h": 62,
           "fill": "#ECF3FA"
         },
         {
           "type": "text",
-          "text": "写一章时只取符合本次范围的记录。正文里的 E5 可以带读者回到上面的价格原表。",
-          "x": 82,
-          "y": 581,
-          "w": 1115,
-          "h": 42,
-          "size": 24,
+          "text": "下一份报告按自己的年份和指标取资料；这一份报告里的 E5 始终指向它用过的那一版。",
+          "x": 79,
+          "y": 601,
+          "w": 1118,
+          "h": 43,
+          "size": 21,
           "color": "#003F88",
           "bold": true
         }
       ],
-      "speech": "拿二〇二四年的组件典型价举例。系统按任务从已接入的来源取数，把每瓦七毛和年份、单位、原表页码一起存下来。下一位同学要做三年比较，仍可使用这条记录，再补其他年份。遇到重复的资料就复用；来源有新版时分别保存，需要重新核对的价格表先留待核验。已经交出去的报告保留当时的出处。这样，资料库能随着一次次研究慢慢积累。接下来我就用这个价格问题走一遍。",
-      "cue": "先读左侧原表记录，再沿右侧三种情况说明新增、复用与版本核对。",
+      "speech": "看左边的原表。它的顺序是最低、最高、典型，所以每瓦七毛在最右边。右边是系统留下的资料：哪一年的数、单位是什么、来自哪一页，还存了能辨认文件版本的指纹。这一稿把它编成 E5。再做同题，可以复用同一份原件；来源有更新，就分别留版，旧报告仍能回到当时的证据。资料就是这样一点点攒下来的。",
+      "cue": "指原表最右列和证据记录，说明 E5 是这份成稿内的编号。",
       "sources": [
         "docs/code-guide.md",
         "code/report_app/solar_data.py",
         "code/report_app/module_prices.py",
-        "presentations/02-midterm/evidence/module-prices/evidence.json"
+        "presentations/02-midterm/evidence/module-prices/evidence.json",
+        "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13"
       ],
-      "summary": "说明首批材料、按题取数、重复复用及保留原版本如何支持下一次研究。",
-      "notes": "拿二〇二四年的组件典型价举例。系统按任务从已接入的来源取数，把每瓦七毛和年份、单位、原表页码一起存下来。下一位同学要做三年比较，仍可使用这条记录，再补其他年份。遇到重复的资料就复用；来源有新版时分别保存，需要重新核对的价格表先留待核验。已经交出去的报告保留当时的出处。这样，资料库能随着一次次研究慢慢积累。接下来我就用这个价格问题走一遍。\n\n操作提示　先读左侧原表记录，再沿右侧三种情况说明新增、复用与版本核对。\n\n核对材料\ndocs/code-guide.md\ncode/report_app/solar_data.py\ncode/report_app/module_prices.py\npresentations/02-midterm/evidence/module-prices/evidence.json"
+      "summary": "将带有真实读数的原表与本次成稿的证据记录放在一起，说明资料如何留存复用。",
+      "notes": "看左边的原表。它的顺序是最低、最高、典型，所以每瓦七毛在最右边。右边是系统留下的资料：哪一年的数、单位是什么、来自哪一页，还存了能辨认文件版本的指纹。这一稿把它编成 E5。再做同题，可以复用同一份原件；来源有更新，就分别留版，旧报告仍能回到当时的证据。资料就是这样一点点攒下来的。\n\n操作提示　指原表最右列和证据记录，说明 E5 是这份成稿内的编号。\n\n核对材料\ndocs/code-guide.md\ncode/report_app/solar_data.py\ncode/report_app/module_prices.py\npresentations/02-midterm/evidence/module-prices/evidence.json\nhttps://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13"
     },
     {
       "id": "demo",
@@ -553,7 +561,7 @@
           "y": 155,
           "w": 558,
           "h": 43,
-          "size": 27,
+          "size": 25,
           "color": "#003F88",
           "bold": true
         },
@@ -564,7 +572,7 @@
           "y": 155,
           "w": 550,
           "h": 43,
-          "size": 27,
+          "size": 25,
           "color": "#003F88",
           "bold": true
         },
@@ -586,23 +594,23 @@
         },
         {
           "type": "text",
-          "text": "确认产品、地区、年份、资料范围和篇幅。",
+          "text": "两轮对话后确认：只看中国标准晶硅组件，比较 2023—2025 年的三档年度价格。",
           "x": 65,
           "y": 515,
           "w": 552,
           "h": 59,
-          "size": 22,
+          "size": 20,
           "color": "#233042",
           "bold": false
         },
         {
           "type": "text",
-          "text": "2 章，12 条证据。E5 是 2024 年典型价。",
+          "text": "成稿 2 章。12 条证据中，9 条是价格记录，3 条是年报摘记。点 E5 看 2024 年典型价。",
           "x": 661,
           "y": 515,
           "w": 550,
           "h": 59,
-          "size": 22,
+          "size": 20,
           "color": "#233042",
           "bold": false
         },
@@ -621,13 +629,13 @@
           "y": 596,
           "w": 1115,
           "h": 50,
-          "size": 24,
+          "size": 22,
           "color": "#003F88",
           "bold": true
         }
       ],
-      "speech": "我先问：“这几年，中国光伏组件变便宜了吗？”便宜指的是每瓦组件，还是建一座电站的成本？我们借鉴 chat-demo，让研究员可以接着上一句话 把问题说清楚。这里我确认，看中国标准晶硅组件，二〇二三到二〇二五年，按元每瓦比较。接下来我切到之前用同样条件生成的报告。请大家看二〇二四年这一行，典型价是七毛。我点它的出处号 E5，就能回到表六，看看有没有读错列。研究员核对以后可以导出 PDF。刚才这个编号方便人看原表。接下来看看后台，模型发起一次查询以后，程序怎么知道返回的数对应哪一次提问。",
-      "cue": "彩排先打开首页与 #sample-price 两个标签。0–25 秒提出问题，25–40 秒核对条件并确认，40–75 秒切换到同条件归档、点 2024 典型价看原表、指出没有月度行情，75–90 秒打开 PDF 并切回第 6 页。若讨论接口超时，明示改用已保存的会话，不将回放称为现场生成。",
+      "speech": "我先问：“这几年，中国光伏组件变便宜了吗？”这里借鉴了 chat-demo 的多轮对话。比如，便宜指一块组件的价格，还是装一套电站的成本？研究员可以继续补一句。我把范围定成中国标准晶硅组件，二〇二三到二〇二五年，按每瓦价格比较，然后确认。现在我打开之前按同样条件生成的报告。请看二〇二四年这一行，典型价是七毛。点旁边的 E5，可以看到原表的页码和表号。打开发布方原文，最右边正好是七毛。确认后就可以导出 PDF。大家刚看的是一次自定义研究，我们再看看系统里还有哪种任务。",
+      "cue": "先在首页提问和确认范围，再打开同条件的归档成稿（#sample-price）。第 40 秒左右切到 E5，核对表 6 的典型价；第 75 秒打开导出 PDF，回第 6 页看两条写作路径。",
       "sources": [
         "https://github.com/deepseek-ai/chat-demo",
         "code/report_app/research.py",
@@ -638,410 +646,14 @@
         "presentations/02-midterm/evidence/module-prices/session.json"
       ],
       "summary": "借鉴 chat-demo 的多轮对话，演示本组的范围确认和 E5 原表核对。",
-      "notes": "我先问：“这几年，中国光伏组件变便宜了吗？”便宜指的是每瓦组件，还是建一座电站的成本？我们借鉴 chat-demo，让研究员可以接着上一句话 把问题说清楚。这里我确认，看中国标准晶硅组件，二〇二三到二〇二五年，按元每瓦比较。接下来我切到之前用同样条件生成的报告。请大家看二〇二四年这一行，典型价是七毛。我点它的出处号 E5，就能回到表六，看看有没有读错列。研究员核对以后可以导出 PDF。刚才这个编号方便人看原表。接下来看看后台，模型发起一次查询以后，程序怎么知道返回的数对应哪一次提问。\n\n操作提示　彩排先打开首页与 #sample-price 两个标签。0–25 秒提出问题，25–40 秒核对条件并确认，40–75 秒切换到同条件归档、点 2024 典型价看原表、指出没有月度行情，75–90 秒打开 PDF 并切回第 6 页。若讨论接口超时，明示改用已保存的会话，不将回放称为现场生成。\n\n核对材料\nhttps://github.com/deepseek-ai/chat-demo\ncode/report_app/research.py\ncode/examples/module-price-scope.json\npresentations/02-midterm/evidence/module-prices/report.md\npresentations/02-midterm/evidence/module-prices/report.pdf\npresentations/02-midterm/evidence/module-prices/evidence.json\npresentations/02-midterm/evidence/module-prices/session.json"
-    },
-    {
-      "id": "dsh-mcp",
-      "section": "模型查了什么，怎样把结果交回给它？",
-      "title": "模型查了什么，怎样把结果交回给它？",
-      "subtitle": "固定简报会分别保存模型主动查到的结果和程序补查的结果。这样可以回看一个数是在哪一步找到的。",
-      "seconds": 35,
-      "items": [
-        {
-          "type": "diagram",
-          "name": "deepseek-harness-mcp",
-          "caption": "本组取数与 DeepSeek Harness 工具回传的对应关系",
-          "view": [
-            60,
-            155,
-            1160,
-            494
-          ],
-          "parts": [
-            {
-              "type": "text",
-              "text": "本组固定简报怎样查一项指标",
-              "x": 65,
-              "y": 158,
-              "w": 1145,
-              "h": 47,
-              "size": 27,
-              "color": "#003F88",
-              "bold": true
-            },
-            {
-              "type": "node",
-              "heading": "模型提出查询",
-              "body": "要查 2024 年全国光伏新增装机。",
-              "x": 65,
-              "y": 211,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#ECF3FA"
-            },
-            {
-              "type": "arrow",
-              "points": [
-                [
-                  419,
-                  266
-                ],
-                [
-                  456,
-                  266
-                ]
-              ]
-            },
-            {
-              "type": "node",
-              "heading": "工具按原编号返回",
-              "body": "初查命中随调用号交回模型。",
-              "x": 460,
-              "y": 211,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#ECF3FA"
-            },
-            {
-              "type": "arrow",
-              "points": [
-                [
-                  814,
-                  266
-                ],
-                [
-                  851,
-                  266
-                ]
-              ]
-            },
-            {
-              "type": "node",
-              "heading": "程序另列补查结果",
-              "body": "写这一章时可以区分两批证据。",
-              "x": 855,
-              "y": 211,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#ECF3FA"
-            },
-            {
-              "type": "text",
-              "text": "借鉴 DeepSeek Harness：用真实 SDK 和 MCP 工具、模拟模型验证了一次往返",
-              "x": 65,
-              "y": 352,
-              "w": 1150,
-              "h": 44,
-              "size": 25,
-              "color": "#003F88",
-              "bold": true
-            },
-            {
-              "type": "node",
-              "heading": "请求",
-              "body": "查询装机，调用号 toolu_pv。",
-              "x": 65,
-              "y": 404,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#FFFFFF"
-            },
-            {
-              "type": "arrow",
-              "points": [
-                [
-                  419,
-                  459
-                ],
-                [
-                  456,
-                  459
-                ]
-              ]
-            },
-            {
-              "type": "node",
-              "heading": "检索原始记录",
-              "body": "能源局：2.78 亿千瓦，附原文位置。",
-              "x": 460,
-              "y": 404,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#FFFFFF"
-            },
-            {
-              "type": "arrow",
-              "points": [
-                [
-                  814,
-                  459
-                ],
-                [
-                  851,
-                  459
-                ]
-              ]
-            },
-            {
-              "type": "node",
-              "heading": "下一轮收到结果",
-              "body": "返回值带着同一个 toolu_pv。",
-              "x": 855,
-              "y": 404,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#FFFFFF"
-            },
-            {
-              "type": "box",
-              "x": 65,
-              "y": 564,
-              "w": 1150,
-              "h": 70,
-              "fill": "#ECF3FA"
-            },
-            {
-              "type": "text",
-              "text": "调用编号把工具结果对回那一次查询；正文出处号 E5 带研究员回到价格原表。",
-              "x": 82,
-              "y": 581,
-              "w": 1115,
-              "h": 42,
-              "size": 24,
-              "color": "#003F88",
-              "bold": true
-            }
-          ]
-        }
-      ],
-      "speech": "固定简报里，模型可能先问装机、又要写产量。程序怎么把答案还给正确的那次提问？我们参考了 DeepSeek Harness 的做法，每次工具请求都带一个调用编号，结果按原号返回。用模拟模型接真实工具时，我们看到能源局的二点七八亿千瓦带着原号回到了下一轮。本组的 Python 流程保留这个对应关系，并把程序另行补到的数单列出来。",
-      "cue": "先沿上排讲本组固定简报。下排是独立 SDK 实验的原始回传，可用日志核对 toolu_pv。",
-      "sources": [
-        "presentations/02-midterm/evidence/deepseek-harness.json",
-        "tools/midterm/dsh_probe.py",
-        "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts#L126-L177",
-        "code/report_app/pv_model.py"
-      ],
-      "summary": "用装机查询说明本组如何借鉴 DeepSeek Harness 的调用编号，区分模型初查和程序补查。",
-      "notes": "固定简报里，模型可能先问装机、又要写产量。程序怎么把答案还给正确的那次提问？我们参考了 DeepSeek Harness 的做法，每次工具请求都带一个调用编号，结果按原号返回。用模拟模型接真实工具时，我们看到能源局的二点七八亿千瓦带着原号回到了下一轮。本组的 Python 流程保留这个对应关系，并把程序另行补到的数单列出来。\n\n操作提示　先沿上排讲本组固定简报。下排是独立 SDK 实验的原始回传，可用日志核对 toolu_pv。\n\n核对材料\npresentations/02-midterm/evidence/deepseek-harness.json\ntools/midterm/dsh_probe.py\nhttps://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts#L126-L177\ncode/report_app/pv_model.py"
-    },
-    {
-      "id": "pi-cli",
-      "section": "简报里少了一项，怎样查清漏在哪一步？",
-      "title": "简报里少了一项，怎样查清漏在哪一步？",
-      "subtitle": "我们参考 Pi CLI 记录工具开始和结束的方式，让本组的固定简报把初查、补查和写稿分开记录。",
-      "seconds": 35,
-      "items": [
-        {
-          "type": "diagram",
-          "name": "pi-cli-events",
-          "caption": "本组缺项补查与 Pi CLI 工具事件的对应关系",
-          "view": [
-            60,
-            155,
-            1160,
-            494
-          ],
-          "parts": [
-            {
-              "type": "text",
-              "text": "本组固定简报怎样处理缺少的装机资料",
-              "x": 65,
-              "y": 158,
-              "w": 1145,
-              "h": 47,
-              "size": 27,
-              "color": "#003F88",
-              "bold": true
-            },
-            {
-              "type": "node",
-              "heading": "先查本章所需指标",
-              "body": "检查返回结果，发现缺少装机。",
-              "x": 65,
-              "y": 211,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#ECF3FA"
-            },
-            {
-              "type": "arrow",
-              "points": [
-                [
-                  419,
-                  266
-                ],
-                [
-                  456,
-                  266
-                ]
-              ]
-            },
-            {
-              "type": "node",
-              "heading": "只补查缺少的项",
-              "body": "在同一批资料里再找一次，记录是否命中。",
-              "x": 460,
-              "y": 211,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#ECF3FA"
-            },
-            {
-              "type": "arrow",
-              "points": [
-                [
-                  814,
-                  266
-                ],
-                [
-                  851,
-                  266
-                ]
-              ]
-            },
-            {
-              "type": "node",
-              "heading": "带着结果写稿",
-              "body": "仍缺依据就标“待核实”，保留可核查的指标。",
-              "x": 855,
-              "y": 211,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#ECF3FA"
-            },
-            {
-              "type": "text",
-              "text": "借鉴 Pi CLI：用真实 CLI 和工具扩展、模拟模型核对执行记录",
-              "x": 65,
-              "y": 352,
-              "w": 1150,
-              "h": 44,
-              "size": 25,
-              "color": "#003F88",
-              "bold": true
-            },
-            {
-              "type": "node",
-              "heading": "工具开始",
-              "body": "扩展调用本组 Python 检索工具。",
-              "x": 65,
-              "y": 404,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#FFFFFF"
-            },
-            {
-              "type": "arrow",
-              "points": [
-                [
-                  419,
-                  459
-                ],
-                [
-                  456,
-                  459
-                ]
-              ]
-            },
-            {
-              "type": "node",
-              "heading": "工具结束",
-              "body": "执行记录里能查到返回的值。",
-              "x": 460,
-              "y": 404,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#FFFFFF"
-            },
-            {
-              "type": "arrow",
-              "points": [
-                [
-                  814,
-                  459
-                ],
-                [
-                  851,
-                  459
-                ]
-              ]
-            },
-            {
-              "type": "node",
-              "heading": "下一轮模型请求",
-              "body": "有来源时，能看到能源局装机数据已传回。",
-              "x": 855,
-              "y": 404,
-              "w": 354,
-              "h": 111,
-              "title_size": 25,
-              "body_size": 21,
-              "fill": "#FFFFFF"
-            },
-            {
-              "type": "box",
-              "x": 65,
-              "y": 564,
-              "w": 1150,
-              "h": 70,
-              "fill": "#ECF3FA"
-            },
-            {
-              "type": "text",
-              "text": "看到空栏时，组员可以沿记录找到具体原因，再决定补材料还是改程序。",
-              "x": 82,
-              "y": 581,
-              "w": 1115,
-              "h": 42,
-              "size": 24,
-              "color": "#003F88",
-              "bold": true
-            }
-          ]
-        }
-      ],
-      "speech": "如果最后的装机栏是空的，光看成稿，分不清是工具没跑，还是找过也没有。Pi CLI 给了我们一个思路：把工具开始、结束和返回结果按顺序记下来。我们用真实的 Pi 扩展调用现有查询，核对过这些事件。在自己的简报里，我们按初查、补查、写稿来记。拿掉能源局资料，沿记录就能看到补查跑过，最后仍缺装机依据，所以成稿写待核实。",
-      "cue": "上排看本组怎样找出缺项，下排看独立 Pi 实验的工具事件。第 9 页有删源后生成的 PDF。",
-      "sources": [
-        "presentations/02-midterm/evidence/pi-cli.json",
-        "tools/midterm/pi_evidence.mjs",
-        "tools/midterm/pi_probe.py",
-        "https://github.com/earendil-works/pi/blob/v1.6.0/packages/agent/src/agent-loop.ts#L268-L308",
-        "https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/json.md",
-        "code/report_app/pv_agent.py"
-      ],
-      "summary": "用缺装机资料的例子说明怎样借鉴 Pi 的工具事件，定位补查是否执行及是否命中。",
-      "notes": "如果最后的装机栏是空的，光看成稿，分不清是工具没跑，还是找过也没有。Pi CLI 给了我们一个思路：把工具开始、结束和返回结果按顺序记下来。我们用真实的 Pi 扩展调用现有查询，核对过这些事件。在自己的简报里，我们按初查、补查、写稿来记。拿掉能源局资料，沿记录就能看到补查跑过，最后仍缺装机依据，所以成稿写待核实。\n\n操作提示　上排看本组怎样找出缺项，下排看独立 Pi 实验的工具事件。第 9 页有删源后生成的 PDF。\n\n核对材料\npresentations/02-midterm/evidence/pi-cli.json\ntools/midterm/pi_evidence.mjs\ntools/midterm/pi_probe.py\nhttps://github.com/earendil-works/pi/blob/v1.6.0/packages/agent/src/agent-loop.ts#L268-L308\nhttps://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/json.md\ncode/report_app/pv_agent.py"
+      "notes": "我先问：“这几年，中国光伏组件变便宜了吗？”这里借鉴了 chat-demo 的多轮对话。比如，便宜指一块组件的价格，还是装一套电站的成本？研究员可以继续补一句。我把范围定成中国标准晶硅组件，二〇二三到二〇二五年，按每瓦价格比较，然后确认。现在我打开之前按同样条件生成的报告。请看二〇二四年这一行，典型价是七毛。点旁边的 E5，可以看到原表的页码和表号。打开发布方原文，最右边正好是七毛。确认后就可以导出 PDF。大家刚看的是一次自定义研究，我们再看看系统里还有哪种任务。\n\n操作提示　先在首页提问和确认范围，再打开同条件的归档成稿（#sample-price）。第 40 秒左右切到 E5，核对表 6 的典型价；第 75 秒打开导出 PDF，回第 6 页看两条写作路径。\n\n核对材料\nhttps://github.com/deepseek-ai/chat-demo\ncode/report_app/research.py\ncode/examples/module-price-scope.json\npresentations/02-midterm/evidence/module-prices/report.md\npresentations/02-midterm/evidence/module-prices/report.pdf\npresentations/02-midterm/evidence/module-prices/evidence.json\npresentations/02-midterm/evidence/module-prices/session.json"
     },
     {
       "id": "runtime",
       "section": "系统架构",
       "title": "固定简报按缺项补查，自定义研究按题找资料",
-      "subtitle": "日常生成由本组 Python 程序负责。DeepSeek Harness 和 Pi 分别用于独立的工具接入实验。",
-      "seconds": 40,
+      "subtitle": "组件价格比较可以自己定题、选来源；固定简报按同一套指标反复生成。两条路径最后都由研究员核对。",
+      "seconds": 37,
       "items": [
         {
           "type": "diagram",
@@ -1061,7 +673,7 @@
               "y": 156,
               "w": 247,
               "h": 40,
-              "size": 25,
+              "size": 23,
               "color": "#003F88",
               "bold": true
             },
@@ -1072,7 +684,7 @@
               "y": 156,
               "w": 458,
               "h": 40,
-              "size": 25,
+              "size": 23,
               "color": "#003F88",
               "bold": true
             },
@@ -1083,7 +695,7 @@
               "y": 156,
               "w": 369,
               "h": 40,
-              "size": 25,
+              "size": 23,
               "color": "#003F88",
               "bold": true
             },
@@ -1095,8 +707,8 @@
               "y": 211,
               "w": 254,
               "h": 132,
-              "title_size": 26,
-              "body_size": 21,
+              "title_size": 24,
+              "body_size": 20,
               "fill": "#ECF3FA"
             },
             {
@@ -1107,8 +719,8 @@
               "y": 211,
               "w": 445,
               "h": 132,
-              "title_size": 26,
-              "body_size": 22,
+              "title_size": 24,
+              "body_size": 21,
               "fill": "#ECF3FA"
             },
             {
@@ -1119,8 +731,8 @@
               "y": 211,
               "w": 348,
               "h": 132,
-              "title_size": 25,
-              "body_size": 22,
+              "title_size": 23,
+              "body_size": 21,
               "fill": "#ECF3FA"
             },
             {
@@ -1157,8 +769,8 @@
               "y": 369,
               "w": 254,
               "h": 132,
-              "title_size": 26,
-              "body_size": 21,
+              "title_size": 24,
+              "body_size": 20,
               "fill": "#FFFFFF"
             },
             {
@@ -1169,8 +781,8 @@
               "y": 369,
               "w": 445,
               "h": 132,
-              "title_size": 26,
-              "body_size": 21,
+              "title_size": 24,
+              "body_size": 20,
               "fill": "#FFFFFF"
             },
             {
@@ -1181,8 +793,8 @@
               "y": 369,
               "w": 348,
               "h": 132,
-              "title_size": 25,
-              "body_size": 21,
+              "title_size": 23,
+              "body_size": 20,
               "fill": "#FFFFFF"
             },
             {
@@ -1244,20 +856,20 @@
             {
               "type": "node",
               "heading": "两条路径都要经过人工核对",
-              "body": "核对正文、出处和待核实项  →  确认定稿  →  保留 Markdown 与 PDF",
+              "body": "核对正文、出处和待核实项，再导出 Markdown 或 PDF。恢复实验中，已完成的第一章直接保留。",
               "x": 65,
               "y": 550,
               "w": 1150,
               "h": 88,
-              "title_size": 26,
-              "body_size": 23,
+              "title_size": 24,
+              "body_size": 22,
               "fill": "#ECF3FA"
             }
           ]
         }
       ],
-      "speech": "把刚才的功能放回整个工作台看，系统里有两条写作路径。价格研究走下排。研究员确认范围，Python 程序按提纲组织本次证据，模型按章写，正文保留引用。上排是我们做缺项实验的固定简报，用 LangGraph 逐章检查。查不到，只在同一批资料里补查一次，还找不到就标待核实。最后都由人核对并确认。",
-      "cue": "从上排按“固定任务—工具—按章检查”讲，然后沿下排讲联网与 SQLite。两排最后指向共同的人工核对。E8 中已完成首章在恢复时被跳过。",
+      "speech": "刚才的价格题走下排。题目和年份由人定，系统按范围找原表，GLM 根据每一章拿到的证据写草稿。上排是固定简报，它每次都要写制造、价格和装机，用 LangGraph 检查各章有没有缺项。两种任务都要经人确认才导出。比如固定简报写完第一章后中断，我们用保存的记录恢复过一次，第一章可以保留，从下一章继续。下面看查资料这一步是怎么实现的。",
+      "cue": "先指下排自定义价格题，再看上排固定装机栏。最后指到已完成章节可以保留。",
       "sources": [
         "code/report_app/pv_agent.py",
         "code/report_app/pv_checkpoint.py",
@@ -1267,7 +879,319 @@
         "presentations/02-midterm/evidence/glm-resume.json"
       ],
       "summary": "比较固定/实时简报和自定义联网路径的证据来源、编排、核对、恢复和导出。",
-      "notes": "把刚才的功能放回整个工作台看，系统里有两条写作路径。价格研究走下排。研究员确认范围，Python 程序按提纲组织本次证据，模型按章写，正文保留引用。上排是我们做缺项实验的固定简报，用 LangGraph 逐章检查。查不到，只在同一批资料里补查一次，还找不到就标待核实。最后都由人核对并确认。\n\n操作提示　从上排按“固定任务—工具—按章检查”讲，然后沿下排讲联网与 SQLite。两排最后指向共同的人工核对。E8 中已完成首章在恢复时被跳过。\n\n核对材料\ncode/report_app/pv_agent.py\ncode/report_app/pv_checkpoint.py\ncode/report_app/long_report.py\ncode/report_app/research.py\ncode/report_app/writing_references.py\npresentations/02-midterm/evidence/glm-resume.json"
+      "notes": "刚才的价格题走下排。题目和年份由人定，系统按范围找原表，GLM 根据每一章拿到的证据写草稿。上排是固定简报，它每次都要写制造、价格和装机，用 LangGraph 检查各章有没有缺项。两种任务都要经人确认才导出。比如固定简报写完第一章后中断，我们用保存的记录恢复过一次，第一章可以保留，从下一章继续。下面看查资料这一步是怎么实现的。\n\n操作提示　先指下排自定义价格题，再看上排固定装机栏。最后指到已完成章节可以保留。\n\n核对材料\ncode/report_app/pv_agent.py\ncode/report_app/pv_checkpoint.py\ncode/report_app/long_report.py\ncode/report_app/research.py\ncode/report_app/writing_references.py\npresentations/02-midterm/evidence/glm-resume.json"
+    },
+    {
+      "id": "dsh-mcp",
+      "section": "模型要查装机，这个数怎样回到刚才那次查询？",
+      "title": "模型要查装机，这个数怎样回到刚才那次查询？",
+      "subtitle": "我们借鉴 DeepSeek Harness 的工具回传方式。写固定简报时，模型自己查到的数和程序后来补到的数分开交给模型。",
+      "seconds": 32,
+      "items": [
+        {
+          "type": "diagram",
+          "name": "deepseek-harness-mcp",
+          "caption": "本组取数与 DeepSeek Harness 工具回传的对应关系",
+          "view": [
+            60,
+            155,
+            1160,
+            494
+          ],
+          "parts": [
+            {
+              "type": "text",
+              "text": "DeepSeek Harness 接入实验　·　真实 SDK / MCP 工具，模型回复由本机模拟",
+              "x": 65,
+              "y": 157,
+              "w": 1150,
+              "h": 40,
+              "size": 23,
+              "color": "#003F88",
+              "bold": true
+            },
+            {
+              "type": "node",
+              "heading": "模型发出请求",
+              "body": "查 2024 年全国光伏新增装机\n调用编号　toolu_pv",
+              "x": 65,
+              "y": 212,
+              "w": 345,
+              "h": 120,
+              "title_size": 23,
+              "body_size": 20,
+              "fill": "#ECF3FA"
+            },
+            {
+              "type": "arrow",
+              "points": [
+                [
+                  410,
+                  274
+                ],
+                [
+                  463,
+                  274
+                ]
+              ]
+            },
+            {
+              "type": "node",
+              "heading": "工具查到原文",
+              "body": "国家能源局　2.78 亿千瓦\n定位到“光伏发电建设和运行情况”",
+              "x": 467,
+              "y": 212,
+              "w": 345,
+              "h": 120,
+              "title_size": 23,
+              "body_size": 20,
+              "fill": "#ECF3FA"
+            },
+            {
+              "type": "arrow",
+              "points": [
+                [
+                  812,
+                  274
+                ],
+                [
+                  865,
+                  274
+                ]
+              ]
+            },
+            {
+              "type": "node",
+              "heading": "下一轮拿到这条结果",
+              "body": "tool_result 附原来的编号\ntool_use_id = toolu_pv",
+              "x": 869,
+              "y": 212,
+              "w": 346,
+              "h": 120,
+              "title_size": 23,
+              "body_size": 20,
+              "fill": "#ECF3FA"
+            },
+            {
+              "type": "text",
+              "text": "本组固定简报怎样用这条思路",
+              "x": 65,
+              "y": 369,
+              "w": 1144,
+              "h": 40,
+              "size": 25,
+              "color": "#003F88",
+              "bold": true
+            },
+            {
+              "type": "node",
+              "heading": "模型点名查的指标",
+              "body": "首次命中的值和出处，随本次调用号交回。",
+              "x": 65,
+              "y": 429,
+              "w": 550,
+              "h": 105,
+              "title_size": 23,
+              "body_size": 20,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "node",
+              "heading": "程序后来补到的指标",
+              "body": "补查结果另列，写作时仍能看出它来自哪一轮。",
+              "x": 664,
+              "y": 429,
+              "w": 551,
+              "h": 105,
+              "title_size": 23,
+              "body_size": 20,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "box",
+              "x": 65,
+              "y": 585,
+              "w": 1150,
+              "h": 62,
+              "fill": "#ECF3FA"
+            },
+            {
+              "type": "text",
+              "text": "例如写制造章节，先查到组件产量、再补查价格时，两项指标可以在同一章各自注明出处。",
+              "x": 79,
+              "y": 601,
+              "w": 1118,
+              "h": 43,
+              "size": 21,
+              "color": "#003F88",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "speech": "模型说要查装机，程序怎么知道哪一个答案配哪一个问题？我们参考 DeepSeek Harness，给每次请求留一个编号。看上排的接入实验：工具查到能源局的二点七八亿千瓦，下一轮拿回的还是原来的编号。放到我们自己的简报里，模型点名查到的数就按原号交回。如果程序另外补到了某个指标，会单独标出来。这样回看一章时，知道数字是怎么来的。",
+      "cue": "指原始编号 toolu_pv 和返回的能源局数值，然后看下排初查与补查的区别。",
+      "sources": [
+        "presentations/02-midterm/evidence/deepseek-harness.json",
+        "tools/midterm/dsh_probe.py",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts#L126-L177",
+        "code/report_app/pv_model.py"
+      ],
+      "summary": "从真实工具回传的编号解释固定简报如何交付模型初查与程序补查结果。",
+      "notes": "模型说要查装机，程序怎么知道哪一个答案配哪一个问题？我们参考 DeepSeek Harness，给每次请求留一个编号。看上排的接入实验：工具查到能源局的二点七八亿千瓦，下一轮拿回的还是原来的编号。放到我们自己的简报里，模型点名查到的数就按原号交回。如果程序另外补到了某个指标，会单独标出来。这样回看一章时，知道数字是怎么来的。\n\n操作提示　指原始编号 toolu_pv 和返回的能源局数值，然后看下排初查与补查的区别。\n\n核对材料\npresentations/02-midterm/evidence/deepseek-harness.json\ntools/midterm/dsh_probe.py\nhttps://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts#L126-L177\ncode/report_app/pv_model.py"
+    },
+    {
+      "id": "pi-cli",
+      "section": "Pi 给了我们一个办法：让智能体调用已有的行业工具",
+      "title": "Pi 给了我们一个办法：让智能体调用已有的行业工具",
+      "subtitle": "我们把项目里已有的 Python 检索接进 Pi CLI。这样能单独检查工具查了什么、把什么交回给模型。",
+      "seconds": 41,
+      "items": [
+        {
+          "type": "diagram",
+          "name": "pi-cli-events",
+          "caption": "Pi 通过扩展调用已有的光伏检索工具，以及旧稿检索的设想",
+          "view": [
+            60,
+            155,
+            1160,
+            494
+          ],
+          "parts": [
+            {
+              "type": "text",
+              "text": "一次真实的工具接入",
+              "x": 65,
+              "y": 159,
+              "w": 585,
+              "h": 40,
+              "size": 26,
+              "color": "#003F88",
+              "bold": true
+            },
+            {
+              "type": "node",
+              "heading": "Pi 扩展　search_evidence",
+              "body": "一个入口，参数从组件产量、组件价格、\n新增装机三个指标中选一个。",
+              "x": 65,
+              "y": 216,
+              "w": 520,
+              "h": 118,
+              "title_size": 23,
+              "body_size": 20,
+              "fill": "#ECF3FA"
+            },
+            {
+              "type": "node",
+              "heading": "本组已有的 Python 工具",
+              "body": "传入 pv-new-capacity，返回数值、单位、\n发布方和原文位置。",
+              "x": 65,
+              "y": 352,
+              "w": 520,
+              "h": 118,
+              "title_size": 23,
+              "body_size": 20,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "text": "Pi 1.6 CLI 运行记录节选",
+              "x": 638,
+              "y": 159,
+              "w": 570,
+              "h": 41,
+              "size": 25,
+              "color": "#003F88",
+              "bold": true
+            },
+            {
+              "type": "box",
+              "x": 635,
+              "y": 216,
+              "w": 580,
+              "h": 254,
+              "fill": "#ECF3FA"
+            },
+            {
+              "type": "text",
+              "text": "工具开始　tool_execution_start",
+              "x": 654,
+              "y": 235,
+              "w": 542,
+              "h": 37,
+              "size": 22,
+              "color": "#003F88",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": "工具结束　tool_execution_end",
+              "x": 654,
+              "y": 284,
+              "w": 542,
+              "h": 37,
+              "size": 22,
+              "color": "#003F88",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": "第二轮请求收到：国家能源局，2.78 亿千瓦。\n原文位置：《2024 年可再生能源并网运行情况》\n（三）光伏发电建设和运行情况。",
+              "x": 654,
+              "y": 336,
+              "w": 540,
+              "h": 107,
+              "size": 20,
+              "color": "#233042",
+              "bold": false
+            },
+            {
+              "type": "text",
+              "text": "本次用模拟模型发起请求，检索和返回走真实工具。",
+              "x": 65,
+              "y": 491,
+              "w": 1144,
+              "h": 42,
+              "size": 20,
+              "color": "#52647C",
+              "bold": false
+            },
+            {
+              "type": "box",
+              "x": 65,
+              "y": 555,
+              "w": 1150,
+              "h": 87,
+              "fill": "#ECF3FA"
+            },
+            {
+              "type": "text",
+              "text": "下一步想接的工具：按主题、年份找团队旧稿，返回相关章节、原表位置，交给研究员挑。",
+              "x": 82,
+              "y": 580,
+              "w": 1112,
+              "h": 48,
+              "size": 22,
+              "color": "#003F88",
+              "bold": true
+            }
+          ]
+        }
+      ],
+      "speech": "如果已经写好一个查光伏数据的程序，换用一个智能体，难道得重写一遍？我们拿 Pi 试了一次。扩展只挂一个检索入口，允许选产量、价格或装机。选装机，它就调用原来的 Python 程序。记录里能看到工具开始、结束，第二轮确实收到了能源局的数字和原文位置。沿着这个做法，我们想再接一个查旧稿的工具：给它题目和年份，它先把团队以前写过的相关章节找回来。",
+      "cue": "从左上一个入口指到右侧运行记录。下方“下一步”是旧稿检索的接口设想。",
+      "sources": [
+        "presentations/02-midterm/evidence/pi-cli.json",
+        "tools/midterm/pi_evidence.mjs",
+        "tools/midterm/pi_probe.py",
+        "https://github.com/earendil-works/pi/blob/v1.6.0/packages/agent/src/agent-loop.ts#L268-L308",
+        "https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/json.md",
+        "code/report_app/pv_agent.py",
+        "code/pv_brief.py",
+        "https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/extensions.md"
+      ],
+      "summary": "用 Pi 实录说明如何复用 Python 行业检索，并具体提出下一项可接入的旧稿检索工具。",
+      "notes": "如果已经写好一个查光伏数据的程序，换用一个智能体，难道得重写一遍？我们拿 Pi 试了一次。扩展只挂一个检索入口，允许选产量、价格或装机。选装机，它就调用原来的 Python 程序。记录里能看到工具开始、结束，第二轮确实收到了能源局的数字和原文位置。沿着这个做法，我们想再接一个查旧稿的工具：给它题目和年份，它先把团队以前写过的相关章节找回来。\n\n操作提示　从左上一个入口指到右侧运行记录。下方“下一步”是旧稿检索的接口设想。\n\n核对材料\npresentations/02-midterm/evidence/pi-cli.json\ntools/midterm/pi_evidence.mjs\ntools/midterm/pi_probe.py\nhttps://github.com/earendil-works/pi/blob/v1.6.0/packages/agent/src/agent-loop.ts#L268-L308\nhttps://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/json.md\ncode/report_app/pv_agent.py\ncode/pv_brief.py\nhttps://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/extensions.md"
     },
     {
       "id": "counterfactual",
@@ -1283,7 +1207,7 @@
           "y": 175,
           "w": 387,
           "h": 47,
-          "size": 30,
+          "size": 28,
           "color": "#003F88",
           "bold": true
         },
@@ -1294,7 +1218,7 @@
           "y": 241,
           "w": 390,
           "h": 80,
-          "size": 25,
+          "size": 23,
           "color": "#233042",
           "bold": false
         },
@@ -1321,18 +1245,18 @@
           "y": 360,
           "w": 387,
           "h": 48,
-          "size": 30,
+          "size": 28,
           "color": "#003F88",
           "bold": true
         },
         {
           "type": "text",
-          "text": "装机初查、补查均为空；\n另两项制造指标仍有出处。",
+          "text": "装机初查、补查均为空。\n组件产量和价格仍有工信部的出处。",
           "x": 65,
           "y": 423,
           "w": 390,
           "h": 85,
-          "size": 24,
+          "size": 21,
           "color": "#233042",
           "bold": false
         },
@@ -1359,9 +1283,20 @@
           "y": 574,
           "w": 1124,
           "h": 43,
-          "size": 21,
+          "size": 19,
           "color": "#003F88",
           "bold": true
+        },
+        {
+          "type": "text",
+          "text": "后续检查：每次改检索或附表规则，都用同一题再看这两处。",
+          "x": 67,
+          "y": 643,
+          "w": 1150,
+          "h": 36,
+          "size": 19,
+          "color": "#52647C",
+          "bold": false
         }
       ],
       "speech": "删掉能源局资料，上图的二点七八亿千瓦，在下图变成待核实；工信部支持的两项没有变。这两张取自真实模型生成的 PDF，郭润航也用离线规则独立复跑过。另一次问组件，附表却列了多晶硅。我们让程序结合题目和正文引用选表，用同一份记录重算，才选中组件产量。两处都是打开交付件才看得清的问题。",
@@ -1388,40 +1323,45 @@
         {
           "type": "table",
           "x": 65,
-          "y": 161,
+          "y": 154,
           "w": 1150,
-          "h": 365,
-          "size": 23,
+          "h": 363,
+          "size": 21,
           "rows": [
             [
               "成员",
-              "交出的东西",
-              "下一位怎么用"
+              "负责的交付",
+              "下一位拿它做什么"
             ],
             [
               "崔大元",
-              "三项指标的来源表 · PR #12",
-              "对照国家能源局原文核对装机口径"
+              "三项指标的原文和口径 · PR #12",
+              "供开发和测试核对“新增装机”"
             ],
             [
               "许子萌",
-              "流程图、工具回传说明 · PR #13",
-              "让报告和讲解说清初查、补查和导出"
+              "初查、补查和工具回传的设计 · PR #13",
+              "用流程图核对缺资料时程序怎样走"
             ],
             [
               "郭润航",
-              "独立跑出的完整、缺资料样张",
-              "交李佳雨并排核对同一栏 · 随 PR #11"
+              "完整和缺来源两套独立复跑样张",
+              "交李佳雨逐行对照装机栏 · 随 PR #11"
             ],
             [
-              "田亦洁、李佳雨",
-              "系统设计报告 #10、展示稿 #11",
-              "两份材料对照同一份来源表和样张"
+              "田亦洁",
+              "系统设计报告 · PR #10",
+              "统一技术说明和验收条件"
+            ],
+            [
+              "李佳雨",
+              "展示稿与两份样张的对照 · PR #11",
+              "把同一处差异放进课堂展示"
             ],
             [
               "程文博",
-              "合并组员修改、联调、主讲",
-              "从网页查出处，再验收下载的 PDF"
+              "合并修改、联调并核对导出文件",
+              "演示工作台，检查从提问到 PDF 的交接"
             ]
           ],
           "widths": [
@@ -1433,7 +1373,7 @@
         {
           "type": "box",
           "x": 65,
-          "y": 561,
+          "y": 525,
           "w": 1150,
           "h": 64,
           "fill": "#ECF3FA"
@@ -1442,10 +1382,10 @@
           "type": "text",
           "text": "协作顺序：提出验收问题 → 组内讨论口径 → 成员提 PR → 组长合并并联调。",
           "x": 82,
-          "y": 575,
+          "y": 540,
           "w": 1115,
           "h": 44,
-          "size": 25,
+          "size": 22,
           "color": "#003F88",
           "bold": true
         },
@@ -1456,7 +1396,7 @@
           "y": 641,
           "w": 195,
           "h": 32,
-          "size": 20,
+          "size": 18,
           "color": "#60728C"
         },
         {
@@ -1466,7 +1406,7 @@
           "y": 639,
           "w": 120,
           "h": 33,
-          "size": 21,
+          "size": 19,
           "color": "#003F88",
           "href": "https://github.com/BrockPhlin/industry-report-harness/pull/10"
         },
@@ -1477,7 +1417,7 @@
           "y": 639,
           "w": 120,
           "h": 33,
-          "size": 21,
+          "size": 19,
           "color": "#003F88",
           "href": "https://github.com/BrockPhlin/industry-report-harness/pull/11"
         },
@@ -1488,7 +1428,7 @@
           "y": 639,
           "w": 120,
           "h": 33,
-          "size": 21,
+          "size": 19,
           "color": "#003F88",
           "href": "https://github.com/BrockPhlin/industry-report-harness/pull/12"
         },
@@ -1499,115 +1439,156 @@
           "y": 639,
           "w": 120,
           "h": 33,
-          "size": 21,
+          "size": 19,
           "color": "#003F88",
           "href": "https://github.com/BrockPhlin/industry-report-harness/pull/13"
+        },
+        {
+          "type": "text",
+          "text": "本轮验收由李佳雨、程文博于 12 月 7 日汇总同题对照的修改记录和核查用时。",
+          "x": 66,
+          "y": 596,
+          "w": 1150,
+          "h": 36,
+          "size": 19,
+          "color": "#52647C",
+          "bold": false
         }
       ],
       "speech": "这条装机指标怎样交接？崔大元找到原文和段落，许子萌画出初查、补查路径。郭润航独立跑完整和缺资料两种输入，把 PDF 交给李佳雨看同一栏。田亦洁把条件写进设计报告，李佳雨同步展示。最后我合并组员的修改，操作工作台、核对两份 PDF。组员的原始提交在讲稿里有链接。",
-      "cue": "从左到右指一行，再点出下方四个原始 PR，可在问答时进入查看。",
+      "cue": "指郭润航和李佳雨两行，说明样张如何交接。问到进度时，按设计报告的既有安排说明：12 月 2 日田亦洁、崔大元准备新题和原表；4 日许子萌、郭润航出两份同题稿；7 日李佳雨、程文博汇总对照结果。",
       "sources": [
         "https://github.com/BrockPhlin/industry-report-harness/pull/10",
         "https://github.com/BrockPhlin/industry-report-harness/pull/11",
         "https://github.com/BrockPhlin/industry-report-harness/pull/12",
         "https://github.com/BrockPhlin/industry-report-harness/pull/13",
-        "presentations/02-midterm/evidence/郭润航_样张说明.md"
+        "presentations/02-midterm/evidence/郭润航_样张说明.md",
+        "presentations/02-midterm/report/report.md"
       ],
       "summary": "按证据、工具编排、独立复跑、交付和联调说明六人贡献。",
-      "notes": "这条装机指标怎样交接？崔大元找到原文和段落，许子萌画出初查、补查路径。郭润航独立跑完整和缺资料两种输入，把 PDF 交给李佳雨看同一栏。田亦洁把条件写进设计报告，李佳雨同步展示。最后我合并组员的修改，操作工作台、核对两份 PDF。组员的原始提交在讲稿里有链接。\n\n操作提示　从左到右指一行，再点出下方四个原始 PR，可在问答时进入查看。\n\n核对材料\nhttps://github.com/BrockPhlin/industry-report-harness/pull/10\nhttps://github.com/BrockPhlin/industry-report-harness/pull/11\nhttps://github.com/BrockPhlin/industry-report-harness/pull/12\nhttps://github.com/BrockPhlin/industry-report-harness/pull/13\npresentations/02-midterm/evidence/郭润航_样张说明.md"
+      "notes": "这条装机指标怎样交接？崔大元找到原文和段落，许子萌画出初查、补查路径。郭润航独立跑完整和缺资料两种输入，把 PDF 交给李佳雨看同一栏。田亦洁把条件写进设计报告，李佳雨同步展示。最后我合并组员的修改，操作工作台、核对两份 PDF。组员的原始提交在讲稿里有链接。\n\n操作提示　指郭润航和李佳雨两行，说明样张如何交接。问到进度时，按设计报告的既有安排说明：12 月 2 日田亦洁、崔大元准备新题和原表；4 日许子萌、郭润航出两份同题稿；7 日李佳雨、程文博汇总对照结果。\n\n核对材料\nhttps://github.com/BrockPhlin/industry-report-harness/pull/10\nhttps://github.com/BrockPhlin/industry-report-harness/pull/11\nhttps://github.com/BrockPhlin/industry-report-harness/pull/12\nhttps://github.com/BrockPhlin/industry-report-harness/pull/13\npresentations/02-midterm/evidence/郭润航_样张说明.md\npresentations/02-midterm/report/report.md"
     },
     {
       "id": "next",
-      "section": "当前状态与计划",
-      "title": "下一步，让系统提示哪些结论需要复核",
-      "subtitle": "设想：下一份年报出来时，研究员能看见哪条数变了、草稿里哪些句子需要重新确认。",
-      "seconds": 20,
+      "section": "下一步，我们想把这两件事做好",
+      "title": "下一步，我们想把这两件事做好",
+      "subtitle": "从研究员更新一份报告的过程出发：开始时能找到上次写的稿，交稿时能把需要的原图放进正文。",
+      "seconds": 28,
       "items": [
         {
           "type": "text",
-          "text": "先检验参考报告能否减少返工",
+          "text": "优先找团队已经写过的报告",
           "x": 65,
-          "y": 160,
-          "w": 1150,
+          "y": 156,
+          "w": 553,
           "h": 45,
-          "size": 29,
+          "size": 27,
           "color": "#003F88",
           "bold": true
         },
         {
           "type": "text",
-          "text": "留一道开发时没用过的新题。给同一份提纲、同一批证据写两稿，只改一件事：是否提供参考报告的写作摘记。",
+          "text": "现在可以手选参考报告。希望新任务一开始，就按主题和年份列出相关旧稿，直接定位到可沿用的章节。",
           "x": 65,
-          "y": 217,
-          "w": 1140,
-          "h": 80,
-          "size": 26,
+          "y": 218,
+          "w": 544,
+          "h": 100,
+          "size": 22,
           "color": "#233042",
           "bold": false
         },
         {
-          "type": "table",
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/reference-selection.png",
           "x": 65,
-          "y": 313,
-          "w": 1150,
-          "h": 239,
-          "size": 24,
-          "rows": [
-            [
-              "拟定日期",
-              "负责人",
-              "看得见的交付件"
-            ],
-            [
-              "12 月 2 日",
-              "田亦洁、崔大元",
-              "定独立题目，留原表和人工核对答案。"
-            ],
-            [
-              "12 月 4 日",
-              "许子萌、郭润航",
-              "同题、同模型、同篇幅跑两份，核对两版证据编号。"
-            ],
-            [
-              "12 月 7 日",
-              "李佳雨、程文博",
-              "匿名核对两份报告，记修改内容、核查用时，验收修订稿。"
-            ]
-          ],
-          "widths": [
-            0.16,
-            0.24,
-            0.6
-          ]
-        },
-        {
-          "type": "box",
-          "x": 65,
-          "y": 578,
-          "w": 1150,
-          "h": 63,
-          "fill": "#ECF3FA"
+          "y": 331,
+          "w": 531,
+          "h": 193
         },
         {
           "type": "text",
-          "text": "已交付：范围确认、按章写作与核对导出。正在改进：资料覆盖与缺项检查。尚待验证：参考摘记能否省时。",
-          "x": 80,
-          "y": 591,
-          "w": 1124,
-          "h": 43,
-          "size": 20,
+          "text": "使用时：人来选旧章节，本期数字回到本期原表核对。",
+          "x": 65,
+          "y": 542,
+          "w": 531,
+          "h": 84,
+          "size": 21,
+          "color": "#003F88",
+          "bold": true
+        },
+        {
+          "type": "box",
+          "x": 635,
+          "y": 162,
+          "w": 2,
+          "h": 450,
+          "fill": "#D6E2ED"
+        },
+        {
+          "type": "text",
+          "text": "把研究员选的原图插进正文",
+          "x": 670,
+          "y": 156,
+          "w": 545,
+          "h": 45,
+          "size": 27,
+          "color": "#003F88",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": "现在 PDF 已经能根据数据画图。希望写到产业链或技术路线时，可以选一张原图，放在对应段落旁。",
+          "x": 670,
+          "y": 218,
+          "w": 545,
+          "h": 100,
+          "size": 22,
+          "color": "#233042",
+          "bold": false
+        },
+        {
+          "type": "text",
+          "text": "当前 PDF 样张　·　系统按年度价格绘制",
+          "x": 672,
+          "y": 331,
+          "w": 540,
+          "h": 35,
+          "size": 19,
+          "color": "#52647C",
+          "bold": false
+        },
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/sample-pdf-price-chart.png",
+          "x": 669,
+          "y": 380,
+          "w": 546,
+          "h": 120
+        },
+        {
+          "type": "text",
+          "text": "导出时：原图、图题和来源页码跟着正文一起保留。",
+          "x": 670,
+          "y": 542,
+          "w": 545,
+          "h": 84,
+          "size": 21,
           "color": "#003F88",
           "bold": true
         }
       ],
-      "speech": "我们希望明年更新这份简报时，研究员能直接找到哪些数字变了、哪些段落该重看。下一步先留一道新题，用同样的证据写两份稿，只改参考摘记，再盲评哪份少改、核查省不省时间。谢谢。",
-      "cue": "指表中三组负责人。仅同题、同模型、同篇幅、同证据的报告用于对照写法；若取数变化，另记取数差异。",
+      "speech": "下一步我们最想补两件事。第一，我再来写组件价格时，工作台先找出组里以前写过的稿。我挑出能沿用的章节，今年的数再回到今年的原表查。第二，现在能导出价格柱形图；我还想自己选一张产业链图，放在解释它的那一段，导出以后，图题和出处都在。这样下次更新报告，我们就能直接从上次的成果接着做。谢谢大家。",
+      "cue": "左侧指已有的手选参考入口，右侧指当前 PDF 里已有的柱形图，再分别讲希望补上的动作。",
       "sources": [
+        "code/templates/solar-study.typ",
         "code/report_app/writing_references.py",
-        "code/report_app/reference_catalog.py"
+        "code/report_app/reference_catalog.py",
+        "presentations/02-midterm/evidence/module-prices/report.pdf"
       ],
-      "summary": "说明已完成、在做和未做的事项，列出三次交付、负责人、日期与风险。",
-      "notes": "我们希望明年更新这份简报时，研究员能直接找到哪些数字变了、哪些段落该重看。下一步先留一道新题，用同样的证据写两份稿，只改参考摘记，再盲评哪份少改、核查省不省时间。谢谢。\n\n操作提示　指表中三组负责人。仅同题、同模型、同篇幅、同证据的报告用于对照写法；若取数变化，另记取数差异。\n\n核对材料\ncode/report_app/writing_references.py\ncode/report_app/reference_catalog.py"
+      "summary": "两项产品需求：优先找回团队已有的相关报告，支持研究员选图、标注出处并随正文导出。",
+      "notes": "下一步我们最想补两件事。第一，我再来写组件价格时，工作台先找出组里以前写过的稿。我挑出能沿用的章节，今年的数再回到今年的原表查。第二，现在能导出价格柱形图；我还想自己选一张产业链图，放在解释它的那一段，导出以后，图题和出处都在。这样下次更新报告，我们就能直接从上次的成果接着做。谢谢大家。\n\n操作提示　左侧指已有的手选参考入口，右侧指当前 PDF 里已有的柱形图，再分别讲希望补上的动作。\n\n核对材料\ncode/templates/solar-study.typ\ncode/report_app/writing_references.py\ncode/report_app/reference_catalog.py\npresentations/02-midterm/evidence/module-prices/report.pdf"
     }
-  ]
+  ],
+  "heading_size": 37,
+  "subtitle_size": 21
 }

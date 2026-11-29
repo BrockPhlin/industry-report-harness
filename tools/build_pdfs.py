@@ -326,8 +326,8 @@ def build_slide_pdf(source=PROPOSAL / "ppt/slides.json",
         if idx == 0:
             pdf.setFillColor(colors.HexColor(PALE)); pdf.rect(65,720-330-90,1150,90,fill=1,stroke=0)
         else:
-            slide_text(pdf,dict(type="text",text=slide["title"],x=60,y=27,w=1040,h=58,size=40,font="title",color=BLUE))
-            slide_text(pdf,dict(type="text",text=slide["subtitle"],x=65,y=100,w=1100,h=40,size=23,color=MUTED))
+            slide_text(pdf,dict(type="text",text=slide["title"],x=60,y=27,w=1040,h=58,size=deck.get("heading_size",40),font="title",color=BLUE))
+            slide_text(pdf,dict(type="text",text=slide["subtitle"],x=65,y=100,w=1100,h=40,size=deck.get("subtitle_size",23),color=MUTED))
             pdf.setStrokeColor(colors.HexColor(BLUE));pdf.setLineWidth(3)
             pdf.line(60,720-90,1220,720-90)
             pdf.drawImage(str(ROOT/'assets/brand/char_blue.png'),1100,720-30-39,width=115,height=39,
