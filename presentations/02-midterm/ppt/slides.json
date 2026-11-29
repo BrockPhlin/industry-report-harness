@@ -96,76 +96,130 @@
     },
     {
       "id": "scope",
-      "section": "为什么先研究中国光伏组件？",
-      "title": "为什么先研究中国光伏组件？",
-      "subtitle": "开题时想覆盖多个产业和多类报告。中期先解决产业研究员写年度简报时遇到的三个问题。",
+      "section": "根据老师的建议，我们把选题收窄到光伏产业",
+      "title": "根据老师的建议，我们把选题收窄到光伏产业",
+      "subtitle": "开题时想做一个通用的产业报告生成系统。老师建议我们先选定一个行业，把报告做具体。",
       "seconds": 30,
       "items": [
         {
-          "type": "table",
-          "rows": [
-            [
-              "研究员会问什么",
-              "光伏资料能提供什么",
-              "我们据此验收什么"
-            ],
-            [
-              "这几年便宜了吗？",
-              "IEA PVPS 中国年度调查连续列出标准晶硅组件价格。",
-              "同一类组件、同一单位，按年比较典型价。"
-            ],
-            [
-              "“价格下降”具体指什么？",
-              "工信部发布价格同比变动，年度调查另给元/W 的价格水平。",
-              "百分比和每瓦价格分别取证，正文写明口径。"
-            ],
-            [
-              "能否解释每个月的涨跌？",
-              "三张年度表没有逐月报价，也没有给出价格变化的原因。",
-              "把能回答的范围写清楚，超出资料的判断交人核查。"
-            ]
-          ],
-          "widths": [
-            0.24,
-            0.38,
-            0.38
-          ],
+          "type": "text",
+          "text": "为什么选光伏？",
           "x": 65,
-          "y": 165,
-          "w": 1150,
-          "h": 345,
-          "size": 23
-        },
-        {
-          "type": "box",
-          "x": 65,
-          "y": 550,
-          "w": 1150,
-          "h": 71,
-          "fill": "#ECF3FA"
+          "y": 178,
+          "w": 490,
+          "h": 50,
+          "size": 30,
+          "bold": true,
+          "color": "#003F88"
         },
         {
           "type": "text",
-          "text": "中期交付：输入一个问题，商定范围，按章查资料和写作，研究员核对后导出。",
-          "x": 82,
-          "y": 563,
-          "w": 1115,
-          "h": 50,
-          "size": 24,
-          "color": "#003F88",
-          "bold": true
+          "text": "光伏行业有连续多年的公开调查。研究员想知道组件价格怎么变，可以把不同年份的原表放在一起比较。",
+          "x": 65,
+          "y": 246,
+          "w": 492,
+          "h": 132,
+          "size": 26,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "中期先做哪一份报告？",
+          "x": 65,
+          "y": 394,
+          "w": 492,
+          "h": 44,
+          "size": 28,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "我们先写一份中国光伏组件价格报告，检查系统找到的数字能不能逐个查回原表。",
+          "x": 65,
+          "y": 450,
+          "w": 492,
+          "h": 110,
+          "size": 26,
+          "color": "#233042"
+        },
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/iea-pvps-china-2023.png",
+          "x": 602,
+          "y": 180,
+          "w": 185,
+          "h": 262
+        },
+        {
+          "type": "text",
+          "text": "2023 年",
+          "x": 648,
+          "y": 454,
+          "w": 138,
+          "h": 40,
+          "size": 22,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/iea-pvps-china-2024.png",
+          "x": 806,
+          "y": 180,
+          "w": 185,
+          "h": 262
+        },
+        {
+          "type": "text",
+          "text": "2024 年",
+          "x": 852,
+          "y": 454,
+          "w": 138,
+          "h": 40,
+          "size": 22,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/iea-pvps-china-2025.png",
+          "x": 1010,
+          "y": 180,
+          "w": 185,
+          "h": 262
+        },
+        {
+          "type": "text",
+          "text": "2025 年",
+          "x": 1056,
+          "y": 454,
+          "w": 138,
+          "h": 40,
+          "size": 22,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "资料来源　IEA PVPS《中国光伏应用年度调查》封面",
+          "x": 602,
+          "y": 525,
+          "w": 606,
+          "h": 55,
+          "size": 20,
+          "color": "#52647C"
         }
       ],
-      "speech": "我们收窄到中国光伏，理由很具体。连续三份年度调查用同一种单位报标准晶硅组件价格，课堂上谁都能翻原表核对。工信部还有同比降幅，可以检验系统会不会把百分比当成每瓦报价。年度表没给逐月行情，这又能检验报告有没有写过头。我们围绕这些能核查的问题来开发。",
-      "cue": "指第二行解释“价格水平”和“同比变化”，避免将两种来源的口径相互代替。",
+      "speech": "开题的时候，我们想做一个通用系统，各个产业的报告都能写。上节课老师建议我们把题目收一收，先选一个行业做深一点。我们选了光伏。右边是我们实际用过的三份年度调查，每年都能查到光伏组件的价格。所以这次我们就从一个具体问题做起：这几年，中国的光伏组件到底便宜了多少？下一页拿其中一个价格，看看它是怎么从原表进入报告的。",
+      "cue": "提到老师建议时看向听众；讲到连续三年的资料时，指右侧三份年度调查封面。",
       "sources": [
-        "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
-        "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
-        "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
-        "presentations/02-midterm/evidence/中期来源表.md"
+        "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf",
+        "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf",
+        "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf"
       ],
-      "summary": "年度数据连续、口径容易混淆、上限清楚，因此可以明确研究员的验收任务。",
-      "notes": "我们收窄到中国光伏，理由很具体。连续三份年度调查用同一种单位报标准晶硅组件价格，课堂上谁都能翻原表核对。工信部还有同比降幅，可以检验系统会不会把百分比当成每瓦报价。年度表没给逐月行情，这又能检验报告有没有写过头。我们围绕这些能核查的问题来开发。\n\n操作提示　指第二行解释“价格水平”和“同比变化”，避免将两种来源的口径相互代替。\n\n核对材料\nhttps://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9\nhttps://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13\nhttps://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13\npresentations/02-midterm/evidence/中期来源表.md"
+      "summary": "开题后听取老师建议，将研究范围收窄到光伏产业，先用组件价格报告检验系统。",
+      "notes": "开题的时候，我们想做一个通用系统，各个产业的报告都能写。上节课老师建议我们把题目收一收，先选一个行业做深一点。我们选了光伏。右边是我们实际用过的三份年度调查，每年都能查到光伏组件的价格。所以这次我们就从一个具体问题做起：这几年，中国的光伏组件到底便宜了多少？下一页拿其中一个价格，看看它是怎么从原表进入报告的。\n\n操作提示　提到老师建议时看向听众；讲到连续三年的资料时，指右侧三份年度调查封面。\n\n核对材料\nhttps://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf\nhttps://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf\nhttps://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf"
     },
     {
       "id": "library",
