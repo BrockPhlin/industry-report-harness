@@ -15,6 +15,7 @@ function evidenceSourceLinks(source) {
     links.append(comparisonLink(source.comparison_id, "打开原对比报告"));
     return [links];
   }
+  if (!source.data_url || source.data_url === source.url) return [link("打开发布方原文 ↗",source.url)];
   return [link("打开发布页 ↗", source.url), element("span", "　"), link("查看原始数据 ↗", source.data_url)];
 }
 

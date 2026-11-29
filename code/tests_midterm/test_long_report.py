@@ -40,6 +40,7 @@ class EvidenceTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.store = Store(Path(tmp.name) / "data.sqlite3")
         self.library = SolarLibrary(self.store, lambda url: csv_source("20"))
+        self.initial_observations = self.library.summary()["observations"]
 
     def ingest(self):
         return self.library.ingest(
@@ -60,7 +61,7 @@ class EvidenceTests(unittest.TestCase):
             key, status = self.ingest()
         self.assertEqual(key, two)
         self.assertIn("快照", status)
-        self.assertEqual(self.library.summary()["observations"], 2)
+        self.assertEqual(self.library.summary()["observations"], self.initial_observations + 2)
         self.assertEqual(self.library.browse("China", 2021, 2021)[0]["value"], "30")
         plan = dict(regions=["China"], start=2021, end=2021, keywords=[])
         self.assertEqual(self.library.select([one], plan)[0]["raw_series"], [(2021, "20")])
@@ -88,7 +89,7 @@ class EvidenceTests(unittest.TestCase):
         with ThreadPoolExecutor(2) as pool:
             ids = list(pool.map(lambda _: self.ingest()[0], range(2)))
         self.assertEqual(ids[0], ids[1])
-        self.assertEqual(self.library.summary()["observations"], 2)
+        self.assertEqual(self.library.summary()["observations"], self.initial_observations + 2)
 
     def test_public_csv_filter_preserves_historical_snapshot_identity(self):
         self.ingest()

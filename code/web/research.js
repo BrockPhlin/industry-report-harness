@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const state = {settings: null, row: null, version: 0, timer: null, busy: false, scope: "", target: null, style: "research", outline: [], source_groups: [], reference_ids: [], comparisonId: null};
+const state = {settings: null, row: null, version: 0, timer: null, busy: false, scope: "", target: null, style: "research", outline: [], source_groups: [], reference_ids: [], comparisonId: null, sampleScope: null, beforePricePreset: null};
 function element(tag, text, style) {
   const el = document.createElement(tag);
   if (text !== undefined) el.textContent = text;
@@ -137,6 +137,51 @@ $("run-example").onclick = () => {
   action("", {question:"2024 年中国光伏产业简报",mode:"fixture",focus:state.settings.sections});
 };
 $("references-btn").onclick = () => openLibrary();
+$("use-price").onclick = async () => {
+  const version = state.version;
+  $("use-price").disabled = true;
+  try {
+    const preset = await priceScope();
+    if (version !== state.version || state.row || state.busy) return;
+    if (!state.beforePricePreset) {
+      state.beforePricePreset = {workflow:$("workflow").value,comparisonId:state.comparisonId};
+      for (const key of Object.keys(preset)) {
+        if (Object.hasOwn(state,key)) state.beforePricePreset[key] = state[key];
+      }
+    }
+    state.scope = preset.scope;
+    state.target = preset.target;
+    state.style = preset.style;
+    state.outline = [...preset.outline];
+    state.source_groups = [...preset.source_groups];
+    state.reference_ids = [...preset.reference_ids];
+    state.comparisonId = null;
+    $("workflow").value = preset.workflow;
+    $("prompt").value = preset.question;
+    focusLabel();
+    controls();
+    $("prompt").focus();
+  } catch (err) { notice(err.message); }
+  finally { controls(); }
+};
+async function priceScope() {
+  state.sampleScope ||= await requestJSON("/api/samples/module-prices/scope");
+  return state.sampleScope;
+}
+async function matchesSample(row) {
+  const preset = await priceScope();
+  const spec = row.spec;
+  if (!spec || spec.comparison_id || row.question !== preset.question ||
+      ["scope","style","target","workflow"].some(key=>spec[key] !== preset[key]) ||
+      ["outline","source_groups","reference_ids"].some(key=>
+        JSON.stringify(spec[key] || []) !== JSON.stringify(preset[key]))) return false;
+  // Additional messages also go to the writer. An unfamiliar instruction may change the conditions.
+  const turns = spec.turns || [];
+  if (turns.length <= 1) return true;
+  const archive = await requestJSON("/api/samples/module-prices");
+  const archivedTurns = archive.spec.turns || [];
+  return turns.length === archivedTurns.length && turns.every((turn,i)=>turn.question === archivedTurns[i].question);
+}
 $("model-info").onclick = () => {
   const model = state.settings.model;
   dialog("模型连接", element("p", model ? "服务端已配置 " + model + "。可以先讨论范围，也可以直接联网写报告。" :
@@ -148,11 +193,12 @@ function controls() {
   const model = Boolean(state.settings?.model);
   $("model-info").disabled = !state.settings;
   const planning = row?.status === "planning";
-  const readyToAsk = row && row.kind !== "comparison" && row.status === "ready" && row.mode === "live" && model;
+  const readyToAsk = row && !row.archived && row.kind !== "comparison" && row.status === "ready" && row.mode === "live" && model;
   const attached = !row && Boolean(state.comparisonId);
   $("attached-comparison").hidden = !attached;
   if (attached) $("attached-link").href = "#" + state.comparisonId;
   $("run-example").disabled = !state.settings || state.busy;
+  $("use-price").disabled = !model || state.busy;
   $("composer").hidden = !model || Boolean(row && !readyToAsk && !planning);
   $("custom-heading").hidden = Boolean(row);
   $("offline-info").hidden = model || !state.settings || Boolean(row && !planning);
@@ -165,6 +211,8 @@ function controls() {
   $("references-btn").disabled = !state.settings || state.busy;
   const referenceCount = state.reference_ids.length;
   $("references-btn").textContent = referenceCount ? "参考报告 · " + referenceCount : "参考报告";
+  $("send").textContent = planning ? "补充要求" : row ? "追问" : $("workflow").value === "direct" ? "提交写作" : "开始讨论";
+  $("send").setAttribute("aria-label",$("send").textContent+"，发送问题");
   $("send").title = planning ? "补充要求" : row ? "发送追问" : "发送研究问题";
   $("prompt").placeholder = planning ? "补充你想看的地区、时间或问题…" : row ? "就这份报告继续提问…" : "输入研究问题，也可以指定年份、读者和篇幅…";
   $("send").disabled = state.busy || !model;
@@ -179,6 +227,13 @@ async function historyList() {
     return item;
   });
   $("history").replaceChildren(...(items.length ? items : [element("p", "还没有研究记录")]));
+  const recent = rows.slice(0,3).map(r => {
+    const entry = element("a", undefined, "recent-entry");
+    entry.href = "#" + r.id;
+    entry.append(element("span", r.question), element("time", (r.created || "").slice(0,10)), element("span", "→"));
+    return entry;
+  });
+  $("recent-list").replaceChildren(...(recent.length ? recent : [element("p", "新建的研究会保存在这里。", "caption")]));
 }
 function fresh() {
   ++state.version;
@@ -189,12 +244,13 @@ function fresh() {
   state.source_groups = [];
   state.reference_ids = [];
   state.comparisonId = null;
+  state.beforePricePreset = null;
   window.history.replaceState(null, "", location.pathname);
   focusLabel();
   nav(false);
   notice("");
-  $("breadcrumb").textContent = "新建研究";
-  $("canvas").classList.remove("thread");
+  $("breadcrumb").textContent = "工作台";
+  $("canvas").classList.remove("thread", "reading");
   $("conversation").hidden = true;
   $("prompt").value = "";
   controls();
@@ -205,6 +261,20 @@ $("new").onclick = fresh;
 $("detach").onclick = () => { state.comparisonId = null; controls(); $("prompt").focus(); };
 $("compare").onclick = () => openComparison();
 document.querySelectorAll("#suggestions button").forEach(b => b.onclick = () => {
+  const previous = state.beforePricePreset;
+  if (previous) {
+    const preset = state.sampleScope;
+    for (const [key,value] of Object.entries(previous)) {
+      if (key === "workflow") {
+        if ($("workflow").value === preset.workflow) $("workflow").value = value;
+      } else if (key === "comparisonId" || JSON.stringify(state[key]) === JSON.stringify(preset[key])) {
+        state[key] = value;
+      }
+    }
+    state.beforePricePreset = null;
+    focusLabel();
+    controls();
+  }
   $("prompt").value = b.textContent.replace("↗", "").trim();
   $("prompt").focus();
 });
@@ -224,6 +294,28 @@ function exampleFacts(facts) {
   }
   $("example-facts").replaceChildren(...cards);
 }
+async function loadPriceStrip() {
+  const params = new URLSearchParams({region:"China",start:"2023",end:"2025",metric:"标准晶硅组件年度典型价",publisher:"IEA PVPS"});
+  try {
+    const rows = await api("/observations?" + params);
+    const values = new Map(rows.map(row=>[row.year,row]));
+    const strip = $("price-strip");
+    if (![2023,2024,2025].every(year=>values.has(year))) {strip.hidden = true; return;}
+    const line = element("div",undefined,"price-values");
+    for (const year of [2023,2024,2025]) {
+      const row = values.get(year);
+      const original = link("",row.url);
+      original.setAttribute("aria-label",year + "年典型价 " + row.value + " " + row.unit + "，打开原表");
+      original.append(element("small",String(year)),element("b",row.value));
+      line.append(original);
+    }
+    strip.replaceChildren(element("small","年度典型价 · 人民币元/W"),line);
+    strip.hidden = false;
+  } catch {
+    // A catalog read failure leaves the research form and archive links usable.
+    $("price-strip").hidden = true;
+  }
+}
 function showFixtureSource(source, metricLine) {
   const section = element("div", undefined, "source-sheet");
   section.append(element("p", source.title, "source-title"), element("p", source.publisher, "caption"));
@@ -240,19 +332,127 @@ function showFixtureSource(source, metricLine) {
   }
   dialog(source.id + " · 核对来源", section);
 }
+function showEvidence(source) {
+  const meta = [source.publisher, source.fetched && "采集于 " + source.fetched.slice(0,10),
+    source.digest && "快照 " + source.digest.slice(0,10)].filter(Boolean);
+  dialog(source.ref+" · 数据出处", element("h3",source.title), element("p",source.locator),
+    element("blockquote",source.text), element("p",meta.join(" · "), "caption"), ...evidenceSourceLinks(source));
+}
+// Only body and appendix citations count. Retrieved candidates and reading references stay separate.
+function citedEvidence(row) {
+  const body = (row.markdown || "").split(/^## 资料来源\s*$/m)[0];
+  const ids = new Set([...body.matchAll(/\[(E\d+)\]/g)].map(match => match[1]));
+  return (row.evidence || []).filter(source => ids.has(source.ref));
+}
+function pricedSampleLink(label) {
+  const a = element("a", label);
+  a.href = "#sample-price";
+  return a;
+}
+function scopeSheet(row) {
+  const sheet = element("section",undefined,"scope-sheet");
+  const heading = element("div",undefined,"section-head");
+  heading.append(element("h2","确认研究范围"), button("编辑范围",()=>$("focus-btn").click(),"link"));
+  const facts = element("dl");
+  for (const [name,value] of [
+    ["研究要求", state.scope || "以研究问题和讨论记录为准"],
+    ["取数来源",state.source_groups.map(code=>state.settings.source_groups[code] || code).join("、") || "按研究问题选取"],
+    ["提纲",state.outline.join(" / ") || "根据已确认的范围拟定"],
+    ["篇幅", "约 " + state.target + " 字"]
+  ]) facts.append(element("dt",name),element("dd",value));
+  const write = button("确认范围，开始写作",()=>action("/write",{}),"action");
+  write.disabled = !state.settings.model;
+  const actions = element("div",undefined,"actions");
+  const sample = pricedSampleLink("查看组件价格样张 ↗");
+  matchesSample(row).then(same => {
+    if (same) sample.textContent = "打开同范围已生成报告 ↗";
+  }).catch(()=>{});
+  actions.append(write,sample);
+  sheet.append(heading,facts,actions);
+  return sheet;
+}
+const wideReader = matchMedia("(min-width: 1200px)");
+wideReader.addEventListener("change", () => {
+  const index = document.querySelector(".reader-index");
+  if (index) index.open = wideReader.matches;
+});
+function reportReader(row) {
+  const reader = element("div",undefined,"reader");
+  const index = element("details",undefined,"reader-index");
+  index.open = wideReader.matches;
+  index.append(element("summary","目录"));
+  const paper = documentView(row.markdown);
+  paper.querySelector("h2")?.remove();
+  for (const h of paper.querySelectorAll("h3")) {
+    h.tabIndex = -1;
+    index.append(button(h.textContent, () => {h.focus({preventScroll:true});h.scrollIntoView({block:"start"});}, "index-entry"));
+  }
+  const refs = element("section",undefined,"reader-evidence");
+  const used = citedEvidence(row);
+  refs.append(element("h3","本次报告已引用"), element("p",used.length + " 条证据", "caption"));
+  for (const source of used) {
+    const open = button("", () => showEvidence(source),"evidence-entry");
+    open.append(element("b",source.ref));
+    if (source.series?.length === 1 && source.metric) {
+      const [year,value] = source.series[0];
+      open.append(element("span",year+" 年 · "+source.metric.replace("标准晶硅组件年度","组件")),
+        element("strong",value+" "+source.unit),element("small",source.title),
+        element("small",source.locator.split(" · ")[0]));
+    } else {
+      open.append(element("span",source.locator || source.title),element("small",source.title));
+    }
+    refs.append(open);
+  }
+  reader.append(index,paper,refs);
+  return reader;
+}
+function citationGroup(sources, paragraph) {
+  const group = element("span",undefined,"citation-group");
+  const list = element("span",undefined,"citation-list");
+  list.hidden = true;
+  for (const source of sources) {
+    list.append(button("["+source.ref+"]",()=>showEvidence(source),"cite"));
+    if (source.metric?.includes("组件年度典型价") && source.series?.length === 1) {
+      const [year,value] = source.series[0];
+      if (paragraph.includes(String(value)) && paragraph.includes(String(year))) {
+        const direct = button(year+" · "+value+" "+source.unit,()=>showEvidence(source),"price-citation");
+        direct.setAttribute("aria-label",year+" 年典型价 "+value+" "+source.unit+" 的来源 ["+source.ref+"]");
+        group.append(direct);
+      }
+    }
+  }
+  const toggle = button("查看本段 "+sources.length+" 条依据",()=>{
+    list.hidden = !list.hidden;
+    toggle.setAttribute("aria-expanded",String(!list.hidden));
+    toggle.textContent = list.hidden ? "查看本段 "+sources.length+" 条依据" : "收起依据";
+  },"cite-toggle");
+  toggle.setAttribute("aria-expanded","false");
+  group.append(toggle,list);
+  return group;
+}
 function citedText(text, style) {
   const p = element("p", undefined, style);
-  const pieces = text.split(/(\*\*[^*\n]+\*\*|\[[\w-]+\])/g);
+  const sources = state.row?.evidence || (state.row?.mode === "fixture" ? state.settings.sources : []);
+  const catalog = new Map(sources.map(s=>["["+(s.ref || s.id)+"]",s]));
+  const pieces = text.split(/(\*\*[^*\n]+\*\*|(?:\[[\w-]+\][ 	]*)+)/g);
   for (const part of pieces) {
-    const source = (state.row?.evidence || state.settings.sources).find(s => "[" + (s.ref || s.id) + "]" === part);
-    if (source?.ref) {
-      p.append(button(part,() => dialog(source.ref+" · 数据出处",element("p",source.title),
-        element("p",source.locator),element("blockquote",source.text),
-        element("p",source.publisher+" · 采集于 "+source.fetched.slice(0,10)+" · 快照 "+source.digest.slice(0,10)),
-        ...evidenceSourceLinks(source)),"cite"));
-    } else if (source) p.append(button(part, () => showFixtureSource(source), "cite"));
-    else if (part.startsWith("**") && part.endsWith("**")) p.append(element("strong", part.slice(2, -2)));
-    else p.append(part);
+    if (part.startsWith("**") && part.endsWith("**")) {
+      p.append(element("strong",part.slice(2,-2)));
+      continue;
+    }
+    if (!part.startsWith("[")) {p.append(part); continue;}
+    const tokens = part.split(/(\[[\w-]+\])/g);
+    const refs = [...new Set(tokens.filter(token=>catalog.get(token)?.ref))];
+    if (!style && refs.length > 2 && tokens.every(t=>!t.trim() || catalog.has(t))) {
+      p.append(citationGroup(refs.map(ref=>catalog.get(ref)),text));
+      continue;
+    }
+    for (const token of tokens) {
+      const source = catalog.get(token);
+      if (source?.ref) p.append(button(token,()=>showEvidence(source),"cite"));
+      else if (source) p.append(button(token,()=>showFixtureSource(source),"cite"));
+      else p.append(token);
+    }
   }
   return p;
 }
@@ -306,12 +506,17 @@ function documentView(markdown) {
         tableNumber++;
       }
       const tr = element("tr");
-      for (const cell of line.slice(1,-1).split("|")) tr.append(element(first ? "th" : "td",cell.trim()));
+      for (const cell of line.slice(1,-1).split("|")) {
+        const field = element(first ? "th" : "td");
+        field.append(...citedText(cell.trim()).childNodes);
+        tr.append(field);
+      }
       table.append(tr);
       continue;
     }
     if (table && figures.has(tableNumber)) paper.append(dataFigure(figures.get(tableNumber)));
     table = null;
+    if (state.row?.approved && line.startsWith("运行方式")) continue;
     const citation = /^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)(.*)$/.exec(line);
     if (citation) {
       const p = element("p", undefined, "meta");
@@ -360,6 +565,7 @@ function render(row) {
   state.reference_ids = [...(row.spec?.reference_ids || [])];
   state.comparisonId = null;
   $("canvas").classList.add("thread");
+  $("canvas").classList.toggle("reading",row.status === "ready" && Boolean(row.spec));
   $("breadcrumb").textContent = row.question;
   const article = $("conversation");
   article.hidden = false;
@@ -376,8 +582,9 @@ function render(row) {
   if (brief) {
     article.append(element("div", row.approved ? "固定资料简报　/　已确认" : "固定资料简报　/　待人工核对", "byline"));
   } else {
-    article.append(element("div", row.question, "user"),element("div",
-      row.mode === "live" ? "光伏研究室 / " + row.model : "光伏研究室 / 固定资料示例", "byline"));
+    const title = row.spec && row.status === "ready" ? row.markdown.match(/^# (.+)$/m)?.[1] : null;
+    article.append(element("h1", title || row.question, "study-title"),element("div",
+      row.mode === "live" ? (row.archived ? "已生成的归档报告 · " : "研究模型 · ") + row.model : "光伏研究室 / 固定资料示例", "byline"));
   }
   if (row.spec?.comparison_id) article.append(comparisonLink(row.spec.comparison_id, "查看本次研究所用的对比报告"));
   if (row.spec?.turns?.length) {
@@ -386,7 +593,7 @@ function render(row) {
     thread.append(element("summary","研究范围讨论"));
     for (const [i,turn] of row.spec.turns.entries()) {
       if (i) thread.append(element("p",turn.question,"user"));
-      thread.append(element("p",turn.answer,"answer"));
+      thread.append(citedText(turn.answer,"answer"));
     }
     article.append(thread);
   }
@@ -397,13 +604,11 @@ function render(row) {
     state.outline = row.spec.outline || [];
     state.source_groups = row.spec.source_groups || [];
     focusLabel();
-    if (state.scope) article.append(element("p",state.scope,"caption"));
-    if (state.source_groups.length) article.append(element("p","取数范围 · "+
-      state.source_groups.map(code=>state.settings.source_groups[code]).join("、"),"caption"));
-    if (state.outline.length) article.append(element("p","指定提纲 · "+state.outline.join(" / "),"caption"));
-    const write = button("按这个范围写",()=>action("/write",{}),"action");
-    write.disabled = !state.settings?.model;
-    article.append(element("p","目标约 "+row.spec.target+" 字。可以继续补充要求，也可以开始写作。","caption"),write);
+    const layout = element("div",undefined,"planning-layout");
+    const discussion = article.querySelector(".details");
+    if (discussion) layout.append(discussion);
+    layout.append(scopeSheet(row));
+    article.append(layout);
   } else if (row.status === "running" && row.spec) {
     article.append(element("p",row.spec.progress || "已提交，正在准备研究任务…"));
   } else if (row.status === "running") {
@@ -436,16 +641,16 @@ function render(row) {
     if (row.spec) {
       const info = element("details",undefined,"details");
       info.append(element("summary","取数记录 · 正文 "+row.length+" 字 / 目标 "+row.spec.target+" 字"));
-      for (const n of row.retrieval) info.append(element("p",n.source+" · "+n.result));
+      for (const n of row.retrieval || []) info.append(element("p",n.source+" · "+n.result));
       article.append(info);
       if (row.operations?.length) article.append(operationsView(row.operations));
       if (row.writing_references?.length) article.append(usedReferences(row.writing_references));
-      article.append(reportReview(row));
-      article.append(documentView(row.markdown));
+      if (!row.archived) article.append(reportReview(row));
+      article.append(reportReader(row));
       const download = element("a","下载 Markdown");
-      download.href = "/api/research/" + row.id + "/markdown";
+      download.href = exportBase(row) + "/markdown";
       const evidenceFile = element("a","下载证据记录");
-      evidenceFile.href = "/api/research/" + row.id + "/evidence.json";
+      evidenceFile.href = exportBase(row) + "/evidence.json";
       const exports = element("div",undefined,"actions");
       exports.append(download,evidenceFile);
       article.append(exports);
@@ -461,10 +666,10 @@ function render(row) {
     const actions = element("div", undefined, "actions");
     if (brief) {
       const md = element("a","下载 Markdown");
-      md.href = "/api/research/" + row.id + "/markdown";
+      md.href = exportBase(row) + "/markdown";
       actions.append(md);
     }
-    if (row.spec && !row.approved) actions.append(button("润色草稿", () => {
+    if (row.spec && !row.approved && !row.archived) actions.append(button("润色草稿", () => {
       const editor = element("textarea");
       editor.className = "draft-editor";
       editor.rows = 16;
@@ -484,17 +689,27 @@ function render(row) {
     },"link"));
     if (row.approved) {
       const download = element("a", "下载已核对的 PDF", "action");
-      download.href = "/api/research/" + row.id + "/pdf";
+      download.href = exportBase(row) + "/pdf";
       actions.append(download);
-    } else actions.append(button("核对并导出 PDF", () => dialog("已核对这份草稿？",
+    } else if (!row.archived) actions.append(button("核对并导出 PDF", () => dialog("已核对这份草稿？",
       element("p", "请检查报告中的指标、单位及出处。确认后将保存本次核对件。"),
       button("确认并生成 PDF", () => { $("dialog").close(); action("/approve", {confirm: true}); }, "action")), "action"));
     if (brief) article.querySelector(".paper h2").after(actions);
-    else article.append(actions);
-    for (const turn of row.answers) article.append(element("div", turn.question, "user"),
+    else if (row.spec) {
+      const exports = article.querySelector(".reader").nextElementSibling;
+      exports.prepend(...actions.children);
+      const reader = article.querySelector(".reader");
+      const metadata = [...article.children].filter(el => el.tagName === "DETAILS");
+      reader.before(exports);
+      article.append(...metadata);
+    } else article.append(actions);
+    for (const turn of row.answers || []) article.append(element("div", turn.question, "user"),
       element("div", "模型答复 · 据本次草稿", "byline"), citedText(turn.answer, "answer"));
   }
   controls();
+}
+function exportBase(row) {
+  return row.archived ? "/api/samples/module-prices" : "/api/research/" + row.id;
 }
 function watch(row, version) {
   clearTimeout(state.timer);
@@ -518,7 +733,7 @@ async function select(key) {
   state.busy = false;
   notice("");
   try {
-    const row = await api("/" + key);
+    const row = key === "sample-price" ? await requestJSON("/api/samples/module-prices") : await api("/" + key);
     if (version !== state.version) return;
     window.history.replaceState(null, "", "#" + key);
     $("prompt").value = "";
@@ -579,11 +794,12 @@ async function init() {
   $("model-info").classList.toggle("live", Boolean(model));
   $("compare").disabled = false;
   exampleFacts(state.settings.fixture_facts || []);
+  loadPriceStrip();
   $("workflow").value = "discuss";
   $("workflow").onchange = controls;
   const originalKey = location.hash.slice(1);
   fresh();
-  if (/^[a-f0-9]{32}$/.test(originalKey)) await select(originalKey);
+  if (originalKey === "sample-price" || /^[a-f0-9]{32}$/.test(originalKey)) await select(originalKey);
   else if (originalKey === "library") {
     window.history.replaceState(null, "", "#library");
     openLibrary();
@@ -592,7 +808,7 @@ async function init() {
     const key = location.hash.slice(1);
     if (key === "library") {
       openLibrary();
-    } else if (/^[a-f0-9]{32}$/.test(key)) {
+    } else if (key === "sample-price" || /^[a-f0-9]{32}$/.test(key)) {
       if ($("dialog").open) $("dialog").close();
       select(key);
     } else if (!key) {

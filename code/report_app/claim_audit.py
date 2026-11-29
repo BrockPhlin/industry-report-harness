@@ -4,6 +4,7 @@ from decimal import Decimal, InvalidOperation
 import re
 import unicodedata
 
+from . import module_prices
 from .provinces import REGIONS
 from .series_growth import growth_issues
 from .trade import COUNTRIES
@@ -15,7 +16,7 @@ MONTH = re.compile(r"(?<!\d)(1[0-2]|[1-9])\s*(?:[-—–至到]\s*(1[0-2]|[1-9])
 NUMBER = r"(?<![\d.])([+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*"
 UNITS = {
     "GWdc", "GWac", "GW", "MW", "TW", "kW", "TWh", "GWh", "MWh", "kWh", "kWh/人",
-    "亿欧元", "亿美元", "亿元", "万元", "美元/kWh", "美元/MWh", "美元/W", "元/千瓦时",
+    "亿欧元", "亿美元", "亿元", "万元", "美元/kWh", "美元/MWh", "美元/W", "元/W", "元/千瓦时",
     "万亿千瓦时", "亿千瓦时", "万千瓦时", "千瓦时", "亿千瓦", "万千瓦", "千瓦", "万吨", "吨",
     "个百分点", "%", "欧元", "美元",
 }
@@ -37,7 +38,8 @@ DERIVED = re.compile(r"估算|折合|换算|约为|约合|折算|四舍五入|�
 
 
 def normalized(text):
-    return unicodedata.normalize("NFKC", str(text)).replace("−", "-")
+    text = unicodedata.normalize("NFKC", str(text)).replace("−", "-")
+    return re.sub(r"(?<=\d)\s*(?:人民币)?元\s*/\s*[瓦Ww]", " 元/W", text)
 
 
 def decimal_value(value):
@@ -167,6 +169,12 @@ def scope_check(context, prefix, observations):
             continue
         if windows and metric_periods and not windows.intersection(metric_periods):
             continue
+        if obs.metric.startswith(module_prices.PREFIX):
+            price_context = re.sub(r"[^,，；;]*(?:不能|并非|不是|缺少|不采用|不代表|不等于)[^,，；;]*[,，；;]", "", context)
+            unsupported = re.search(r"月度|逐月|现货|加权|成交均价|月均|季度|上半年|下半年|\d{1,2}月", price_context)
+            stat = re.findall(r"典型|最低|最高", context)
+            if unsupported or (len(set(stat)) == 1 and stat[0] not in obs.metric):
+                continue
         if incompatible_metric(context, obs.metric):
             continue
         if re.search(r"规上工业|规模以上工业", context) and "全国光伏发电量" in obs.metric:

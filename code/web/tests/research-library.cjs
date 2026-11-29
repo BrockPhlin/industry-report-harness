@@ -29,7 +29,7 @@ async function libraryTest(browser, width, height, baseURL, empty) {
     const modal = page.getByRole("dialog",{name:"资料库"});
     await modal.locator(".library-card").first().waitFor();
     assert.equal(await modal.locator(".library-card").count(), reports.length);
-    const first = reports.find(r=>r.role==="industry");
+    const first = reports.find(r=>r.role==="industry" && r.sections?.length);
     const other = reports.find(r=>r.role==="method");
     const firstCard = modal.locator(".library-card").filter({has:page.getByRole("heading",{name:first.title,exact:true})});
     assert.ok((await firstCard.innerText()).includes(first.year + " 年出版"));
@@ -50,7 +50,10 @@ async function libraryTest(browser, width, height, baseURL, empty) {
     }
     await modal.getByRole("button",{name:"原始数据",exact:true}).click();
     if (empty) {
-      await modal.getByText(/本机还没有可查询的统计观测/).waitFor();
+      await modal.locator(".query-results td").first().waitFor();
+      const rows = await get("/observations?region=China&start=2023&end=2025&metric=标准晶硅组件年度");
+      assert.equal(rows.length,9);
+      assert.ok(rows.every(row=>row.publisher==="IEA PVPS"));
     } else {
       await modal.getByLabel("查询地区").selectOption("China");
       await modal.getByLabel("起始年份").fill("2020");
@@ -97,7 +100,7 @@ async function libraryTest(browser, width, height, baseURL, empty) {
       await page.getByRole("button",{name:"参考报告 · 2"}).waitFor();
       await page.getByLabel("研究问题",{exact:true}).fill("请比较光伏新增装机并注明口径。");
       await page.getByRole("button",{name:"发送问题"}).click();
-      await page.getByRole("button",{name:"按这个范围写"}).waitFor();
+      await page.getByRole("button",{name:"确认范围，开始写作"}).waitFor();
       const id = new URL(page.url()).hash.slice(1);
       const row = await get("/" + id);
       assert.deepEqual(row.spec.reference_ids,[first.id,other.id]);
@@ -119,6 +122,17 @@ async function libraryTest(browser, width, height, baseURL, empty) {
       await page.getByRole("button",{name:"保存",exact:true}).click();
       await page.getByRole("dialog").waitFor({state:"hidden"});
       assert.deepEqual((await get("/" + id)).spec.reference_ids, [other.id]);
+      await page.goto("/");
+      await page.locator("#use-price").click();
+      await page.getByRole("button",{name:"约 800 字"}).waitFor();
+      await page.locator("#send").click();
+      const scopeSheet = page.locator(".scope-sheet");
+      await scopeSheet.getByRole("link",{name:/同范围/}).waitFor();
+      await scopeSheet.getByRole("button",{name:"编辑范围"}).click();
+      await page.getByLabel("目标正文字数").fill("1500");
+      await page.getByRole("button",{name:"保存",exact:true}).click();
+      await scopeSheet.getByRole("link",{name:/查看组件价格样张/}).waitFor();
+      assert.equal(await scopeSheet.getByRole("link",{name:/同范围/}).count(),0);
     }
     assert.deepEqual(errors,[]);
     return {width,model,reports:reports.length,observations:data.observations,passages:data.passages,

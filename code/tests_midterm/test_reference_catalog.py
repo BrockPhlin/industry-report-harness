@@ -23,7 +23,11 @@ class ReferenceCatalogTests(unittest.TestCase):
         for card in cards:
             self.assertEqual(set(card), {"id", "title", "publisher", "year", "role", "topics", "summary", "sections", "url"})
             self.assertTrue(all(isinstance(t, str) and t for t in card["topics"]))
-            self.assertTrue(card["summary"] and card["sections"])
+            self.assertTrue(card["summary"])
+            if card["id"] == "cpia-roadmap-2024-2025":
+                self.assertEqual(card["sections"], [])
+            else:
+                self.assertTrue(card["sections"])
             for section in card["sections"]:
                 self.assertEqual(set(section), {"locator", "lesson"})
                 self.assertTrue(section["lesson"])

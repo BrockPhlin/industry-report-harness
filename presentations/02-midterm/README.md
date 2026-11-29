@@ -1,12 +1,13 @@
 # 第11组中期汇报 · 光伏产业报告生成系统
 
-**主讲人：程文博。** 展示从一个可以现场检验的问题开始：2024 年全国光伏发电新增装机写成 2.78 亿千瓦，这个数从哪里来？去掉国家能源局资料后，交给研究员的 PDF 里还会写这个数吗？用同一个指标，可以比较两套开源框架怎样交回证据，再看本组的程序怎样补查、写报告并交人核对。
+**主讲人：程文博。** 全程 11 页、6 分 40 秒，含 90 秒产品操作。先问“这几年，中国光伏组件变便宜了吗？”，现场确认研究范围，再打开按同样条件生成的报告，核对 2024 年典型价 0.70 元/W 的原表。随后用装机指标解释两种框架如何交回工具结果，以及拿掉来源后同一栏发生了什么。
 
 | 要做的事 | 打开什么 |
 | --- | --- |
-| 上台展示 | [可编辑 PPTX](ppt/第11组_中期展示_v1.1.pptx) · [展示 PDF](ppt/第11组_中期展示_v1.1.pdf) · [逐页讲稿](ppt/讲稿.md) |
-| 提交系统设计报告 | [报告 PDF](report/第11组_系统设计报告_v1.1.pdf) · [可编辑 TeX](report/第11组_系统设计报告_v1.1.tex) · [正文源稿](report/report.md) |
+| 上台展示 | [可编辑 PPTX](ppt/第11组_中期展示_v1.2.pptx) · [展示 PDF](ppt/第11组_中期展示_v1.2.pdf) · [逐页讲稿](ppt/讲稿.md) |
+| 提交系统设计报告 | [报告 PDF](report/第11组_系统设计报告_v1.2.pdf) · [可编辑 TeX](report/第11组_系统设计报告_v1.2.tex) · [正文源稿](report/report.md) |
 | 演示前排练 | [启动工作台](../../README.md) · [完整讲稿](briefing/中期汇报完整讲稿.md) · [展示框架](ppt/中期PPT框架.md) |
+| 现场操作与同题归档 | [打开本机工作台](http://127.0.0.1:8765/) · [同题归档入口](http://127.0.0.1:8765/#sample-price) · [归档 PDF](evidence/module-prices/report.pdf) · [会话和范围](evidence/module-prices/session.json) · [证据定位](evidence/module-prices/evidence.json) |
 | 回答技术追问 | [技术供稿](briefing/许子萌_中期技术供稿.md) · [框架工具回传、模型运行与中断恢复记录](evidence/README.md) |
 | 核对数据和缺项 | [三项指标及出处](evidence/中期来源表.md) · [真实 GLM 完整资料](evidence/光伏简报_GLM完整资料.pdf) · [真实 GLM 缺装机资料](evidence/光伏简报_GLM缺装机资料.pdf) · [独立离线同栏复跑](evidence/郭润航_样张说明.md) |
 
@@ -16,9 +17,9 @@
 
 | 展示页 | 图中要追的问题 | 可单独放大查看 |
 | --- | --- | --- |
-| 第 4 页 · DeepSeek Harness | 模型要求查装机时，谁执行检索？原始数据怎样回到下一轮请求？ | [MCP 工具调用图](ppt/media/deepseek-harness-mcp.svg) · [本机工具回执 E4](evidence/deepseek-harness.json) |
-| 第 5 页 · Pi CLI | 同一个检索怎样注册成工具？从哪些事件能看出它已执行并返回？ | [扩展与事件图](ppt/media/pi-cli-events.svg) · [本机工具回执 E5](evidence/pi-cli.json) |
-| 第 6 页 · 本组系统 | 固定简报和自定义联网研究分别从哪里取数？研究员何时核对并导出？ | [工作台运行架构图](ppt/media/report-runtime.svg) · [真实模型样张与运行记录](evidence/README.md) |
+| 第 6 页 · DeepSeek Harness | 模型要求查装机时，谁执行检索？原始数据怎样回到下一轮请求？ | [MCP 工具调用图](ppt/media/deepseek-harness-mcp.svg) · [本机工具回执 E4](evidence/deepseek-harness.json) |
+| 第 7 页 · Pi CLI | 同一个检索怎样注册成工具？从哪些事件能看出它已执行并返回？ | [扩展与事件图](ppt/media/pi-cli-events.svg) · [本机工具回执 E5](evidence/pi-cli.json) |
+| 第 8 页 · 本组系统 | 固定简报和自定义联网研究分别从哪里取数？研究员何时核对并导出？ | [工作台运行架构图](ppt/media/report-runtime.svg) · [真实模型样张与运行记录](evidence/README.md) |
 
 ## 谁交了什么
 

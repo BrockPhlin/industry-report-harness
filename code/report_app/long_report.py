@@ -21,6 +21,7 @@ from .nbs import (
     SCOPE as NBS_SCOPE,
 )
 from .policy import TAX_TOPICS
+from . import module_prices
 from .solar_data import SOURCE_GROUPS, match_score
 from .series_growth import repair_growth
 from .provinces import region_name
@@ -115,7 +116,7 @@ def discuss(config, question, turns, message, *, references=()):
     return answer(
         config,
         "你和用户一起确定光伏研究的任务书。结合之前的讨论，回应新消息，给可以调整的具体范围或章节建议。"
-        "每轮只问一两个最关键的问题。若已清楚，用几句话复述约定并提示点击「按这个范围写」。"
+        "每轮只问一两个最关键的问题。若已清楚，用几句话复述约定并提示点击「确认范围，开始写作」。"
         "现在尚未取数，请勿给任何未经验证的市场数字。回答控制在180字。"
         + ("\n" + REFERENCE_RULE if notes else ""),
         attach_notes({"初始需求": question, "此前对话": turns, "本轮": message}, notes),
@@ -175,6 +176,7 @@ def make_plan(config, question, scope, turns, target, outline=(), source_groups=
         config,
         f"""你是光伏行业研究编辑。按任务和用户最后一次修订设计提纲。默认中国，国际对标时尊重指定地区。
 可检索中国官方发布、2021至2025年分省光伏并网年表、2025与2026年上半年和前三季度分省表、2021至2025年光伏发电利用率、2025年起国家统计局规上工业太阳能发电量和同比、国际装机和发电、组件基准价、光伏平准化成本，以及2022年起UN Comtrade光伏组件和未组装电池片的分市场贸易额。欧洲从中国进口组件可用Eurostat的月度数据，欧盟地区填European Union。
+中国标准晶硅组件价格可查 IEA PVPS 2023至2025年的年度最低、典型和最高价，单位元/W；没有月度现货价或加权成交均价。
 国际报告也可使用 IEA PVPS 全球直流装机、中国交流并网调查，以及 IRENA 的公用事业级光伏平准化发电成本原件。
 可选择制造、价格、分布式、技术、市场、政策等自定义议题；缺少覆盖时安排说明证据边界。绝不擅自添加企业、年份或地域。
 只输出 JSON，对象含 title（具体题目）、regions（最多6个地区，国家用英文名，全球填World，中国省级地区填中文简称如浙江、江苏）、start、end（整数年份）、
@@ -458,7 +460,7 @@ def numbers(text):
 
 
 QUANTITY = re.compile(
-    r"([+−-]?\d+(?:\.\d+)?)\s*(个百分点|亿美元|亿欧元|元/千瓦时|美元/kWh|美元/MWh|美元/W|万亿千瓦时|亿千瓦时|万千瓦时|亿千瓦|万千瓦|万吨|千瓦时|TWh|GWh|kWh/人|GWdc|GWac|GW|MW|%|％)"
+    r"([+−-]?\d+(?:\.\d+)?)\s*(个百分点|亿美元|亿欧元|元/千瓦时|美元/kWh|美元/MWh|美元/W|元/W|万亿千瓦时|亿千瓦时|万千瓦时|亿千瓦|万千瓦|万吨|千瓦时|TWh|GWh|kWh/人|GWdc|GWac|GW|MW|%|％)"
 )
 
 
@@ -557,7 +559,14 @@ def validate_paragraphs(raw, catalog, lo, hi):
         if mismatches:
             pairs = "、".join(str(v) + u for v, u in sorted(mismatches))
             problems.append(f"第{index}段的数值和单位组合与所引原文不一致：{pairs}")
-        observations = mismatched_observations(text, (catalog[k] for k in refs))
+        cited = [catalog[k] for k in refs]
+        if any(row.get("metric", "").startswith(module_prices.PREFIX) for row in cited):
+            from .claim_audit import audit_claims
+            check = audit_claims(text + " " + " ".join(f"[{k}]" for k in refs), cited)
+            if any(c["status"] == "mismatch" and c["unit"] == module_prices.UNIT
+                   for claim in check["claims"] for c in claim["checks"]):
+                problems.append(f"第{index}段的组件价格和所引原表的年份、年度价格类型或数值不符")
+        observations = mismatched_observations(text, cited)
         if observations:
             problems.append(f"第{index}段各地区或年度的数值对应有误：{'、'.join(observations)}")
         result.append(text.strip() + " " + " ".join(f"[{k}]" for k in dict.fromkeys(refs)))
@@ -674,6 +683,10 @@ analysis 写成可直接纳入研究报告的文字，讲清可核对的比较�
             for key in keys:
                 ref, claim = anchors[key]
                 fact = claim + "。"
+                if fact in facts:
+                    refs.append(ref)
+                    seen.add(key)
+                    continue
                 if size + length_of(fact) <= ceiling:
                     facts.append(fact)
                     refs.append(ref)
@@ -690,6 +703,7 @@ analysis 写成可直接纳入研究报告的文字，讲清可核对的比较�
                     and not re.search(r"[\[\]#{}]|(?<![A-Za-z0-9])E\d+\s*[:：]", sentence)
                     and numbers(sentence) <= allowed_numbers
                     and not quantities(sentence)
+                    and sentence not in support
                     and not any(sentence.strip("。！？ ") in fact for fact in facts)
                     and size + length_of(sentence) <= ceiling
                 ):
@@ -722,6 +736,7 @@ def write_part(config, task, plan, evidence, heading, target, previous, style):
 上半年新增只比较上年同期，上半年的累计容量时点为六月底。上半年、前三季度、全年分别取数，累计时点不互相替代。
 制造产量中的“发布下限”须用“超过”等原有口径表达。工信部与机电商会数据可分别列示，直接拼接不能作为同比依据。注明机构和所统计的产品范围。
 贸易须标明报告方、商品和伙伴。出口申报目的地可含中转地，不可当作最终消费地。进口伙伴按报告方原产地口径。不同产品的金额、国家进口镜像、组件物理容量须分别说明。
+中国标准晶硅组件年度价格的最低、典型、最高三列须逐年对应，不写作现货、月均价、加权均价或系统总价。标有“本组口径说明”的文字是本组对表格字段的解读。只能说表中未提供成交权重或月度序列，不能声称原报告明确解释典型值的算法或统计含义。
 IEA PVPS 全球趋势的直流侧容量单位为GWdc，中国调查交流侧的单位为GWac。不同口径只并列说明，不计算差值、比率、排名或同比。IRENA 新投运的公用事业级光伏平准化发电成本按2025年美元/MWh报告，不能当作组件报价、园区电价或项目投资回报。
 Eurostat按欧洲进口申报方统计来自中国的给定商品，使用欧元。按相同月份窗口比较，欧盟合计已包括成员国。所引统计能说明申报金额与覆盖对象，不支持判定中转的数量、路线或终端需求。
 国家统计局规上工业太阳能发电量只涵盖统计范围内的工业企业。单月与期内累计分别引原表，1—2月合并发布，不能把公布的单月值相加来替代原表累计值，也不能用上年已经发布的绝对量替代原表可比口径的同比。
@@ -762,6 +777,18 @@ Eurostat按欧洲进口申报方统计来自中国的给定商品，使用欧元
 
 def coverage(config, task, evidence, plan):
     """Treat gaps as reportable constraints; an unrelated corpus cannot support a study."""
+    price_gap = None
+    if evidence and all(row.get("data_url") in module_prices.TABLES for row in evidence):
+        price_gap = module_prices.annual_only_gap(task)
+        if price_gap == "unsupported":
+            raise AppError("所选资料只公布年度组件最低、典型和最高价，无法据此生成逐月、现货或加权均价报告。请调整范围或增加相应资料。")
+        if set(plan.get("source_groups", [])) == {"module_prices"} and module_prices.price_question(plan, task):
+            # The catalogue includes every structured cell. Sampling three examples
+            # per chapter can hide a whole column from a qualitative model check.
+            limits = module_prices.coverage_gaps(plan, evidence)
+            if price_gap == "partial":
+                limits.append(module_prices.SCOPE)
+            return limits
     measures, articles = {}, {}
     for row in evidence:
         if row.get("series"):
@@ -774,6 +801,9 @@ def coverage(config, task, evidence, plan):
         # Coverage only needs to see enough context to identify an available
         # metric or policy. Exact values are attached to the writing step.
         for row in choose_evidence(evidence, section)[:3]:
+            samples[row["ref"]] = row
+    for row in evidence:
+        if row.get("metric") in module_prices.METRICS.values():
             samples[row["ref"]] = row
     for group in articles.values():
         for row in group[:2]:
@@ -805,6 +835,8 @@ def coverage(config, task, evidence, plan):
     ]
     if not raw["usable"]:
         raise AppError("现有资料不能支持这个研究范围。" + " ".join(limits))
+    if price_gap == "partial" and module_prices.SCOPE not in limits:
+        limits.append(module_prices.SCOPE)
     return limits
 
 
@@ -880,6 +912,8 @@ def review_scope(config, task, title, paragraphs, evidence, limits):
 上半年、前三季度、全年和各自的累计时点不得直接互换。把上半年读成半年末单月数据时删除相应句子。
 原表说存在统计数据修正时，不能断言某个负值具体由何种调整造成，除非有专项说明。
 工信部与机电商会发布口径各自保留。将“超过”的下限写成确定产量，或用跨机构公布值计算同比，均须删除该句。
+本组价格口径说明是本组对原表字段的解读。若把有关交易权重或月度序列的判断归为原报告作者的声明，应删除该句。
+IEA PVPS 中国标准晶硅组件年度表只提供三个年度报告值，把典型价写成加权均价、月度价格或现货报价的句子应删除。
 比较IEA PVPS直流侧、交流侧和其他来源时，不能将GWdc写作GWac，或用差值推断漏统计、建设缺口或实际项目变化。LCOE不等于零售电价、组件单价或买卖成交价。
 将规划目标表述为已经建成的数字应删除。
 光伏出口退税公告的附件有多项商品，不能将本次引用的两种光伏商品写成整个附件的全名单，也不能由该公告判断单票业务是否已满足其他申报要求。
@@ -1243,6 +1277,17 @@ def report_tables(plan, evidence, cited, target):
     """Use the actual data windows, with table titles separating incomparable periods."""
     selected = []
     table_limit = min(8, max(1, round(target / 800)))
+    price_columns = {metric: metric.removeprefix(module_prices.PREFIX) for metric in module_prices.METRICS.values()}
+    prices = [dict(row, region=price_columns[row["metric"]]) for row in evidence
+              if row.get("metric") in price_columns and row.get("series")]
+    if prices and (any(row["ref"] in cited for row in prices)
+                   or set(plan.get("source_groups", [])) == {"module_prices"}):
+        years = range(max(1900, plan["start"]), min(date.today().year, plan["end"]) + 1)
+        table = table_for_series(prices, "中国标准晶硅组件年度价格", module_prices.UNIT,
+                                 list(price_columns.values()), 1, expected_years=years)
+        selected.append(table)
+        if len(selected) >= table_limit or set(plan.get("source_groups", [])) == {"module_prices"}:
+            return selected
     eurostat_totals = {}
     for row in evidence:
         metric = row.get("metric", "")
@@ -1352,7 +1397,10 @@ def chart_data(table):
     refs = re.findall(r"\[(E\d+)\]", table[1])
     regions = [v.strip() for v in table[2].strip("|").split("|")][1:]
     rows = [[v.strip() for v in line.strip("|").split("|")] for line in table[4:]]
-    if len(regions) == 2 and regions[1] == "原表同比（%）":
+    if regions == ["最低价", "典型价", "最高价"]:
+        caption += " · 年度典型价"
+        cells = [(r[0], r[2]) for r in rows]
+    elif len(regions) == 2 and regions[1] == "原表同比（%）":
         caption += " · " + regions[0]
         cells = [(r[0], r[1]) for r in rows if not r[0].endswith("年1—2月")][-8:]
     elif len(regions) == 1:
@@ -1440,6 +1488,8 @@ def assemble(plan, evidence, notices, chapters, summary, limits, target, style, 
     metrics = {r["metric"] for r in used_rows if r.get("series")}
     if metrics:
         body.append("正文与附表采用显示精度，可在资料库核对原始值。")
+    if metrics.intersection(module_prices.METRICS.values()):
+        body.append(module_prices.SCOPE)
     if any("含光热" in metric for metric in metrics):
         body.append("含光热的太阳能装机与纯光伏装机分别列示。")
     if any(metric.startswith((NBS_LEVEL, NBS_CELL_LEVEL)) for metric in metrics):

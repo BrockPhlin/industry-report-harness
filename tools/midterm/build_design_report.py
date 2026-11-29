@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "presentations/02-midterm/report"
-VERSION = "v1.1"
+VERSION = "v1.2"
 TITLE = "第11组_系统设计报告_" + VERSION
 FIGURES = ("workbench-architecture", "section-flow")
 IMAGE = re.compile(r"!\[([^]]+)\]\(([^)]+)\)\{width=(\d+)%\}")

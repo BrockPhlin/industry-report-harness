@@ -1,13 +1,18 @@
 "use strict";
 
-const libraryKinds = {data:"统计资料", policy:"政策文件", study:"研究报告", release:"发布原文"};
+const libraryKinds = {data:"统计数据", policy:"政策文件", study:"光伏研究", release:"发布原文"};
 
-function reportCard(report, picker) {
+function reportCard(report, picker, verified) {
   const card = element("div", undefined, "library-card");
   const title = element("h4", report.title);
   const published = report.year ? report.year + " 年出版" : "";
-  card.append(title, element("p", [report.publisher, published].filter(Boolean).join(" · "), "library-meta"),
-    element("p", report.summary));
+  const metadata = element("div",undefined,"record-metadata");
+  const badge = element("span",verified ? "已核对入库" : "可查阅","record-status");
+  metadata.append(element("p",[report.publisher,published].filter(Boolean).join(" · "),"library-meta"),badge);
+  if (verified) metadata.append(element("p",verified.locator+" · "+verified.observations+" 条观测","library-meta"));
+  const entry = element("div",undefined,"record-title");
+  entry.append(title,element("p",report.summary));
+  card.append(entry,metadata);
   const foot = element("div", undefined, "library-card-foot");
   if (picker) {
     const choice = element("label");
@@ -46,7 +51,7 @@ function usedReferences(reports) {
   return panel;
 }
 
-function reportsView(reports, picker, selectedIds) {
+function reportsView(reports, picker, selectedIds, verified) {
   const container = element("div");
   if (!reports.length) {
     container.append(element("p", "参考目录里还没有报告。"));
@@ -65,9 +70,14 @@ function reportsView(reports, picker, selectedIds) {
       const group = element("section", undefined, "library-group");
       group.append(element("h3", title));
       if (role === "method") group.append(element("p", "这些报告提供章节组织、图表和论证写法。光伏数据另查原始来源。", "library-meta"));
+      if (items.length) {
+        const head = element("div",undefined,"catalog-head");
+        for (const text of ["报告名称与内容","出版与收录","使用方式"]) head.append(element("span",text));
+        group.append(head);
+      }
       if (!items.length) group.append(element("p", "这个类别还没有收录报告。"));
       for (const report of items) {
-        const card = reportCard(report, picker);
+        const card = reportCard(report, picker, verified.get(report.id));
         if (!picker && selectedIds.includes(report.id)) card.append(element("small", "这份研究已选用"));
         group.append(card);
       }
@@ -86,6 +96,7 @@ function reportsView(reports, picker, selectedIds) {
 
 function sourceView(data) {
   const body = element("div");
+  body.append(element("p","按发布机构查原文。展开摘记可查看报告检索时读到的段落。","caption"));
   const filter = element("select");
   filter.setAttribute("aria-label", "筛选来源类别");
   for (const [key,text] of Object.entries({all:"全部来源", ...libraryKinds})) {
@@ -105,7 +116,7 @@ function sourceView(data) {
       if (source.observations) meta.push(source.observations + " 条观测");
       if (source.passages) meta.push(source.passages + " 条入库摘记");
       if (source.checked) meta.push("核对于 " + source.checked.slice(0,10));
-      card.append(link(source.title, source.url), element("p", meta.filter(Boolean).join(" · "), "library-meta"));
+      card.append(element("span", source.reference_id && source.locator ? "已核对入库" : source.observations || source.passages ? "已入库" : "来源目录", "record-status"),link(source.title, source.url), element("p", meta.filter(Boolean).join(" · "), "library-meta"));
       if (source.passages > 0) card.append(sourcePassages(source));
       list.append(card);
     }
@@ -145,7 +156,7 @@ function sourcePassages(source) {
 function observationView(data) {
   const body = element("div");
   const count = element("p", data.observations.toLocaleString() + " 条入库观测 · " + data.passages.toLocaleString() + " 条入库摘记");
-  body.append(count);
+  body.append(element("h3","本机入库的统计资料"),count);
   if (!data.regions.length) {
     body.append(element("p", "本机还没有可查询的统计观测。可以先阅读参考报告或查看已有来源。"));
     return body;
@@ -199,13 +210,13 @@ function observationView(data) {
       if (current !== request) return;
       const table = element("table");
       const header = table.createTHead().insertRow();
-      for (const name of ["年份","指标","数值","发布机构"]) header.append(element("th",name));
+      for (const name of ["年份","指标","数值","发布机构","原表位置"]) header.append(element("th",name));
       const tbody = table.createTBody();
       for (const row of rows) {
         const tr = tbody.insertRow();
         const original = element("td");
         original.append(link(row.value + " " + row.unit, row.url));
-        tr.append(element("td",row.year),element("td",row.metric),original,element("td",row.publisher));
+        tr.append(element("td",row.year),element("td",row.metric),original,element("td",row.publisher),element("td",data.sources.find(s=>s.url === row.url)?.locator || "见原文"));
       }
       list.replaceChildren(rows.length ? table : element("p", "这个条件下还没有入库观测。"));
       if (rows.length === 1200) list.prepend(element("p","已显示前 1200 条。可用年份或指标缩小范围。"));
@@ -266,6 +277,10 @@ function openLibrary() {
   }
   const panels = new Map();
   let libraryData;
+  function loadLibrary() {
+    libraryData ||= api("/library").catch(err => {libraryData = null; throw err;});
+    return libraryData;
+  }
   let active = "";
   async function view(tab) {
     active = tab;
@@ -276,11 +291,24 @@ function openLibrary() {
     try {
       let panel;
       if (tab === "reports") {
-        const {reports} = await api("/references");
-        panel = reportsView(reports, picker, selectedIds);
+        const [{reports}, data] = await Promise.all([api("/references"), loadLibrary().catch(()=>null)]);
+        const verified = new Map((data?.sources || []).filter(s=>s.reference_id && s.observations)
+          .map(s=>[s.reference_id,s]));
+        panel = reportsView(reports, picker, selectedIds, verified);
+        if (!data) panel.prepend(element("p","本机入库状态暂时无法读取，仍可查阅出版方原文。","caption"));
+      } else if (tab === "cited") {
+        panel = element("div");
+        const records = citedEvidence(row);
+        panel.append(element("p", "按本次报告正文及附表中的证据编号列出，共 " + records.length + " 条。","caption"));
+        for (const item of records) {
+          const card = element("div",undefined,"source-record");
+          card.append(element("span","本次报告已引用","record-status"), element("strong",item.ref+" · "+item.title),
+            element("p",item.publisher+" · "+item.locator,"library-meta"),
+            element("blockquote",item.text),...evidenceSourceLinks(item));
+          panel.append(card);
+        }
       } else {
-        libraryData ||= api("/library").catch(err => { libraryData = null; throw err; });
-        const data = await libraryData;
+        const data = await loadLibrary();
         panel = tab === "data" ? observationView(data) : sourceView(data);
       }
       panels.set(tab, panel);
@@ -289,7 +317,9 @@ function openLibrary() {
       if (active === tab) content.replaceChildren(element("p",err.message), button("重新读取",()=>view(tab),"link"));
     }
   }
-  for (const [key,name] of [["reports","参考报告"], ["data","原始数据"], ["sources","来源与政策"]]) {
+  const categories = [["reports","参考报告"], ["data","原始数据"], ["sources","来源与政策"]];
+  if (row?.spec && row.status === "ready") categories.push(["cited","本次报告已引用"]);
+  for (const [key,name] of categories) {
     const tab = button(name, () => view(key));
     tab.dataset.key = key;
     tabs.append(tab);
@@ -297,7 +327,7 @@ function openLibrary() {
   root.append(tabs, content, footer);
   dialog("资料库", root);
   $("dialog").addEventListener("close", () => {
-    if (location.hash === "#library") window.history.replaceState(null,"",row ? "#" + row.id : location.pathname);
+    if (location.hash === "#library") window.history.replaceState(null,"",row?.archived ? "#sample-price" : row ? "#" + row.id : location.pathname);
   }, {once:true});
   view("reports");
 }

@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
+const {createHash} = require("node:crypto");
 const { chromium } = require("playwright");
 
 const url = new URL(process.argv[2]);
@@ -91,6 +92,54 @@ async function verify(browser, name, width, height) {
   } finally {await context.close();}
 }
 
+// Open the shipped, read-only GLM report on a clean install and follow its real artifacts.
+async function archive(browser, width) {
+  const ctx = await browser.newContext({baseURL:url.origin,viewport:{width,height:900},acceptDownloads:true});
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", err=>errors.push(err.message));
+  try {
+    await page.goto("/");
+    await page.locator('.sample-actions a[href="#sample-price"]').click();
+    const reader = page.locator(".reader");
+    await reader.waitFor();
+    await page.reload();
+    await reader.waitFor();
+    assert.equal(new URL(page.url()).hash,"#sample-price");
+    assert.ok(await page.locator("#composer").isHidden());
+    assert.equal(await page.getByRole("button",{name:"润色草稿"}).count(),0);
+    assert.equal(await reader.locator(".reader-index").evaluate(el=>el.open),width >= 1200);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1));
+    const apiPrefix="/api/samples/module-prices";
+    const entry = await (await ctx.request.get(apiPrefix)).json();
+    assert.equal(entry.archived,true);
+    const e=entry.evidence.find(s=>s.metric?.includes("典型价") && s.locator.includes("2024年"));
+    const direct = reader.getByRole("button",{name:"2024 年典型价 0.70 元/W 的来源 ["+e.ref+"]",exact:true}).first();
+    await direct.click();
+    const details = page.getByRole("dialog");
+    assert.match(await details.innerText(),/0\.70 元\/W/);
+    assert.match(await details.innerText(),/印刷第11页/);
+    assert.match(await details.getByRole("link").getAttribute("href"),/#page=13$/);
+    await page.locator("#dismiss").click();
+    const group = reader.locator(".citation-group").first();
+    await group.getByRole("button",{name:/查看本段/}).click();
+    assert.ok(await group.locator(".citation-list button").count() > 2);
+    await group.getByRole("button",{name:"收起依据"}).click();
+    assert.ok(await group.locator(".citation-list").isHidden());
+    const files = {};
+    for (const kind of ["markdown","pdf","evidence.json"]) {
+      const download=page.waitForEvent("download");
+      await page.locator('a[href="'+apiPrefix+'/'+kind+'"]').click();
+      files[kind] = await fs.readFile(await (await download).path());
+    }
+    assert.equal(files.pdf.subarray(0,5).toString(),"%PDF-");
+    const evidence=JSON.parse(files["evidence.json"]);
+    assert.equal(createHash("sha256").update(files.markdown).digest("hex"),evidence.markdown_sha256);
+    assert.deepEqual(errors,[]);
+    return {width,ref:e.ref,exports:Object.keys(files)};
+  } finally { await ctx.close(); }
+}
+
 // Simulate an interrupted worker and a rejected submission on the loopback app.
 async function failureStates(browser) {
   const page = await browser.newPage({baseURL:url.origin});
@@ -115,11 +164,58 @@ async function failureStates(browser) {
   } finally {await page.close();}
 }
 
+// Switching from the price case to another topic restores the user's own options.
+async function pricePreset(browser) {
+  const page = await browser.newPage({baseURL:url.origin});
+  try {
+    await page.route("**/api/research/settings", async route => {
+      const res = await route.fetch();
+      return route.fulfill({json:{...await res.json(), model:"界面测试"}});
+    });
+    await page.route("**/api/research",route=>route.request().method()==="POST" ?
+      route.fulfill({status:409,json:{error:{message:"已记录测试请求"}}}) : route.continue());
+    await page.goto("/");
+    async function choosePrice() {
+      await page.locator("#use-price").click();
+      await page.getByRole("button",{name:"约 800 字"}).waitFor();
+    }
+    async function submitSuggestion() {
+      await page.locator("#suggestions button").click();
+      const waiting = page.waitForRequest(req=>req.method()==="POST" && req.url().endsWith("/api/research"));
+      await page.locator("#send").click();
+      const data = (await waiting).postDataJSON();
+      await page.getByText("已记录测试请求").waitFor();
+      return data;
+    }
+    await choosePrice();
+    let data = await submitSuggestion();
+    assert.equal(data.target,null);
+    assert.equal(data.scope,"");
+    assert.deepEqual(data.outline,[]);
+    assert.deepEqual(data.source_groups,[]);
+    await page.locator("#focus-btn").click();
+    await page.getByLabel("读者、地区、年份及研究重点").fill("省级调度部门");
+    await page.getByLabel("目标正文字数").fill("1350");
+    await page.getByRole("button",{name:"保存",exact:true}).click();
+    await choosePrice();
+    await page.locator("#focus-btn").click();
+    await page.getByLabel("目标正文字数").fill("950");
+    await page.getByRole("button",{name:"保存",exact:true}).click();
+    data = await submitSuggestion();
+    assert.equal(data.scope,"省级调度部门");
+    assert.equal(data.target,950);
+    assert.deepEqual(data.source_groups,[]);
+    assert.equal(data.workflow,"discuss");
+  } finally { await page.close(); }
+}
+
 (async()=>{
   const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE || undefined});
   try {
     console.log(await verify(browser,"desktop",1440,960));
     console.log(await verify(browser,"mobile",390,844));
     await failureStates(browser);
+    await pricePreset(browser);
+    for (const width of [1440,390]) console.log(await archive(browser,width));
   } finally { await browser.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -21,7 +21,7 @@ from .errors import AppError
 from . import irena
 from . import eurostat
 from . import nbs
-from . import studies
+from . import module_prices, studies
 from .manufacturing import RELEASES as MANUFACTURING_RELEASES, manufacturing_observations
 from .policy import POLICIES, TAX_TOPICS, parse_policy
 from .store import now
@@ -68,6 +68,7 @@ SOURCE_GROUPS = {
     "releases": "国家能源局运行发布",
     "nbs": "国家统计局规上工业月表",
     "studies": "IEA PVPS 与 IRENA 研究报告",
+    "module_prices": "IEA PVPS 中国标准晶硅组件年度价格表",
 }
 HOSTS = {
     "www.nea.gov.cn",
@@ -242,6 +243,14 @@ class SolarLibrary:
             db.execute("BEGIN IMMEDIATE")
             if "raw_digest" not in {row["name"] for row in db.execute("PRAGMA table_info(solar_sources)")}:
                 db.execute("ALTER TABLE solar_sources ADD COLUMN raw_digest TEXT")
+            module_prices.install(db)
+            db.execute("""CREATE VIEW IF NOT EXISTS solar_current_sources AS
+                SELECT s.* FROM solar_sources s WHERE s.id=COALESCE(
+                    (SELECT p.source FROM solar_price_editions p WHERE p.url=s.url),
+                    (SELECT MAX(t.id) FROM solar_sources t WHERE t.url=s.url
+                     AND COALESCE(t.raw_digest,t.digest)=(
+                         SELECT COALESCE(v.raw_digest,v.digest) FROM solar_sources v
+                         WHERE v.url=s.url ORDER BY v.checked DESC,v.id DESC LIMIT 1)))""")
 
     def trade_download(self, url):
         with closing(self.store.connect()) as db, db:
@@ -324,6 +333,17 @@ class SolarLibrary:
             return sid, "联网入库"
         except (OSError, ValueError, KeyError, csv.Error) as exc:
             with closing(self.store.connect()) as db:
+                if url in module_prices.TABLES:
+                    # The fallback must use this parser's reviewed edition, even if
+                    # another edition of the same URL was checked more recently.
+                    table = module_prices.TABLES[url]
+                    cache = db.execute("SELECT id FROM solar_sources WHERE url=? AND digest=?",
+                                       (url, table.snapshot_digest)).fetchone()
+                    if cache:
+                        status = "联网失败，采用已存快照" if isinstance(exc, OSError) else (
+                            f"原件核对失败，采用已核对的历史价格表（{exc}）")
+                        return cache[0], status
+                    return None, "未取得可用价格表：" + str(exc)[:95]
                 cache = db.execute(
                     """SELECT id FROM solar_sources WHERE url=? AND
                        (?='' OR EXISTS(SELECT 1 FROM solar_observations WHERE source=solar_sources.id))
@@ -597,6 +617,8 @@ class SolarLibrary:
                     {"source": "国家统计局数据发布目录", "result": "目录访问失败，尝试已登记的月表"}
                 )
             jobs.extend(nbs.jobs(plan, publications))
+        if auto or "module_prices" in groups or "studies" in groups:
+            jobs.extend(module_prices.jobs(plan, force="module_prices" in groups))
         if auto or "studies" in groups:
             jobs.extend(studies.jobs(plan, force="studies" in groups))
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -680,6 +702,10 @@ class SolarLibrary:
                         )
                     )
 
+                passages = list(db.execute(
+                    "SELECT locator,body FROM solar_passages WHERE source=? ORDER BY rowid",
+                    (sid,),
+                ))
                 for region in plan["regions"]:
                     rows = db.execute(
                         """SELECT year,metric,unit,value FROM solar_observations WHERE source=?
@@ -715,7 +741,8 @@ class SolarLibrary:
                         )
                         samples = [series[i] for i in selected]
                         digits = 4 if "美元" in unit or "欧元" in unit or unit in {"GWac", "GWdc"} else 2
-                        shown = [(year, display_value(v, digits)) for year, v in samples]
+                        is_module_price = metric in module_prices.METRICS.values()
+                        shown = samples if is_module_price else [(year, display_value(v, digits)) for year, v in samples]
                         data = "；".join(f"{year}年 {value} {unit}" for year, value in shown)
                         note = trend(samples, unit)
                         is_provincial = "光伏并网容量分省统计" in src["title"]
@@ -725,6 +752,8 @@ class SolarLibrary:
                                 quarter="前三季度" in src["title"], half_year="上半年" in src["title"],
                             )
                         location = "总计" if region == "China" and is_provincial else region
+                        if is_module_price and passages:
+                            location = passages[0]["locator"] + f" · 中国 · {samples[0][0]}年"
                         add(
                             f"{location} · {metric} · {unit}",
                             f"{region}，{metric}：{data}。" + note,
@@ -734,10 +763,6 @@ class SolarLibrary:
                             metric=metric,
                             region=region,
                         )
-                passages = list(db.execute(
-                    "SELECT locator,body FROM solar_passages WHERE source=? ORDER BY rowid",
-                    (sid,),
-                ))
                 ranked = sorted(passages, key=lambda p: -match_score(p[1], plan["keywords"]))
                 if passages and any(policy.url == src["origin"] for policy in POLICIES):
                     # Keep the first substantive clause when narrowing a later section.
@@ -786,13 +811,7 @@ class SolarLibrary:
                 for row in db.execute("""SELECT id,title,publisher,origin url,checked,
                 (SELECT COUNT(*) FROM solar_observations o WHERE o.source=s.id) observations,
                 (SELECT COUNT(*) FROM solar_passages p WHERE p.source=s.id) passages
-                FROM solar_sources s WHERE id=(
-                    SELECT MAX(t.id) FROM solar_sources t WHERE t.url=s.url
-                    AND COALESCE(t.raw_digest,t.digest)=(
-                        SELECT COALESCE(v.raw_digest,v.digest) FROM solar_sources v WHERE v.url=s.url
-                        ORDER BY v.checked DESC,v.id DESC LIMIT 1
-                    )
-                ) ORDER BY checked DESC""")
+                FROM solar_current_sources s ORDER BY checked DESC""")
             ]
             regions = [
                 r[0] for r in db.execute("SELECT DISTINCT region FROM solar_observations ORDER BY region")
@@ -800,11 +819,14 @@ class SolarLibrary:
         policy_urls = {policy.url for policy in POLICIES}
         study_urls = {study.landing for study in studies.STUDIES}
         release_urls = set(NATIONAL_OPERATIONS.values()) | set(RELEASES.values())
+        release_urls.update(primary for _, primary, _ in MANUFACTURING_RELEASES.values())
         for source in sources:
             origin = source["url"]
+            if table := module_prices.TABLES.get(origin):
+                source.update(locator=table.locator, reference_id=f"pvps-china-{table.year}")
             if origin in policy_urls:
                 source["kind"] = "policy"
-            elif origin in study_urls:
+            elif origin in study_urls or origin in module_prices.TABLES:
                 source["kind"] = "study"
             elif origin in release_urls or not source["observations"]:
                 source["kind"] = "release"

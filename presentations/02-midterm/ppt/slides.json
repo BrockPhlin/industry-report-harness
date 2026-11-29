@@ -1,9 +1,9 @@
 {
   "title": "产业智能报告生成系统",
-  "version": "v1.1",
-  "report_version": "v1.1",
+  "version": "v1.2",
+  "report_version": "v1.2",
   "date": "2026-11-29",
-  "formal_slides": 10,
+  "formal_slides": 11,
   "slides": [
     {
       "id": "cover",
@@ -45,7 +45,7 @@
         },
         {
           "type": "text",
-          "text": "2024 年中国光伏产业简报 · 从公开统计到带出处的 PDF",
+          "text": "这几年，中国光伏组件变便宜了吗？",
           "x": 75,
           "y": 447,
           "w": 1100,
@@ -88,218 +88,246 @@
           "bold": false
         }
       ],
-      "speech": "老师、同学们好，我是第十一组的程文博。今天看一份光伏简报怎样从公开统计写成 PDF。请留意，一个数字从哪里来，少一份资料时又会怎样。",
-      "cue": "翻到三个指标的对照。",
+      "speech": "老师、同学们好，我是程文博。这几年，中国光伏组件变便宜了吗？我们用这道题，演示怎样写一份能查到出处的报告。",
+      "cue": "展示人单独列在封面。读完研究问题，翻页。",
       "sources": [],
-      "summary": "以一份有出处的光伏简报介绍中期交付。",
-      "notes": "老师、同学们好，我是第十一组的程文博。今天看一份光伏简报怎样从公开统计写成 PDF。请留意，一个数字从哪里来，少一份资料时又会怎样。\n\n操作提示　翻到三个指标的对照。\n\n核对材料\n"
+      "summary": "用一道真实可查的年度价格题介绍产品。",
+      "notes": "老师、同学们好，我是程文博。这几年，中国光伏组件变便宜了吗？我们用这道题，演示怎样写一份能查到出处的报告。\n\n操作提示　展示人单独列在封面。读完研究问题，翻页。\n\n核对材料\n"
     },
     {
       "id": "scope",
-      "section": "需求与范围",
-      "title": "为什么从多种产业报告，收窄到一份光伏简报？",
-      "subtitle": "目标读者是需要整理年度产业数据、核对数字出处的研究员。",
-      "seconds": 31,
+      "section": "为什么先研究中国光伏组件？",
+      "title": "为什么先研究中国光伏组件？",
+      "subtitle": "开题时想覆盖多个产业和多类报告。中期先解决产业研究员写年度简报时遇到的三个问题。",
+      "seconds": 30,
       "items": [
         {
-          "type": "text",
-          "text": "开题设想",
-          "x": 65,
-          "y": 151,
-          "w": 200,
-          "h": 40,
-          "size": 25,
-          "color": "#003F88",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": "支持多产业、多类型报告",
-          "x": 65,
-          "y": 199,
-          "w": 438,
-          "h": 49,
-          "size": 31,
-          "color": "#233042",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "中期交付",
-          "x": 600,
-          "y": 151,
-          "w": 190,
-          "h": 40,
-          "size": 25,
-          "color": "#003F88",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": "2024 年全国光伏 · 制造与价格、发电新增装机",
-          "x": 600,
-          "y": 199,
-          "w": 605,
-          "h": 75,
-          "size": 28,
-          "color": "#233042",
-          "bold": false
-        },
-        {
           "type": "table",
-          "x": 65,
-          "y": 283,
-          "w": 1150,
-          "h": 263,
-          "size": 24,
           "rows": [
             [
-              "原文里的问题",
-              "官方统计",
-              "核对时看什么"
+              "研究员会问什么",
+              "光伏资料能提供什么",
+              "我们据此验收什么"
             ],
             [
-              "当年生产多少组件？",
-              "588 GW · 工信部",
-              "制造端产量，不能当作电站新增装机。"
+              "这几年便宜了吗？",
+              "IEA PVPS 中国年度调查连续列出标准晶硅组件价格。",
+              "同一类组件、同一单位，按年比较典型价。"
             ],
             [
-              "组件价格怎样变化？",
-              "同比下降 29.7% · 工信部",
-              "变化幅度。原文未给组件的每瓦售价。"
+              "“价格下降”具体指什么？",
+              "工信部发布价格同比变动，年度调查另给元/W 的价格水平。",
+              "百分比和每瓦价格分别取证，正文写明口径。"
             ],
             [
-              "国内电站新装多少？",
-              "2.78 亿千瓦 · 国家能源局",
-              "本年新增容量，和年末累计装机分开。"
+              "能否解释每个月的涨跌？",
+              "三张年度表没有逐月报价，也没有给出价格变化的原因。",
+              "把能回答的范围写清楚，超出资料的判断交人核查。"
             ]
           ],
           "widths": [
-            0.3,
-            0.32,
+            0.24,
+            0.38,
             0.38
-          ]
+          ],
+          "x": 65,
+          "y": 165,
+          "w": 1150,
+          "h": 345,
+          "size": 23
         },
         {
           "type": "box",
           "x": 65,
-          "y": 571,
+          "y": 550,
           "w": 1150,
-          "h": 63,
+          "h": 71,
           "fill": "#ECF3FA"
         },
         {
           "type": "text",
-          "text": "为什么选它？两家部门都有公开原文，同一问题可以逐项核对，也方便故意删去一份资料。",
-          "x": 80,
-          "y": 584,
-          "w": 1124,
-          "h": 43,
-          "size": 23,
+          "text": "中期交付：输入一个问题，商定范围，按章查资料和写作，研究员核对后导出。",
+          "x": 82,
+          "y": 563,
+          "w": 1115,
+          "h": 50,
+          "size": 24,
           "color": "#003F88",
           "bold": true
         }
       ],
-      "speech": "开题想同时做多类报告。中期我们先选光伏，因为两家部门的年度资料都能公开核对。工信部报的是组件产量和价格变化；能源局报的是电站新增装机。588 GW 和 2.78 亿千瓦即使换成同一单位，也不能相减说是库存。我们用这三项来检验找资料、按章写、最后核对的过程，小组也按这几步交接。",
-      "cue": "指向第一行与第三行，解释制造端和电站端各统计什么。",
+      "speech": "我们收窄到中国光伏，理由很具体。连续三份年度调查用同一种单位报标准晶硅组件价格，课堂上谁都能翻原表核对。工信部还有同比降幅，可以检验系统会不会把百分比当成每瓦报价。年度表没给逐月行情，这又能检验报告有没有写过头。我们围绕这些能核查的问题来开发。",
+      "cue": "指第二行解释“价格水平”和“同比变化”，避免将两种来源的口径相互代替。",
       "sources": [
+        "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+        "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+        "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
         "presentations/02-midterm/evidence/中期来源表.md"
       ],
-      "summary": "从多产业收窄到一个年度、两章、三项有官方原文的指标。",
-      "notes": "开题想同时做多类报告。中期我们先选光伏，因为两家部门的年度资料都能公开核对。工信部报的是组件产量和价格变化；能源局报的是电站新增装机。588 GW 和 2.78 亿千瓦即使换成同一单位，也不能相减说是库存。我们用这三项来检验找资料、按章写、最后核对的过程，小组也按这几步交接。\n\n操作提示　指向第一行与第三行，解释制造端和电站端各统计什么。\n\n核对材料\npresentations/02-midterm/evidence/中期来源表.md"
+      "summary": "年度数据连续、口径容易混淆、上限清楚，因此可以明确研究员的验收任务。",
+      "notes": "我们收窄到中国光伏，理由很具体。连续三份年度调查用同一种单位报标准晶硅组件价格，课堂上谁都能翻原表核对。工信部还有同比降幅，可以检验系统会不会把百分比当成每瓦报价。年度表没给逐月行情，这又能检验报告有没有写过头。我们围绕这些能核查的问题来开发。\n\n操作提示　指第二行解释“价格水平”和“同比变化”，避免将两种来源的口径相互代替。\n\n核对材料\nhttps://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9\nhttps://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13\nhttps://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13\npresentations/02-midterm/evidence/中期来源表.md"
     },
     {
-      "id": "demo",
-      "section": "现场操作",
-      "title": "现场做一份简报，从数字点进原文位置",
-      "subtitle": "左边是实际操作的本机画面。固定资料样例可以断网演示。",
-      "seconds": 90,
+      "id": "library",
+      "section": "资料库里的 0.70 元/W，怎样进入报告？",
+      "title": "资料库里的 0.70 元/W，怎样进入报告？",
+      "subtitle": "同一份行业报告既能读，也可能提供数据。只有定位到原表并保存下来的数值，才进入事实证据。",
+      "seconds": 36,
       "items": [
         {
           "type": "text",
-          "text": "① 生成简报",
+          "text": "按用途找材料",
           "x": 65,
-          "y": 150,
+          "y": 153,
           "w": 580,
           "h": 44,
-          "size": 29,
+          "size": 28,
           "color": "#003F88",
           "bold": true
         },
         {
-          "type": "text",
-          "text": "② 核对来源",
-          "x": 664,
-          "y": 150,
-          "w": 540,
-          "h": 44,
-          "size": 29,
-          "color": "#003F88",
-          "bold": true
-        },
-        {
-          "type": "image",
-          "path": "presentations/02-midterm/ppt/media/demo-home.png",
+          "type": "table",
+          "rows": [
+            [
+              "材料",
+              "用在什么地方"
+            ],
+            [
+              "统计数据",
+              "组件价格、产量、装机；核对单位和时期。"
+            ],
+            [
+              "官方发布与政策",
+              "回查发布方的原话、适用地区与日期。"
+            ],
+            [
+              "光伏行业报告",
+              "6 份行业报告，可查原文与图表。"
+            ],
+            [
+              "跨行业写作参考",
+              "2 份跨行业报告，供参考写法。"
+            ]
+          ],
+          "widths": [
+            0.32,
+            0.68
+          ],
           "x": 65,
-          "y": 202,
-          "w": 557,
-          "h": 286
-        },
-        {
-          "type": "image",
-          "path": "presentations/02-midterm/ppt/media/demo-source.png",
-          "x": 672,
-          "y": 199,
-          "w": 282,
-          "h": 281
+          "y": 210,
+          "w": 570,
+          "h": 335,
+          "size": 22
         },
         {
           "type": "text",
-          "text": "在新增装机栏点击\n「来源 [NEA]」。",
-          "x": 968,
-          "y": 216,
-          "w": 245,
-          "h": 92,
-          "size": 24,
-          "color": "#233042",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "③ 确认并下载",
-          "x": 968,
-          "y": 334,
-          "w": 244,
-          "h": 49,
+          "text": "中国年度调查 · 标准晶硅组件价格（元/W）",
+          "x": 661,
+          "y": 153,
+          "w": 554,
+          "h": 64,
           "size": 25,
           "color": "#003F88",
           "bold": true
         },
         {
+          "type": "table",
+          "rows": [
+            [
+              "年份",
+              "最低",
+              "典型",
+              "最高"
+            ],
+            [
+              "2023",
+              "0.90",
+              "1.00",
+              "1.80"
+            ],
+            [
+              "2024",
+              "0.62",
+              "0.70",
+              "0.98"
+            ],
+            [
+              "2025",
+              "0.60",
+              "0.69",
+              "0.90"
+            ]
+          ],
+          "widths": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "x": 661,
+          "y": 226,
+          "w": 554,
+          "h": 239,
+          "size": 25
+        },
+        {
           "type": "text",
-          "text": "核对后，下载带来源和缺项标记的 PDF。",
-          "x": 968,
-          "y": 391,
-          "w": 246,
-          "h": 94,
-          "size": 23,
-          "color": "#233042",
+          "text": "2024 年原表：印刷页 11，表 6；PDF 第 13 页。",
+          "x": 662,
+          "y": 487,
+          "w": 549,
+          "h": 64,
+          "size": 22,
+          "color": "#60728C",
           "bold": false
         },
         {
           "type": "box",
           "x": 65,
-          "y": 515,
+          "y": 563,
           "w": 1150,
-          "h": 134,
+          "h": 71,
           "fill": "#ECF3FA"
         },
         {
           "type": "text",
-          "text": "研究员也能自己提问",
+          "text": "原表有链接可查阅  →  核对数值、单位和定位后入库  →  章节引用编号指回本次使用的记录。",
           "x": 82,
-          "y": 530,
-          "w": 507,
+          "y": 576,
+          "w": 1115,
+          "h": 50,
+          "size": 24,
+          "color": "#003F88",
+          "bold": true
+        }
+      ],
+      "speech": "资料库里既有数据，也有供人读的报告。看右边，找到二〇二四年的中国年度调查，翻到印刷页十一的表六，典型价是每瓦七毛。我们把年份、单位、表号和原文链接一起存下来。写这一章时程序只取符合范围的记录，给它编号。点正文里的编号就能查回原表。其他行业的报告可以教我们怎样排图表，不能给光伏价格作证。",
+      "cue": "沿右侧 2024 年一行读数，再按页脚的顺序讲“可查阅、核对入库、本次引用”。",
+      "sources": [
+        "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+        "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+        "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+        "code/report_app/reference_catalog.py",
+        "code/report_app/solar_data.py",
+        "code/data/studies/china-module-prices.csv",
+        "code/report_app/module_prices.py"
+      ],
+      "summary": "说明资料按用途组织，并用原表、入库观测、章内引用和原表定位作闭环。",
+      "notes": "资料库里既有数据，也有供人读的报告。看右边，找到二〇二四年的中国年度调查，翻到印刷页十一的表六，典型价是每瓦七毛。我们把年份、单位、表号和原文链接一起存下来。写这一章时程序只取符合范围的记录，给它编号。点正文里的编号就能查回原表。其他行业的报告可以教我们怎样排图表，不能给光伏价格作证。\n\n操作提示　沿右侧 2024 年一行读数，再按页脚的顺序讲“可查阅、核对入库、本次引用”。\n\n核对材料\nhttps://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9\nhttps://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13\nhttps://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13\ncode/report_app/reference_catalog.py\ncode/report_app/solar_data.py\ncode/data/studies/china-module-prices.csv\ncode/report_app/module_prices.py"
+    },
+    {
+      "id": "consult",
+      "section": "先聊清楚“便宜”，再请系统写",
+      "title": "先聊清楚“便宜”，再请系统写",
+      "subtitle": "DeepSeek chat-demo 展示了多轮对话和 Markdown。我们把讨论结果整理成一张可编辑的研究范围表。",
+      "seconds": 40,
+      "items": [
+        {
+          "type": "text",
+          "text": "第一次提问",
+          "x": 65,
+          "y": 159,
+          "w": 480,
           "h": 42,
           "size": 27,
           "color": "#003F88",
@@ -307,43 +335,205 @@
         },
         {
           "type": "text",
-          "text": "“2024 年组件产量和价格怎样变化？”",
-          "x": 82,
-          "y": 584,
-          "w": 513,
-          "h": 58,
+          "text": "“这几年，中国光伏组件\n变便宜了吗？”",
+          "x": 65,
+          "y": 218,
+          "w": 490,
+          "h": 89,
+          "size": 31,
+          "color": "#233042",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": "还要说清哪些事",
+          "x": 65,
+          "y": 334,
+          "w": 480,
+          "h": 42,
+          "size": 27,
+          "color": "#003F88",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": "过去三年还是最近几个月？\n看每瓦价格还是电站造价？\n谁读这份报告，想看多长？",
+          "x": 65,
+          "y": 395,
+          "w": 490,
+          "h": 145,
           "size": 25,
           "color": "#233042",
           "bold": false
         },
         {
+          "type": "table",
+          "rows": [
+            [
+              "确认的范围",
+              "本次填写"
+            ],
+            [
+              "读者与地区",
+              "产业研究员 · 中国"
+            ],
+            [
+              "统计年份与产品",
+              "2023—2025 年 · 标准晶硅组件"
+            ],
+            [
+              "价格口径",
+              "最低、典型、最高 · 元/W"
+            ],
+            [
+              "材料与篇幅",
+              "IEA PVPS 中国年度调查 · 2 章 · 目标 800 字"
+            ]
+          ],
+          "widths": [
+            0.36,
+            0.64
+          ],
+          "x": 579,
+          "y": 159,
+          "w": 636,
+          "h": 365,
+          "size": 23
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 557,
+          "w": 1150,
+          "h": 71,
+          "fill": "#ECF3FA"
+        },
+        {
           "type": "text",
-          "text": "另一次联网研究实际取回工信部 1 份原文，\n整理出 10 条证据，写成 2 章、正文 859 字。",
-          "x": 608,
-          "y": 542,
-          "w": 585,
-          "h": 91,
-          "size": 25,
-          "color": "#233042",
-          "bold": false
+          "text": "研究员可以改范围。确认后，这些条件随任务保存，用于查资料、分章和核对。",
+          "x": 82,
+          "y": 570,
+          "w": 1115,
+          "h": 50,
+          "size": 24,
+          "color": "#003F88",
+          "bold": true
         }
       ],
-      "speech": "我先在本机点“生成示例简报”。这份固定样例读工信部和国家能源局的两份资料。看新增装机，数字后面有个来源按钮。我点开，上面写的是哪份发布、哪一段，我们核对的是“全国光伏新增装机”，尤其要看清“新增”两个字。联网时可以继续打开官方原文。核对后我确认导出，再下载 PDF。这里现场跑的是离线样例。工作台还允许自己提问。我另外问过“2024 年组件产量和价格怎样变化”，那一次联网取得工信部的一份原文，整理出十条证据，写成两章。后面会看到，那份成稿也暴露了一个附表问题。",
-      "cue": "0–20 秒：切到本机工作台，点「生成示例简报」。20–55 秒：在「发电新增装机」点「来源 [NEA]」，指给听众看原文位置（三）。55–75 秒：关闭来源卡，点「核对并导出 PDF」→「确认并生成 PDF」→「下载已核对的 PDF」。75–90 秒：切回本页说明联网自定义题。仅本机服务或投屏故障时用实拍图讲解。",
+      "speech": "用户说便宜，可能指组件，也可能指装一整套电站要多少钱。我们借鉴 chat-demo 让人能接着上一句话继续聊的方式。系统把谈好的条件列在右边：看中国标准晶硅组件，二〇二三到二〇二五，比较三种年度价格。这张表是我们自己加的，研究员可以改。确定以后再去查资料，能避免写完两章才发现问错了东西。",
+      "cue": "指确认表中的统计年份、产品、单位。该页展示示例条件，对话内容以现场输入为准。",
       "sources": [
-        "presentations/02-midterm/evidence/中期来源表.md",
-        "presentations/02-midterm/evidence/工作台联网研究_2024年制造与价格.md",
-        "presentations/02-midterm/evidence/README.md"
+        "https://github.com/deepseek-ai/chat-demo",
+        "code/report_app/research.py",
+        "code/examples/module-price-scope.json"
       ],
-      "summary": "90 秒完成本机生成、核对、PDF 下载，同时展示有记录的联网自定义任务。",
-      "notes": "我先在本机点“生成示例简报”。这份固定样例读工信部和国家能源局的两份资料。看新增装机，数字后面有个来源按钮。我点开，上面写的是哪份发布、哪一段，我们核对的是“全国光伏新增装机”，尤其要看清“新增”两个字。联网时可以继续打开官方原文。核对后我确认导出，再下载 PDF。这里现场跑的是离线样例。工作台还允许自己提问。我另外问过“2024 年组件产量和价格怎样变化”，那一次联网取得工信部的一份原文，整理出十条证据，写成两章。后面会看到，那份成稿也暴露了一个附表问题。\n\n操作提示　0–20 秒：切到本机工作台，点「生成示例简报」。20–55 秒：在「发电新增装机」点「来源 [NEA]」，指给听众看原文位置（三）。55–75 秒：关闭来源卡，点「核对并导出 PDF」→「确认并生成 PDF」→「下载已核对的 PDF」。75–90 秒：切回本页说明联网自定义题。仅本机服务或投屏故障时用实拍图讲解。\n\n核对材料\npresentations/02-midterm/evidence/中期来源表.md\npresentations/02-midterm/evidence/工作台联网研究_2024年制造与价格.md\npresentations/02-midterm/evidence/README.md"
+      "summary": "明确开源交互的借鉴边界和本组的范围确认机制。",
+      "notes": "用户说便宜，可能指组件，也可能指装一整套电站要多少钱。我们借鉴 chat-demo 让人能接着上一句话继续聊的方式。系统把谈好的条件列在右边：看中国标准晶硅组件，二〇二三到二〇二五，比较三种年度价格。这张表是我们自己加的，研究员可以改。确定以后再去查资料，能避免写完两章才发现问错了东西。\n\n操作提示　指确认表中的统计年份、产品、单位。该页展示示例条件，对话内容以现场输入为准。\n\n核对材料\nhttps://github.com/deepseek-ai/chat-demo\ncode/report_app/research.py\ncode/examples/module-price-scope.json"
+    },
+    {
+      "id": "demo",
+      "section": "现场演示：从一句提问到一份能核对的报告",
+      "title": "现场演示：从一句提问到一份能核对的报告",
+      "subtitle": "先在工作台讨论并确认范围，再打开同样条件下提前生成的成稿，检查其中一条价格。",
+      "seconds": 90,
+      "items": [
+        {
+          "type": "text",
+          "text": "现场操作  ·  商定范围",
+          "x": 65,
+          "y": 155,
+          "w": 558,
+          "h": 43,
+          "size": 27,
+          "color": "#003F88",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "text": "归档样张  ·  核对出处与导出",
+          "x": 660,
+          "y": 155,
+          "w": 550,
+          "h": 43,
+          "size": 27,
+          "color": "#003F88",
+          "bold": true
+        },
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/demo-home.png",
+          "x": 65,
+          "y": 196,
+          "w": 551,
+          "h": 305
+        },
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/demo-source.png",
+          "x": 662,
+          "y": 196,
+          "w": 551,
+          "h": 305
+        },
+        {
+          "type": "text",
+          "text": "确认产品、地区、年份、资料范围和篇幅。",
+          "x": 65,
+          "y": 515,
+          "w": 552,
+          "h": 59,
+          "size": 22,
+          "color": "#233042",
+          "bold": false
+        },
+        {
+          "type": "text",
+          "text": "2 章，12 条证据。E5 是 2024 年典型价。",
+          "x": 661,
+          "y": 515,
+          "w": 550,
+          "h": 59,
+          "size": 22,
+          "color": "#233042",
+          "bold": false
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 583,
+          "w": 1150,
+          "h": 71,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "三年典型价从 1.00 降到 0.70，再到 0.69 元/W。年表能比较年度变化，无法定位哪个月最便宜。",
+          "x": 82,
+          "y": 596,
+          "w": 1115,
+          "h": 50,
+          "size": 24,
+          "color": "#003F88",
+          "bold": true
+        }
+      ],
+      "speech": "我输入“这几年，中国光伏组件变便宜了吗？”点开研究范围。请看这三项：地区是中国，年份是二〇二三到二〇二五，价格按元每瓦。确认后系统可以开始写。课堂上不等模型写完，我现在打开提前按这些条件生成的报告。这份成稿有两章，用的十二条证据里有九个价格。找到二〇二四年的典型价，点旁边的 E5，能看到原表的位置、单位和发布方。请看这一行，最低六毛二，典型七毛，最高九毛八。回到刚才的问题，三年的典型价从一块降到七毛，再到六毛九。年表看不出哪个月最便宜。这份 PDF 对应我们刚看的报告，课后也可以核对。",
+      "cue": "彩排先打开首页与 #sample-price 两个标签。0–25 秒提出问题，25–40 秒核对条件并确认，40–75 秒切换到同条件归档、点 2024 典型价看原表、指出没有月度行情，75–90 秒打开 PDF 并切回第 6 页。若讨论接口超时，明示改用已保存的会话，不将回放称为现场生成。",
+      "sources": [
+        "presentations/02-midterm/evidence/module-prices/report.md",
+        "presentations/02-midterm/evidence/module-prices/report.pdf",
+        "presentations/02-midterm/evidence/module-prices/evidence.json",
+        "presentations/02-midterm/evidence/module-prices/session.json"
+      ],
+      "summary": "区分现场确认和已归档的模型运行，打开一次价格证据并核对 PDF。",
+      "notes": "我输入“这几年，中国光伏组件变便宜了吗？”点开研究范围。请看这三项：地区是中国，年份是二〇二三到二〇二五，价格按元每瓦。确认后系统可以开始写。课堂上不等模型写完，我现在打开提前按这些条件生成的报告。这份成稿有两章，用的十二条证据里有九个价格。找到二〇二四年的典型价，点旁边的 E5，能看到原表的位置、单位和发布方。请看这一行，最低六毛二，典型七毛，最高九毛八。回到刚才的问题，三年的典型价从一块降到七毛，再到六毛九。年表看不出哪个月最便宜。这份 PDF 对应我们刚看的报告，课后也可以核对。\n\n操作提示　彩排先打开首页与 #sample-price 两个标签。0–25 秒提出问题，25–40 秒核对条件并确认，40–75 秒切换到同条件归档、点 2024 典型价看原表、指出没有月度行情，75–90 秒打开 PDF 并切回第 6 页。若讨论接口超时，明示改用已保存的会话，不将回放称为现场生成。\n\n核对材料\npresentations/02-midterm/evidence/module-prices/report.md\npresentations/02-midterm/evidence/module-prices/report.pdf\npresentations/02-midterm/evidence/module-prices/evidence.json\npresentations/02-midterm/evidence/module-prices/session.json"
     },
     {
       "id": "dsh-mcp",
       "section": "框架借鉴",
       "title": "DeepSeek Harness 用调用编号把证据送回模型",
       "subtitle": "接入实验 E4　·　DeepSeek Harness 0.2.2-rc.5　·　真实 SDK 与 MCP 服务，本机模拟模型回复。",
-      "seconds": 39,
+      "seconds": 35,
       "items": [
         {
           "type": "diagram",
@@ -592,7 +782,7 @@
           ]
         }
       ],
-      "speech": "我们选这两个框架，一个用独立服务接工具，一个把工具注册到 CLI 里。同问新增装机，看证据怎样回来。左上模型提出查询，SDK 把请求交给右边的 MCP 服务。沿下排往左，2.78 亿千瓦带着原调用编号回到模型。本组固定简报也按原号回传首轮命中，补查的证据另列，所以能分清哪一轮找到了数字。这里的模型回复是本机模拟的。",
+      "speech": "刚才的价格研究由我们自己的 Python 程序分阶段执行。下面是两个单独做的框架试验。先看 DeepSeek：模型要求查装机，SDK 把查询交给右边的工具。沿下排往左看，二点七八亿千瓦带着原来的调用编号回来。我们把第一轮直接查到的结果记在一处，程序后来的补查单独列出来。回看时就知道谁查到了数字。这里模型端用的是本机模拟服务。",
       "cue": "手势从左上沿箭头向右，下到“检索命中”，再沿返回箭头向左。收据里 tool_use_id=toolu_pv、tool_result_reentered=true。",
       "sources": [
         "presentations/02-midterm/evidence/deepseek-harness.json",
@@ -601,14 +791,14 @@
         "code/report_app/pv_model.py"
       ],
       "summary": "以一条 NEA 指标说明 MCP 调用、同号返回、第二次模型请求和诊断收益。",
-      "notes": "我们选这两个框架，一个用独立服务接工具，一个把工具注册到 CLI 里。同问新增装机，看证据怎样回来。左上模型提出查询，SDK 把请求交给右边的 MCP 服务。沿下排往左，2.78 亿千瓦带着原调用编号回到模型。本组固定简报也按原号回传首轮命中，补查的证据另列，所以能分清哪一轮找到了数字。这里的模型回复是本机模拟的。\n\n操作提示　手势从左上沿箭头向右，下到“检索命中”，再沿返回箭头向左。收据里 tool_use_id=toolu_pv、tool_result_reentered=true。\n\n核对材料\npresentations/02-midterm/evidence/deepseek-harness.json\ntools/midterm/dsh_probe.py\nhttps://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts#L126-L177\ncode/report_app/pv_model.py"
+      "notes": "刚才的价格研究由我们自己的 Python 程序分阶段执行。下面是两个单独做的框架试验。先看 DeepSeek：模型要求查装机，SDK 把查询交给右边的工具。沿下排往左看，二点七八亿千瓦带着原来的调用编号回来。我们把第一轮直接查到的结果记在一处，程序后来的补查单独列出来。回看时就知道谁查到了数字。这里模型端用的是本机模拟服务。\n\n操作提示　手势从左上沿箭头向右，下到“检索命中”，再沿返回箭头向左。收据里 tool_use_id=toolu_pv、tool_result_reentered=true。\n\n核对材料\npresentations/02-midterm/evidence/deepseek-harness.json\ntools/midterm/dsh_probe.py\nhttps://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts#L126-L177\ncode/report_app/pv_model.py"
     },
     {
       "id": "pi-cli",
       "section": "框架借鉴",
       "title": "Pi CLI 的事件记录能查清工具是否执行",
       "subtitle": "接入实验 E5　·　Pi 1.6.0　·　真实 CLI、扩展及 Python 查询，本机模拟模型回复。",
-      "seconds": 38,
+      "seconds": 35,
       "items": [
         {
           "type": "diagram",
@@ -865,7 +1055,7 @@
       "section": "系统架构",
       "title": "固定简报按缺项补查，自定义研究按题找资料",
       "subtitle": "日常生成由本组 Python 程序负责。DeepSeek Harness 和 Pi 分别用于独立的工具接入实验。",
-      "seconds": 53,
+      "seconds": 40,
       "items": [
         {
           "type": "diagram",
@@ -1080,7 +1270,7 @@
           ]
         }
       ],
-      "speech": "上排是刚演示的固定简报。离线样例用固定决策，实时模式可以调用 GLM；两种都由 LangGraph 按章组织，查不到只在同一批资料里补查一次。数值从证据字段填入，写好一章就保存一章。下排是自己出题时走的路。工作台从允许的来源联网取数，留下本次数据、原文摘录和来源链接，再按章写、查引用。勾选的参考报告可以指导章节写法，里面的数字还要回到本题证据。两条路最后都要人核对再导出。下一页看看，上排如果真的少一份资料，会留下什么。",
+      "speech": "刚才介绍了两项独立实验。我们平时写报告，用图里的两条 Python 路径。价格研究走下排。研究员确认范围，Python 程序按提纲组织本次证据，模型按章写，正文保留引用。上排是我们做缺项实验的固定简报，用 LangGraph 逐章检查。查不到，只在同一批资料里补查一次，还找不到就标待核实。最后都由人核对并确认。",
       "cue": "从上排按“固定任务—工具—按章检查”讲，然后沿下排讲联网与 SQLite。两排最后指向共同的人工核对。E8 中已完成首章在恢复时被跳过。",
       "sources": [
         "code/report_app/pv_agent.py",
@@ -1091,14 +1281,14 @@
         "presentations/02-midterm/evidence/glm-resume.json"
       ],
       "summary": "比较固定/实时简报和自定义联网路径的证据来源、编排、核对、恢复和导出。",
-      "notes": "上排是刚演示的固定简报。离线样例用固定决策，实时模式可以调用 GLM；两种都由 LangGraph 按章组织，查不到只在同一批资料里补查一次。数值从证据字段填入，写好一章就保存一章。下排是自己出题时走的路。工作台从允许的来源联网取数，留下本次数据、原文摘录和来源链接，再按章写、查引用。勾选的参考报告可以指导章节写法，里面的数字还要回到本题证据。两条路最后都要人核对再导出。下一页看看，上排如果真的少一份资料，会留下什么。\n\n操作提示　从上排按“固定任务—工具—按章检查”讲，然后沿下排讲联网与 SQLite。两排最后指向共同的人工核对。E8 中已完成首章在恢复时被跳过。\n\n核对材料\ncode/report_app/pv_agent.py\ncode/report_app/pv_checkpoint.py\ncode/report_app/long_report.py\ncode/report_app/research.py\ncode/report_app/writing_references.py\npresentations/02-midterm/evidence/glm-resume.json"
+      "notes": "刚才介绍了两项独立实验。我们平时写报告，用图里的两条 Python 路径。价格研究走下排。研究员确认范围，Python 程序按提纲组织本次证据，模型按章写，正文保留引用。上排是我们做缺项实验的固定简报，用 LangGraph 逐章检查。查不到，只在同一批资料里补查一次，还找不到就标待核实。最后都由人核对并确认。\n\n操作提示　从上排按“固定任务—工具—按章检查”讲，然后沿下排讲联网与 SQLite。两排最后指向共同的人工核对。E8 中已完成首章在恢复时被跳过。\n\n核对材料\ncode/report_app/pv_agent.py\ncode/report_app/pv_checkpoint.py\ncode/report_app/long_report.py\ncode/report_app/research.py\ncode/report_app/writing_references.py\npresentations/02-midterm/evidence/glm-resume.json"
     },
     {
       "id": "counterfactual",
       "section": "质量验证",
-      "title": "拿掉装机来源，最终 PDF 会保留“待核实”",
-      "subtitle": "真实 GLM 提出查询，程序按工具返回值填数。E7 两次只改变资料中是否含国家能源局发布。",
-      "seconds": 41,
+      "title": "两次联调：删掉来源，或让附表答偏题",
+      "subtitle": "检查最终交付件里留下的内容：一组真实 GLM 删源对照，一次联网研究的附表修正。",
+      "seconds": 32,
       "items": [
         {
           "type": "text",
@@ -1178,7 +1368,7 @@
         },
         {
           "type": "text",
-          "text": "中期 E9：郭润航另用固定离线决策独立复跑两份资料，同一栏也分别为“2.78 亿千瓦”和“待核实”。",
+          "text": "另一处问题：问组件，附表却选了多晶硅。改为按题目与正文引用选表后，同题重算选中组件产量 588 GW。",
           "x": 80,
           "y": 574,
           "w": 1124,
@@ -1188,123 +1378,26 @@
           "bold": true
         }
       ],
-      "speech": "两张图都截自真实 GLM 输出的 PDF。上面两份资料都在，装机栏给了 2.78 亿千瓦和出处。下面只拿走能源局资料。GLM 提出查询，装机初查和补查都空了，程序按返回值把这一行写成“待核实”。工信部还在，所以组件产量、价格变化照旧。郭润航换成固定离线决策，独立复跑同一对输入，也看到了同样的两行。这个实验说明这组材料上的行为，更多题目还要另验。",
-      "cue": "对准两张 PDF 的同一栏朗读。E7 为真实模型；中期 E9 为离线独立复跑。",
+      "speech": "删掉能源局资料，上图的二点七八亿千瓦，在下图变成待核实；工信部支持的两项没有变。这两张取自真实模型生成的 PDF，郭润航也用离线规则独立复跑过。另一次问组件，附表却列了多晶硅。我们让程序结合题目和正文引用选表，用同一份记录重算，才选中组件产量。两处都是打开交付件才看得清的问题。",
+      "cue": "先指两个 PDF 的同一行，再指页底的附表错误和修正。",
       "sources": [
         "presentations/02-midterm/evidence/glm-full.json",
         "presentations/02-midterm/evidence/glm-missing.json",
         "presentations/02-midterm/evidence/光伏简报_GLM完整资料.pdf",
         "presentations/02-midterm/evidence/光伏简报_GLM缺装机资料.pdf",
-        "presentations/02-midterm/evidence/郭润航_样张说明.md"
-      ],
-      "summary": "真实 GLM 单因素删源，结合独立离线复跑，区分两种证据。",
-      "notes": "两张图都截自真实 GLM 输出的 PDF。上面两份资料都在，装机栏给了 2.78 亿千瓦和出处。下面只拿走能源局资料。GLM 提出查询，装机初查和补查都空了，程序按返回值把这一行写成“待核实”。工信部还在，所以组件产量、价格变化照旧。郭润航换成固定离线决策，独立复跑同一对输入，也看到了同样的两行。这个实验说明这组材料上的行为，更多题目还要另验。\n\n操作提示　对准两张 PDF 的同一栏朗读。E7 为真实模型；中期 E9 为离线独立复跑。\n\n核对材料\npresentations/02-midterm/evidence/glm-full.json\npresentations/02-midterm/evidence/glm-missing.json\npresentations/02-midterm/evidence/光伏简报_GLM完整资料.pdf\npresentations/02-midterm/evidence/光伏简报_GLM缺装机资料.pdf\npresentations/02-midterm/evidence/郭润航_样张说明.md"
-    },
-    {
-      "id": "iteration",
-      "section": "联调与迭代",
-      "title": "正文写对了，附表却选错了：我们怎样改？",
-      "subtitle": "用实际联网成稿发现偏题，再用定向错误检查统计口径。",
-      "seconds": 38,
-      "items": [
-        {
-          "type": "text",
-          "text": "同题重算附表",
-          "x": 65,
-          "y": 154,
-          "w": 1150,
-          "h": 41,
-          "size": 28,
-          "color": "#003F88",
-          "bold": true
-        },
-        {
-          "type": "table",
-          "x": 65,
-          "y": 209,
-          "w": 1150,
-          "h": 151,
-          "size": 24,
-          "rows": [
-            [
-              "原稿中发生了什么",
-              "改过以后怎样核对"
-            ],
-            [
-              "研究题问组件。正文写对了产量，附表却选了上游的多晶硅。",
-              "用题目与正文引用筛选附表。对同一运行记录重算，选中组件产量 588 GW。"
-            ]
-          ],
-          "widths": [
-            0.49,
-            0.51
-          ]
-        },
-        {
-          "type": "text",
-          "text": "只看“数字在原表里”也会漏掉错误",
-          "x": 65,
-          "y": 386,
-          "w": 1140,
-          "h": 42,
-          "size": 28,
-          "color": "#003F88",
-          "bold": true
-        },
-        {
-          "type": "table",
-          "x": 65,
-          "y": 440,
-          "w": 1150,
-          "h": 153,
-          "size": 23,
-          "rows": [
-            [
-              "6 条植入错误",
-              "3 条有依据的陈述",
-              "3 条需人工判断的陈述"
-            ],
-            [
-              "旧版发现 3 条，当前发现 6 条。含错省、错年、累计写成新增。",
-              "当前全部放行。",
-              "缺出处、无效编号、由装机量推断融资原因，交给人核对。"
-            ]
-          ],
-          "widths": [
-            0.37,
-            0.24,
-            0.39
-          ]
-        },
-        {
-          "type": "text",
-          "text": "定向用例来自光伏分省表。12 句的结果不能推算整份报告的事实准确率。",
-          "x": 65,
-          "y": 618,
-          "w": 1140,
-          "h": 38,
-          "size": 22,
-          "color": "#60728C",
-          "bold": false
-        }
-      ],
-      "speech": "再回到刚才的自定义题。第一份稿正文写对了组件产量，附表却挑了多晶硅。我们让附表优先匹配题目和正文引用，再用同一份记录重算，这次选到了组件产量 588 GW。另一个容易漏的错，是把湖北的数填在江西名下。六句故意写错的例子，旧规则发现三句，新规则找到六句。但由装机变化猜融资原因，还得让人读；这十二句也说明不了整篇准确率。",
-      "cue": "先指左侧原稿与右侧重算结果，再用“错省”解释下方 12 条分组。附表重算不是第二次真实模型生成。",
-      "sources": [
+        "presentations/02-midterm/evidence/郭润航_样张说明.md",
         "presentations/02-midterm/evidence/工作台联网研究_2024年制造与价格.md",
-        "presentations/02-midterm/evidence/README.md",
-        "docs/报告核查与修订.md",
-        "tools/evaluate_research_review.py"
+        "presentations/02-midterm/evidence/README.md"
       ],
-      "summary": "追踪一次真实联网附表偏题和修正，再用另一组定向用例说明规则边界。",
-      "notes": "再回到刚才的自定义题。第一份稿正文写对了组件产量，附表却挑了多晶硅。我们让附表优先匹配题目和正文引用，再用同一份记录重算，这次选到了组件产量 588 GW。另一个容易漏的错，是把湖北的数填在江西名下。六句故意写错的例子，旧规则发现三句，新规则找到六句。但由装机变化猜融资原因，还得让人读；这十二句也说明不了整篇准确率。\n\n操作提示　先指左侧原稿与右侧重算结果，再用“错省”解释下方 12 条分组。附表重算不是第二次真实模型生成。\n\n核对材料\npresentations/02-midterm/evidence/工作台联网研究_2024年制造与价格.md\npresentations/02-midterm/evidence/README.md\ndocs/报告核查与修订.md\ntools/evaluate_research_review.py"
+      "summary": "删源保留缺项，联网附表偏题用同记录重算检查修正。",
+      "notes": "删掉能源局资料，上图的二点七八亿千瓦，在下图变成待核实；工信部支持的两项没有变。这两张取自真实模型生成的 PDF，郭润航也用离线规则独立复跑过。另一次问组件，附表却列了多晶硅。我们让程序结合题目和正文引用选表，用同一份记录重算，才选中组件产量。两处都是打开交付件才看得清的问题。\n\n操作提示　先指两个 PDF 的同一行，再指页底的附表错误和修正。\n\n核对材料\npresentations/02-midterm/evidence/glm-full.json\npresentations/02-midterm/evidence/glm-missing.json\npresentations/02-midterm/evidence/光伏简报_GLM完整资料.pdf\npresentations/02-midterm/evidence/光伏简报_GLM缺装机资料.pdf\npresentations/02-midterm/evidence/郭润航_样张说明.md\npresentations/02-midterm/evidence/工作台联网研究_2024年制造与价格.md\npresentations/02-midterm/evidence/README.md"
     },
     {
       "id": "cooperation",
       "section": "协作与交付",
       "title": "六个人围绕同一条验收问题交接",
       "subtitle": "共同需求：新增装机必须有原文；拿掉资料，缺项必须留在最终 PDF。",
-      "seconds": 32,
+      "seconds": 30,
       "items": [
         {
           "type": "table",
@@ -1440,13 +1533,13 @@
     {
       "id": "next",
       "section": "当前状态与计划",
-      "title": "接下来用没做过的光伏题，验收写作参考",
-      "subtitle": "已交付：固定样例、联网研究、人工核对导出。进行中：按实测修正附表与证据核查。",
-      "seconds": 21,
+      "title": "下一步：每年更新同一份光伏简报",
+      "subtitle": "设想：下一份年报出来时，研究员能看见哪条数变了、草稿里哪些句子需要重新确认。",
+      "seconds": 20,
       "items": [
         {
           "type": "text",
-          "text": "盲评尚未开展",
+          "text": "先检验参考报告能否减少返工",
           "x": 65,
           "y": 160,
           "w": 1150,
@@ -1457,7 +1550,7 @@
         },
         {
           "type": "text",
-          "text": "固定题目、模型、篇幅和证据编号，只开关写作参考摘记。若证据不同，另记取数差异。",
+          "text": "留一道开发时没用过的新题。给同一份提纲、同一批证据写两稿，只改一件事：是否提供参考报告的写作摘记。",
           "x": 65,
           "y": 217,
           "w": 1140,
@@ -1511,24 +1604,24 @@
         },
         {
           "type": "text",
-          "text": "风险：已有题目少，模型或来源也可能变化。保留原表快照、模型配置和两份输出，供组员复核。",
+          "text": "已交付：范围确认、按章写作与核对导出。正在改进：资料覆盖与缺项检查。尚待验证：参考摘记能否省时。",
           "x": 80,
           "y": 591,
           "w": 1124,
           "h": 43,
-          "size": 22,
+          "size": 20,
           "color": "#003F88",
           "bold": true
         }
       ],
-      "speech": "能选参考报告了，省不省返工还要盲评。二日留新题和原表，四日同模型、同篇幅跑两份。先核对证据编号，取数不同的单独记；证据相同，才比较写法。七日记录修改与用时。谢谢大家。",
+      "speech": "我们希望明年更新这份简报时，研究员能直接找到哪些数字变了、哪些段落该重看。下一步先留一道新题，用同样的证据写两份稿，只改参考摘记，再盲评哪份少改、核查省不省时间。谢谢。",
       "cue": "指表中三组负责人。仅同题、同模型、同篇幅、同证据的报告用于对照写法；若取数变化，另记取数差异。",
       "sources": [
         "code/report_app/writing_references.py",
         "code/report_app/reference_catalog.py"
       ],
       "summary": "说明已完成、在做和未做的事项，列出三次交付、负责人、日期与风险。",
-      "notes": "能选参考报告了，省不省返工还要盲评。二日留新题和原表，四日同模型、同篇幅跑两份。先核对证据编号，取数不同的单独记；证据相同，才比较写法。七日记录修改与用时。谢谢大家。\n\n操作提示　指表中三组负责人。仅同题、同模型、同篇幅、同证据的报告用于对照写法；若取数变化，另记取数差异。\n\n核对材料\ncode/report_app/writing_references.py\ncode/report_app/reference_catalog.py"
+      "notes": "我们希望明年更新这份简报时，研究员能直接找到哪些数字变了、哪些段落该重看。下一步先留一道新题，用同样的证据写两份稿，只改参考摘记，再盲评哪份少改、核查省不省时间。谢谢。\n\n操作提示　指表中三组负责人。仅同题、同模型、同篇幅、同证据的报告用于对照写法；若取数变化，另记取数差异。\n\n核对材料\ncode/report_app/writing_references.py\ncode/report_app/reference_catalog.py"
     }
   ]
 }

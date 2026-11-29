@@ -87,7 +87,7 @@ class WebResearchTests(unittest.TestCase):
         ref = studies.STUDIES[0]
         proof = [("测试页码", "测试摘记。")]
         observations = [("China", 2025, "测试指标", "GW", "8")]
-        expected = {}
+        expected = {s["id"]: s["kind"] for s in library.summary()["sources"]}
         for url, obs, kind in ((POLICIES[0].url, [], "policy"), (ref.landing, observations, "study"),
                                ("https://example.invalid/table", observations, "data"),
                                ("https://example.invalid/notice", [], "release")):

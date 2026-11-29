@@ -18,17 +18,12 @@ def _decimal(value):
 
 
 def _current_source(db, url):
-    # Same selection as SolarLibrary.summary. A recheck selects the raw file,
-    # and the last parser version for those bytes supplies the observations.
+    # Use the same current snapshot as the catalogue, including pinned editions.
     return db.execute("""
         SELECT s.id, COALESCE(s.raw_digest,s.digest) AS fingerprint,
                EXISTS(SELECT 1 FROM solar_observations WHERE source=s.id) AS has_values
-        FROM solar_sources s
-        WHERE s.url=? AND COALESCE(s.raw_digest,s.digest)=(
-            SELECT COALESCE(raw_digest,digest) FROM solar_sources WHERE url=?
-            ORDER BY checked DESC,id DESC LIMIT 1)
-        ORDER BY s.id DESC LIMIT 1
-    """, (url, url)).fetchone()
+        FROM solar_current_sources s WHERE s.url=?
+    """, (url,)).fetchone()
 
 
 def _original_source(db, ref):

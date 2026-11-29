@@ -20,6 +20,12 @@ SAMPLE_PDFS = {
     "/samples/2024-full.pdf": "光伏简报_GLM完整资料.pdf",
     "/samples/2024-missing.pdf": "光伏简报_GLM缺装机资料.pdf",
 }
+PRICE_SAMPLE = "/api/samples/module-prices"
+PRICE_DOWNLOADS = {
+    "/markdown": ("report.md", "text/markdown; charset=utf-8"),
+    "/pdf": ("report.pdf", "application/pdf"),
+    "/evidence.json": ("evidence.json", "application/json; charset=utf-8"),
+}
 
 
 def observations_csv(rows):
@@ -78,6 +84,21 @@ def make_server(service, host="127.0.0.1", port=8000):
                 path = urlsplit(self.path).path
                 task = re.fullmatch(r"/api/research/([a-f0-9]{32})(?:/(approve|pdf|ask|retry|plan|write|edit|scope|markdown|evidence\.json|review(?:\.json)?))?", path)
                 if method == "GET":
+                    if path == PRICE_SAMPLE + "/scope":
+                        preset = WEB.parent / "examples/module-price-scope.json"
+                        return self.respond(200, json.loads(preset.read_bytes()))
+                    if path == PRICE_SAMPLE or path in {PRICE_SAMPLE + suffix for suffix in PRICE_DOWNLOADS}:
+                        folder = SAMPLE_DIR / "module-prices"
+                        try:
+                            if path == PRICE_SAMPLE:
+                                session = json.loads((folder / "session.json").read_bytes())
+                                bundle = json.loads((folder / "evidence.json").read_bytes())
+                                markdown = (folder / "report.md").read_text(encoding="utf-8")
+                                return self.respond(200, dict(bundle, **session, markdown=markdown, archived=True))
+                            filename, kind = PRICE_DOWNLOADS[path[len(PRICE_SAMPLE):]]
+                            return self.respond(200, (folder / filename).read_bytes(), kind, filename)
+                        except FileNotFoundError:
+                            raise AppError("此安装未附带组件价格研究样张", 404) from None
                     if path in SAMPLE_PDFS:
                         sample = SAMPLE_DIR / SAMPLE_PDFS[path]
                         if not sample.is_file():
