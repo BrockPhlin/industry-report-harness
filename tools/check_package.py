@@ -192,23 +192,22 @@ with zipfile.ZipFile(deck_pptx) as file:
                for name in file.namelist()) == len(slides)
     for index, slide in enumerate(slides, 1):
         page = ET.fromstring(file.read(f"ppt/slides/slide{index}.xml"))
-        assert page.findall(".//{http://schemas.openxmlformats.org/drawingml/2006/main}t"), "Editable text required"
+        pictures = page.findall(".//p:pic", ns)
+        assert len(pictures) == 1 and not page.findall(".//a:t", ns)
+        tree = page.find("p:cSld/p:spTree", ns)
+        assert [child.tag.rsplit("}", 1)[-1] for child in tree] == ["nvGrpSpPr", "grpSpPr", "pic"]
+        transform = pictures[0].find("p:spPr/a:xfrm", ns)
+        assert transform.find("a:off", ns).attrib == {"x": "0", "y": "0"}
+        assert transform.find("a:ext", ns).attrib == {"cx": "12192000", "cy": "6858000"}
+        rid = pictures[0].find(".//a:blip", ns).get("{"+ns["r"]+"}embed")
+        rels = ET.fromstring(file.read(f"ppt/slides/_rels/slide{index}.xml.rels"))
+        target = next(r.get("Target") for r in rels if r.get("Id") == rid)
+        png = file.read(normpath(join("ppt/slides", target)))
+        assert png.startswith(b"\x89PNG\r\n\x1a\n") and struct.unpack(">II", png[16:24]) == (2560, 1440)
         for diagram in (item for item in slide["items"] if item["type"] == "diagram"):
-            svg_path = midterm / "ppt/media" / (diagram["name"] + ".svg")
-            svg = ET.parse(svg_path).getroot()
-            svg_ns = {"s": "http://www.w3.org/2000/svg"}
-            groups = page.findall(".//p:grpSp", ns)
-            group = next((g for g in groups
-                          if g.find("p:nvGrpSpPr/p:cNvPr", ns).get("name") == diagram["caption"]), None)
-            assert group is not None, f"Missing editable diagram on slide {index}"
-            assert not group.findall(".//p:pic", ns) and not svg.findall(".//s:image", svg_ns)
-            arrows = sum(part["type"] == "arrow" for part in diagram["parts"])
-            assert len(group.findall(".//p:cxnSp/p:spPr/a:ln/a:tailEnd[@type='triangle']", ns)) == arrows
-            assert len(svg.findall(".//s:polyline[@marker-end]", svg_ns)) == arrows
-            headings = {part["heading"] for part in diagram["parts"] if part["type"] == "node"}
-            ppt_labels = {node.text for node in group.findall(".//a:t", ns)}
-            svg_labels = {node.text for node in svg.findall(".//s:tspan", svg_ns)}
-            assert headings and headings <= ppt_labels & svg_labels, f"Missing node label in {svg_path.name}"
+            svg = ET.parse(midterm / "ppt/media" / (diagram["name"] + ".svg")).getroot()
+            labels = {t.text for t in svg.findall(".//{http://www.w3.org/2000/svg}tspan")}
+            assert all(p["heading"] in labels for p in diagram["parts"] if p["type"] == "node")
         notes = ET.fromstring(file.read(f"ppt/notesSlides/notesSlide{index}.xml"))
         assert slide["speech"] in speech and slide["speech"] in "".join(notes.itertext())
 

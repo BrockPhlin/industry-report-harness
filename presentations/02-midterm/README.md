@@ -4,14 +4,14 @@
 
 | 要做的事 | 打开什么 |
 | --- | --- |
-| 上台展示 | [可编辑 PPTX](ppt/第11组_中期展示_v1.2.pptx) · [展示 PDF](ppt/第11组_中期展示_v1.2.pdf) · [逐页讲稿](ppt/讲稿.md) |
+| 上台展示 | [纯图片 PPTX](ppt/第11组_中期展示_v1.2.pptx) · [展示 PDF](ppt/第11组_中期展示_v1.2.pdf) · [逐页讲稿](ppt/讲稿.md) |
 | 提交系统设计报告 | [报告 PDF](report/第11组_系统设计报告_v1.2.pdf) · [可编辑 TeX](report/第11组_系统设计报告_v1.2.tex) · [正文源稿](report/report.md) |
 | 演示前排练 | [启动工作台](../../README.md) · [完整讲稿](briefing/中期汇报完整讲稿.md) · [展示框架](ppt/中期PPT框架.md) |
 | 现场操作与同题归档 | [打开本机工作台](http://127.0.0.1:8765/) · [同题归档入口](http://127.0.0.1:8765/#sample-price) · [归档 PDF](evidence/module-prices/report.pdf) · [会话和范围](evidence/module-prices/session.json) · [证据定位](evidence/module-prices/evidence.json) |
 | 回答技术追问 | [技术供稿](briefing/许子萌_中期技术供稿.md) · [框架工具回传、模型运行与中断恢复记录](evidence/README.md) |
 | 核对数据和缺项 | [三项指标及出处](evidence/中期来源表.md) · [真实 GLM 完整资料](evidence/光伏简报_GLM完整资料.pdf) · [真实 GLM 缺装机资料](evidence/光伏简报_GLM缺装机资料.pdf) · [独立离线同栏复跑](evidence/郭润航_样张说明.md) |
 
-教室投影可以直接打开展示 PDF，文字与矢量图按提交版排好。要改框内文字或挪动箭头，用可编辑 PPTX；编辑电脑可从[项目字体目录](../../assets/fonts)安装开题模板所用字体。
+教室投影可以直接打开展示 PDF，文字与矢量图按提交版排好。要改框内文字或挪动箭头，用纯图片 PPTX；编辑电脑可从[项目字体目录](../../assets/fonts)安装开题模板所用字体。
 
 ## 三张技术图怎样读
 

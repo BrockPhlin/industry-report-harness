@@ -1,12 +1,17 @@
-"""Rebuild the editable midterm deck, PDF, and matching speaker materials."""
+"""Build the midterm display PDF, flatten it into a PPTX, and write speaker materials."""
+from io import BytesIO
 import json
 import os
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import pypdfium2 as pdfium
+from pptx import Presentation
+from pptx.util import Emu
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
-from build_deck import build as build_pptx
 from build_pdfs import ROOT, build_slide_pdf, register_fonts
 from slide_diagrams import svg_diagram
 
@@ -63,6 +68,28 @@ def render_outline(deck):
     (PPT / "中期PPT框架.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def build_display_pptx(pdf, slides):
+    deck = Presentation()
+    deck.slide_width, deck.slide_height = Emu(12192000), Emu(6858000)
+    with pdfium.PdfDocument(pdf) as document:
+        if len(document) != len(slides):
+            raise ValueError("PDF 页数与逐页讲稿不一致")
+        for page, spec in zip(document, slides):
+            picture = page.render(scale=2560 / page.get_width()).to_pil().convert("RGB")
+            if picture.size != (2560, 1440):
+                raise ValueError("中期展示 PDF 应为 16:9 横版")
+            png = BytesIO()
+            picture.save(png, format="PNG")
+            slide = deck.slides.add_slide(deck.slide_layouts[6])
+            image = slide.shapes.add_picture(png, 0, 0, deck.slide_width, deck.slide_height)
+            image.name = spec["title"]
+            slide.notes_slide.notes_text_frame.text = spec["notes"]
+    with TemporaryDirectory(dir=pdf.parent) as tmp:
+        candidate = Path(tmp) / "display.pptx"
+        deck.save(candidate)
+        candidate.replace(pdf.with_suffix(".pptx"))
+
+
 def build():
     source = PPT / "slides.json"
     deck = json.loads(source.read_text(encoding="utf-8"))
@@ -78,8 +105,9 @@ def build():
             if item["type"] == "diagram":
                 svg_diagram(item, PPT / "media" / (item["name"] + ".svg"))
     register_fonts()
-    build_slide_pdf(source, PPT / f"第11组_中期展示_{deck['version']}.pdf", "中期展示")
-    build_pptx(midterm=True)
+    pdf = PPT / f"第11组_中期展示_{deck['version']}.pdf"
+    build_slide_pdf(source, pdf, "中期展示")
+    build_display_pptx(pdf, slides)
     render_script(deck, PPT / "讲稿.md", "第 11 组中期展示逐页讲稿")
     render_script(deck, STAGE / "briefing/中期汇报完整讲稿.md", "第 11 组中期汇报完整讲稿")
     render_outline(deck)

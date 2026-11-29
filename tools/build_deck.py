@@ -246,6 +246,9 @@ def add_diagram(slide, item, theme):
 
 
 def build(midterm: bool = False):
+    if midterm:
+        from midterm.build_deck import build as build_midterm
+        return build_midterm()
     theme = OPENING if midterm else LEGACY
     stage_dir = "02-midterm" if midterm else "01-opening"
     label = "中期展示" if midterm else "开题展示"
