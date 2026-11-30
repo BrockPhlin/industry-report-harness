@@ -43,13 +43,14 @@ def time_plan(deck):
 
 def render_script(deck, target, introduction):
     text = [f"# {introduction}", "", "**展示人：程文博**。" + time_plan(deck)]
+    text += ["", "每页先给台上讲法，标注的用时包含这一段和现场操作。“展开讲”接着说明设计取舍，可在排练或答问时使用。"]
     if target.parent.name == "briefing":
         text += ["", "彩排时打开本机工作台首页，准备一个可写入的下载目录。第 5 页在工作台提出价格问题，核对研究条件；再打开同条件的归档成稿，点价格引用、读原表并下载 PDF。回到第 6 页先讲两条写作路径，再用第 7、8 页讲工具回传和 Pi 扩展。"]
     elapsed = 0
     for idx, slide in enumerate(deck["slides"], 1):
         start, elapsed = elapsed, elapsed + slide["seconds"]
         interval = f"{start//60}:{start%60:02d}–{elapsed//60}:{elapsed%60:02d}"
-        text += ["", f"## {idx}　{slide['title']}", "", f"{interval}　｜　{slide['seconds']} 秒", "", slide["speech"]]
+        text += ["", f"## {idx}　{slide['title']}", "", f"{interval}　｜　{slide['seconds']} 秒", "", "**台上讲**", "", slide["speech"], "", "**展开讲**", "", slide["explanation"]]
         if slide["cue"]:
             text += ["", f"**操作提示**　{slide['cue']}"]
         if slide["sources"]:
@@ -98,7 +99,7 @@ def build():
         raise ValueError("请核对正式页数及各页用时；演示与讲述总共不超过 7 分钟。")
     if slides[4]["id"] != "demo" or slides[4]["seconds"] != 90:
         raise ValueError("第 5 页的现场演示应为 90 秒。")
-    if any(s["speech"] not in s["notes"] for s in slides):
+    if any(s[key] not in s["notes"] for s in slides for key in ("speech", "explanation")):
         raise ValueError("幻灯片备注与现场讲稿应一致。")
     for slide in slides:
         for item in slide["items"]:
