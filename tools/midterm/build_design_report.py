@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "presentations/02-midterm/report"
 VERSION = "v1.2"
 TITLE = "第11组_系统设计报告_" + VERSION
-FIGURES = ("workbench-architecture", "section-flow")
+FIGURES = ("workbench-architecture", "section-flow", "annual-surveys", "tool-roundtrip",
+           "checkpoint-recovery", "review-cases")
 IMAGE = re.compile(r"!\[([^]]+)\]\(([^)]+)\)\{width=(\d+)%\}")
 LINK = re.compile(r"\[([^]]+)\]\((https://[^)]+)\)")
 META = "{urn:oasis:names:tc:opendocument:xmlns:meta:1.0}"
@@ -156,6 +157,8 @@ def cover(page, headings):
     out.extend(escape(s.replace("**", "")) + r"\par" for s in (date, roles, group))
     out += [r"\vspace{3mm}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}" +
             escape(summary) + r"\vspace{3pt}}}\par", r"\subhead{目录}\begingroup\setlength{\parskip}{3pt}"]
+    if len(headings) > 13:
+        out.append(r"\fontsize{10.5}{13.5}\selectfont\setlength{\parskip}{1pt}")
     for i, name in enumerate(headings, 1):
         label = str(i) if i < len(headings) else "附录"
         out.append(r"\hyperlink{reportpart" + str(i) + "}{" + escape(name) + r"\dotfill " + label + r"}\par")
