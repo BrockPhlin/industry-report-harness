@@ -1,6 +1,6 @@
 # 第11组中期汇报 · 光伏产业报告生成系统
 
-**主讲人：程文博。** 全程 11 页、6 分 40 秒，含 90 秒产品操作。前四页从老师的建议讲到工作台的目标、光伏资料调研和材料复用。第 5 页现场商定组件价格的研究范围，再用同条件成稿核对 2024 年典型价的原表。随后展示两条写作路径，用装机查询说明 DeepSeek Harness 的调用回传、Pi CLI 的工具扩展。最后提出优先检索团队旧稿和插入原图两项需求。
+**主讲人：程文博。** 全程 12 页、6 分 40 秒，含 90 秒产品操作。前四页从老师的建议讲到工作台的目标、光伏资料调研和材料复用。第 5 页现场商定组件价格的研究范围，再用同条件成稿核对 2024 年典型价的原表。随后展示两条写作路径，用装机查询说明 DeepSeek Harness 的调用回传、Pi CLI 的工具扩展。用 GPT Researcher、STORM 与 Codex 对照团队反复更新光伏报告的需要，最后提出旧稿优先和正文插图两项需求。
 
 | 要做的事 | 打开什么 |
 | --- | --- |
@@ -13,13 +13,13 @@
 
 教室投影可以直接打开展示 PDF，文字与矢量图按提交版排好。纯图片 PPTX 附逐页讲稿。修改文字或图示请编辑[展示源稿](ppt/slides.json)，再运行 `tools/midterm/build_deck.py` 生成 PDF 和 PPTX。
 
-## 三张技术图怎样读
+## 架构图和仓库截图怎样读
 
 | 展示页 | 图中要追的问题 | 可单独放大查看 |
 | --- | --- | --- |
-| 第 6 页 · 本组系统 | 固定简报和自定义联网研究分别从哪里取数？研究员何时核对并导出？ | [工作台运行架构图](ppt/media/report-runtime.svg) · [真实模型样张与运行记录](evidence/README.md) |
-| 第 7 页 · DeepSeek Harness | 模型要求查装机时，谁执行检索？原始数据怎样回到下一轮请求？ | [MCP 工具调用图](ppt/media/deepseek-harness-mcp.svg) · [本机工具回执 E4](evidence/deepseek-harness.json) |
-| 第 8 页 · Pi CLI | 同一个检索怎样注册成工具？从哪些事件能看出它已执行并返回？ | [扩展与事件图](ppt/media/pi-cli-events.svg) · [本机工具回执 E5](evidence/pi-cli.json) |
+| 第 6 页 · 本组系统 | 固定简报和自定义联网研究分别从哪里取数？研究员何时核对并导出？ | [工作台智能体架构图](../../docs/figures/pv-agent-harness.svg) · [真实模型样张与运行记录](evidence/README.md) |
+| 第 7 页 · DeepSeek Harness | 模型要求查装机时，谁执行检索？原始数据怎样回到下一轮请求？ | [固定版本仓库截图](ppt/media/dsh-github-call.png) · [本机工具回执 E4](evidence/deepseek-harness.json) |
+| 第 8 页 · Pi CLI | 同一个检索怎样注册成工具？从哪些事件能看出它已执行并返回？ | [固定版本仓库截图](ppt/media/pi-github-events.png) · [本机工具回执 E5](evidence/pi-cli.json) |
 
 ## 谁交了什么
 

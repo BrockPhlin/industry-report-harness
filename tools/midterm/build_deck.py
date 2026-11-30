@@ -63,8 +63,8 @@ def render_outline(deck):
     for i, slide in enumerate(deck["slides"], 1):
         purpose = slide["summary"]
         lines.append(f"| {i} | {slide['title']} | {slide['seconds']} 秒 | {purpose} |")
-    lines.extend(["", "第 2 页说明收窄到光伏后想做的系统，第 3、4 页讲行业调研与资料复用。第 5 页现场确认范围并核对出处，第 6 页讲两条写作路径，第 7、8 页用装机查询说明 DeepSeek Harness 与 Pi 的不同借鉴，第 9 页对照验证，第 10 页说明协作，第 11 页提出旧稿优先和正文插图两项需求。",
-        "", "[DeepSeek Harness 工具往返图](media/deepseek-harness-mcp.svg) · [Pi CLI 事件图](media/pi-cli-events.svg) · [项目双路径图](media/report-runtime.svg)", "", "[逐页讲稿](讲稿.md) · [组内彩排稿](../briefing/中期汇报完整讲稿.md) · [设计报告](../report/report.md) · [运行材料](../evidence/README.md)"])
+    lines.extend(["", "第 2 页说明收窄到光伏后想做的系统，第 3、4 页讲行业调研与资料复用。第 5 页现场确认范围并核对出处，第 6 页讲两条写作路径，第 7、8 页用装机查询说明 DeepSeek Harness 与 Pi 的不同借鉴，第 9 页对照验证，第 10 页用 Codex、GPT Researcher 和 STORM 说明工作台的定位，第 11 页说明协作，第 12 页提出旧稿优先和正文插图两项需求。",
+        "", "[DeepSeek Harness 工具往返图](media/deepseek-harness-mcp.svg) · [Pi CLI 事件图](media/pi-cli-events.svg) · [智能体架构原图](../../../docs/figures/pv-agent-harness.svg)", "", "[逐页讲稿](讲稿.md) · [组内彩排稿](../briefing/中期汇报完整讲稿.md) · [设计报告](../report/report.md) · [运行材料](../evidence/README.md)"])
     (PPT / "中期PPT框架.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
