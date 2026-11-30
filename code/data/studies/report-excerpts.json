@@ -1,0 +1,668 @@
+[
+  {
+    "id": "pvps-nsr-china-2021",
+    "title": "2021 年中国光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2022,
+    "url": "https://iea-pvps.org/wp-content/uploads/2022/11/PVPS-National-Survey-Report-China-2021.pdf",
+    "sha256": "31910257765ea10de7e7a9659471da3c940748458666c13f0a1de7ee8f8cb1f3",
+    "topics": [
+      "中国市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第6页，表 1",
+    "summary": "表1将分布式和集中式相加，合计列明确标为直流侧。",
+    "lesson": "同后续年度比较前，先抄下各年合计列所标的交流或直流口径。",
+    "observation": [
+      "China",
+      2021,
+      "年度新增光伏装机",
+      "MWdc",
+      "54880"
+    ]
+  },
+  {
+    "id": "pvps-nsr-china-2022",
+    "title": "2022 年中国光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2023,
+    "url": "https://iea-pvps.org/wp-content/uploads/2023/10/National-Survey-Report-of-PV-Power-Applications-in-China-2022-%EF%BC%881017%EF%BC%89.pdf",
+    "sha256": "a74f0ef34555b0291c5527177d1142b69946826c109df7a17419bcee4b6c0740",
+    "topics": [
+      "中国市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第7页，表 1",
+    "summary": "表1合计标为交流侧，分布式一行另标 DC/AC，表下注明资料来自中国光伏行业协会。",
+    "lesson": "引用合计时沿用原表 AC 标签；分类行的单位标注单独保留。",
+    "observation": [
+      "China",
+      2022,
+      "年度新增光伏装机",
+      "MWac",
+      "87410"
+    ]
+  },
+  {
+    "id": "pvps-nsr-sweden-2025",
+    "title": "2025 年瑞典光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-Sweden-2025.pdf",
+    "sha256": "2265a489961b711a25547a0790f66e92b67e1f1712bb72b510cd0fc2e7840355",
+    "topics": [
+      "瑞典市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第8页，表 1",
+    "summary": "表1用是否在用户侧自用来区分两类并网系统；离网一行标为直流侧。",
+    "lesson": "跨国对照时，同时检查集中式的定义和合计行的容量口径。",
+    "observation": [
+      "Sweden",
+      2025,
+      "年度新增光伏装机",
+      "MWac",
+      "734.3"
+    ]
+  },
+  {
+    "id": "pvps-nsr-italy-2025",
+    "title": "2025 年意大利光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-Italy-2025.pdf",
+    "sha256": "7425535101e56002971c6c1d288d7a0169f0c6ca16d0887a566bd8dab45f64c6",
+    "topics": [
+      "意大利市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第10页，表 1",
+    "summary": "表1注释解释了为什么年末容量之差与全年实际新安装容量不同，涉及退役和功率统计调整。",
+    "lesson": "写年度新增量时交代是本年投运还是两年存量之差。",
+    "observation": null
+  },
+  {
+    "id": "pvps-nsr-france-2025",
+    "title": "2025 年法国光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/08/National-Survey-Report-of-PV-Power-Applications-in-France-2025.pdf",
+    "sha256": "6c57237c83bac68055bab407704ab7a816b9522404f8dd8424d2871c6d2dbf1e",
+    "topics": [
+      "法国市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第10页，表 1",
+    "summary": "表1合计按直流侧列示；表下注释列出资料来源，并说明分类拆分由 Observ’ER 估算。",
+    "lesson": "区分全国合计与各类系统的估计值，表注保留估算机构。",
+    "observation": [
+      "France",
+      2025,
+      "年度新增光伏装机",
+      "MWdc",
+      "7361"
+    ]
+  },
+  {
+    "id": "pvps-nsr-belgium-2024",
+    "title": "2024 年比利时光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/12/IEA-PVPS-Task-1-NSR-Belgium-2024.pdf",
+    "sha256": "3f41731347df7e9ac1750e3b0d20df024ce30725c898c66cf99524c912d307f4",
+    "topics": [
+      "比利时市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第7页，表 1",
+    "summary": "表1按地区交代数据发布者；弗兰德斯的原始装机数据按交流侧统计，直流换算采用估计比值。",
+    "lesson": "把换算限定到原文注明的地区，不把地区系数当作全国系数。",
+    "observation": null
+  },
+  {
+    "id": "pvps-nsr-canada-2024",
+    "title": "2024 年加拿大光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/12/IEA-PVPS-Task-1-NSR-Canada-2024.pdf",
+    "sha256": "4ecb2bb705f884d0f734e8161716f691007fa584d3714388fe2197e53ebac3f4",
+    "topics": [
+      "加拿大市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第7页，装机统计",
+    "summary": "本页给出年末累计并网容量，说明补入安大略省净计量数据后修订了上一年数值。",
+    "lesson": "比较累计容量时注明使用哪一版数据，修订值另加说明。",
+    "observation": [
+      "Canada",
+      2024,
+      "年末累计光伏装机",
+      "GWac",
+      "5.29"
+    ]
+  },
+  {
+    "id": "pvps-nsr-australia-2024",
+    "title": "2024 年澳大利亚光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/11/IEA-PVPS-Task-1-NSR-Australia-2024.pdf",
+    "sha256": "ca4044043ecc29181f36e4f4e8f16f56b0966d60ce59bad5e8b21f00dd8f7bd9",
+    "topics": [
+      "澳大利亚市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第14页，表 1",
+    "summary": "表1分别列分布式、集中式和离网容量，并在合计行注明直流侧。",
+    "lesson": "先核对合计是否包含离网项目，再与只统计并网的市场比较。",
+    "observation": [
+      "Australia",
+      2024,
+      "年度新增光伏装机",
+      "MWdc",
+      "5290"
+    ]
+  },
+  {
+    "id": "pvps-nsr-austria-2024",
+    "title": "2024 年奥地利光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-Austria-2024.pdf",
+    "sha256": "f5c921dbfe6fe577a71be407657f534b86d30fb2ac9a419ba4314ebeb720ce58",
+    "topics": [
+      "奥地利市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第8页，表 1",
+    "summary": "表1列年度装机，表2继续区分建筑附加、建筑一体化和地面电站。",
+    "lesson": "比较建筑光伏时写清分类；对原表未提供的数据保留缺项。",
+    "observation": [
+      "Austria",
+      2024,
+      "年度新增光伏装机",
+      "MWdc",
+      "2509"
+    ]
+  },
+  {
+    "id": "pvps-nsr-switzerland-2024",
+    "title": "2024 年瑞士光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/09/NSR-Switzerland-2024.pdf",
+    "sha256": "40162ee1c3f42b19ae1267fdc10a2a48784ae8d64b2be9b31e607933e6e19441",
+    "topics": [
+      "瑞士市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第11页，表 1",
+    "summary": "表1把分布式与离网装机分别列出；集中式栏在该表中明确为零。",
+    "lesson": "录入时分别保留明确的零值和没有数值的单元格。",
+    "observation": [
+      "Switzerland",
+      2024,
+      "年度新增光伏装机",
+      "MWdc",
+      "1799"
+    ]
+  },
+  {
+    "id": "pvps-nsr-netherlands-2023",
+    "title": "2023 年荷兰光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-The-Netherlands-2023.pdf",
+    "sha256": "0660aa7f989188a90e7cf0161e49bbb1b997606dae6ad38edab65bfdf053b01a",
+    "topics": [
+      "荷兰市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第8页，表 1",
+    "summary": "表1以吉瓦列出年度装机，并注明统计资料的更新日期和集中式系统门槛。",
+    "lesson": "数值统一单位后再对照，同时保留原分类门槛与版本日期。",
+    "observation": [
+      "Netherlands",
+      2023,
+      "年度新增光伏装机",
+      "GWdc",
+      "4.4"
+    ]
+  },
+  {
+    "id": "pvps-nsr-spain-2023",
+    "title": "2023 年西班牙光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2024,
+    "url": "https://iea-pvps.org/wp-content/uploads/2024/12/IEA-PVPS-2023-National-Survey-Report-Spain.pdf",
+    "sha256": "f24628a7d45256fe885ba1a5fa21ba97339131cda7bce3aa62a39bd1997cc91c",
+    "topics": [
+      "西班牙市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第7页，表 1",
+    "summary": "表1列出分布式、集中式和离网项目；表2进一步列出居民、商业和工业建筑应用。",
+    "lesson": "用总表写全国新增，用分类表写用户构成，避免重复加总。",
+    "observation": [
+      "Spain",
+      2023,
+      "年度新增光伏装机",
+      "MWdc",
+      "9328"
+    ]
+  },
+  {
+    "id": "pvps-nsr-united-states-2023",
+    "title": "2023 年美国光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2024,
+    "url": "https://iea-pvps.org/wp-content/uploads/2024/10/National-Survey-Report-of-PV-Power-Applications-in-USA-2023-1.pdf",
+    "sha256": "d3adfe9ed259961c320cda36b1c1153e0901c74fe0b641a146453a1d580055a8",
+    "topics": [
+      "美国市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第7页，表 1",
+    "summary": "表1以交流侧列出集中式与分布式容量，离网数据为未提供，脚注标出了 EIA 表号。",
+    "lesson": "在图注说明离网数据覆盖情况，并保留上游统计表号。",
+    "observation": [
+      "United States",
+      2023,
+      "年度新增光伏装机",
+      "MWac",
+      "26319"
+    ]
+  },
+  {
+    "id": "pvps-nsr-japan-2022",
+    "title": "2022 年日本光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2024,
+    "url": "https://iea-pvps.org/wp-content/uploads/2024/02/IEA-PVPS-Task1-NSR-Japan-2022.pdf",
+    "sha256": "5c9013cbbfa1500e4ae613910d75ba9b1e28593af9b8edd858380c1b36a67588",
+    "topics": [
+      "日本市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第5页，表 1",
+    "summary": "表1把离网、分布式和集中式列在一起，以直流侧兆瓦报告合计。",
+    "lesson": "写分类贡献时采用原表合计，对取整的各分项不要强行凑数。",
+    "observation": [
+      "Japan",
+      2022,
+      "年度新增光伏装机",
+      "MWdc",
+      "6653"
+    ]
+  },
+  {
+    "id": "pvps-nsr-south-korea-2022",
+    "title": "2022 年韩国光伏应用调查",
+    "publisher": "IEA PVPS",
+    "year": 2024,
+    "url": "https://iea-pvps.org/wp-content/uploads/2024/01/IEA-PVPS-National-Survey-Report-KOREA-2022.pdf",
+    "sha256": "6a2938e3a211b0b4c1249373c4c2c4cf39f792fd777bd67c5b4031f3a7e00577",
+    "topics": [
+      "韩国市场",
+      "装机容量",
+      "国际对标"
+    ],
+    "locator": "PDF 第6页，表 1",
+    "summary": "表1列分布式和集中式新增，离网栏用短横线表示。",
+    "lesson": "跨市场对照时保留原表缺项，不把短横线自动换为零。",
+    "observation": [
+      "South Korea",
+      2022,
+      "年度新增光伏装机",
+      "MWdc",
+      "3278"
+    ]
+  },
+  {
+    "id": "ref-t13-29",
+    "title": "农光互补与土地双重利用",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/03/IEA-PVPS-T13-29-2025-REPORT-Dual-Land-Use.pdf",
+    "sha256": "cc9ca9c81936fb0731387491bf06017b7eff97c73da2fba401ee4149b2aec2eb",
+    "topics": [
+      "农光互补",
+      "农业用地"
+    ],
+    "locator": "PDF 第11页，执行摘要",
+    "summary": "报告讨论农业生产与光伏发电如何共用同一地块。",
+    "lesson": "评价项目时分别写农业产出和发电表现，再交代土地使用条件。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-30",
+    "title": "新型电池与组件的衰减和失效模式",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/02/IEA-PVPS-T13-30-2025-REPORT-Degradation-and-Failure.pdf",
+    "sha256": "ba5db0cfdc7151a619d73b4425aaff7a5e680c0c15b467933e3e01ed71300329",
+    "topics": [
+      "组件可靠性",
+      "TOPCon",
+      "异质结"
+    ],
+    "locator": "PDF 第8页，执行摘要",
+    "summary": "报告对照 TOPCon 和异质结等技术的衰减与失效问题，指出耐久性比初始性能更难判断。",
+    "lesson": "区分实验测得的初始性能、已观察的失效和仍待跟踪的问题。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-31",
+    "title": "漂浮式光伏电站的发电量、可靠性与维护",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/04/IEA-PVPS-T13-31-2025-REPORT-Floating-PV-Plants.pdf",
+    "sha256": "102a1331dd47230d8de51e2072408838cfd0a4e5756e47f10f0674dfdf1251c5",
+    "topics": [
+      "漂浮式光伏",
+      "运维"
+    ],
+    "locator": "PDF 第9页，执行摘要",
+    "summary": "综述讨论水面部署的用地优势，以及成本竞争力和系统可靠性仍需解决的问题。",
+    "lesson": "比较水面与地面方案时分别说明场址条件、发电量和运维要求。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-32",
+    "title": "不同气候条件下的光伏系统优化",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/06/IEA-PVPS-T13-32-2025-REPORT-Climate-Optimisation-2025.pdf",
+    "sha256": "6cf671939a5a6cb041729ffa8d05ec19d690f97b0dc2d265121e4b8df21be9c6",
+    "topics": [
+      "气候适配",
+      "电站设计"
+    ],
+    "locator": "PDF 第9页，执行摘要",
+    "summary": "研究涵盖荒漠、热带和寒冷多雪地区的系统设计条件。",
+    "lesson": "先交代当地气候约束，再解释同一设备方案能否迁移。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-33",
+    "title": "极端天气对光伏电站的影响",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/12/IEA-PVPS-T13-33-2025-REPORT-Extreme-Weather-Impacts.pdf",
+    "sha256": "4f6a961a1ebf32b17ae34605a3f62b2900868f06657088cb84e2e04281216c5c",
+    "topics": [
+      "电站风险",
+      "极端天气"
+    ],
+    "locator": "PDF 第9页，执行摘要",
+    "summary": "研究从电站承受极端天气以及事后恢复的能力讨论气候风险。",
+    "lesson": "分别列出损坏风险和恢复运行条件，区分灾前与灾后措施。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-34",
+    "title": "光伏系统数字化与数字孪生",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/02/IEA-PVPS-T13-34-2026-REPORT-Digitalisation-Twins.pdf",
+    "sha256": "bbd1007445625ef1592dc8a230fd351d18918a8f7ff50c4730d43c110b615aca",
+    "topics": [
+      "数字孪生",
+      "运维",
+      "监测"
+    ],
+    "locator": "PDF 第12页，执行摘要",
+    "summary": "报告讨论用数字孪生和数据模型支持设计、运行管理及预测性维护。",
+    "lesson": "用具体监测量解释模型能辅助哪项维护决定。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-35",
+    "title": "光伏电站配套储能系统的可靠性评估",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/07/IEA-PVPS-T13-35-2026-REPORT-PV-BESS-2026.pdf",
+    "sha256": "49265c12a63914b383ebbee9d5605798efdf12e2fa1052a6c5a3e21bb39bc779",
+    "topics": [
+      "光储",
+      "储能",
+      "可靠性"
+    ],
+    "locator": "PDF 第9页，执行摘要",
+    "summary": "研究关心运行中储能系统的状态、性能与可靠性，讨论对应指标。",
+    "lesson": "评价储能时分别列出系统状态、性能指标和数据采集条件。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-36",
+    "title": "光伏项目技术与经济决策",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/06/IEA-PVPS-T13-36-2026-REPORT-pv-project-decisions.pdf",
+    "sha256": "fb48db2d67d1d2ac0e2db3b94dfde6540d6eac83cd463c80a8a18d791f43a1c8",
+    "topics": [
+      "项目投资",
+      "电站开发"
+    ],
+    "locator": "PDF 第9页，执行摘要",
+    "summary": "报告用决策矩阵梳理大型光伏项目中技术、经济决策及参与方之间的联系。",
+    "lesson": "按决策阶段标出由谁决定、需要哪些技术与财务输入。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-37",
+    "title": "退役光伏组件的再利用与可靠性",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/02/IEA-PVPS-T13-37-2026-REPORT-Second-Life-PV.pdf",
+    "sha256": "8893b8de3430ffa7babe6ec928d4f8ecf87677480a592e7f55602a0f267be041",
+    "topics": [
+      "二手组件",
+      "维修",
+      "循环利用"
+    ],
+    "locator": "PDF 第10页，执行摘要",
+    "summary": "研究区分维修、翻新和再使用，讨论组件第二次服役的技术可行性。",
+    "lesson": "说明旧组件经过何种检查、适用什么用途，再讨论延寿。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-39",
+    "title": "不同应用场景的光伏系统优化",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/08/IEA-PVPS-T13-39-2026-REPORT-Optimisation-PV.pdf",
+    "sha256": "394bd2e8c3bc712193bfbc4f9cc164c0e8b49e0722b79290fa06120842c30a43",
+    "topics": [
+      "建筑光伏",
+      "农光互补",
+      "漂浮式光伏"
+    ],
+    "locator": "PDF 第9页，执行摘要",
+    "summary": "报告把建筑、水面和农业场景作为具有多重功能的光伏应用比较。",
+    "lesson": "除了发电量，还应列出建筑、农业或水面使用方的约束。",
+    "observation": null
+  },
+  {
+    "id": "ref-t13-40",
+    "title": "高纬度北极地区的光伏与能源安全",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/02/IEA-PVPS-T13-40-2026-REPORT-Arctic-PV.pdf",
+    "sha256": "145915191ed016c146b63aceba5bb7aa4101d4958dbcd886e7d9e1877b99bedc",
+    "topics": [
+      "高纬度",
+      "气候适配",
+      "能源安全"
+    ],
+    "locator": "PDF 第8页，执行摘要",
+    "summary": "摘要以北纬六十度以北为讨论范围，分析当地辐照和气候条件带来的机会与限制。",
+    "lesson": "按季节和纬度说明资源条件，避免直接套用低纬地区的年平均判断。",
+    "observation": null
+  },
+  {
+    "id": "ref-t12-29",
+    "title": "漂浮式光伏系统的碳足迹",
+    "publisher": "IEA PVPS",
+    "year": 2024,
+    "url": "https://iea-pvps.org/wp-content/uploads/2024/07/IEA-PVPS-T12-29-2024-REPORT-Floating-PV-Carbon-Footprint2.pdf",
+    "sha256": "ed39d4b1701bed9ca2df0652f1e749cad6321dd2f5aef7a902c92eedb6953440",
+    "topics": [
+      "碳足迹",
+      "漂浮式光伏",
+      "生命周期"
+    ],
+    "locator": "PDF 第9页，执行摘要",
+    "summary": "研究使用两套在运系统的生命周期清单，考察的环境指标限定为碳足迹。",
+    "lesson": "说明样本数量和环境指标边界，避免将碳足迹等同于全部环境影响。",
+    "observation": null
+  },
+  {
+    "id": "ref-t12-31",
+    "title": "各国光伏组件回收现状",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/07/IEA-PVPS-T12-31-2025-REPORT-Status-Module-Recycling.pdf",
+    "sha256": "cf4227451b3573d79a9980af0b02c4ade05d6ccb84becb9ce07adb12ff281033",
+    "topics": [
+      "组件回收",
+      "政策",
+      "跨国比较"
+    ],
+    "locator": "PDF 第12页，执行摘要",
+    "summary": "报告分述地区监管、废弃组件、回收企业，以及获公共资助的研发项目。",
+    "lesson": "将已运行的回收体系与研发中的处理技术分开列示。",
+    "observation": null
+  },
+  {
+    "id": "ref-t12-32",
+    "title": "光伏组件回收的实测生命周期清单更新",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/04/IEA-PVPS-T12-32-2026-REPORT-Recycling-LCI-2026.pdf",
+    "sha256": "9ba5f3e3526faeede250cbe95dda340d7edc8cfd0f069cc7e4dc9b7fed4a94af",
+    "topics": [
+      "回收工艺",
+      "生命周期"
+    ],
+    "locator": "PDF 第8页，执行摘要",
+    "summary": "报告讨论组件达到寿命终点后的收集、分选、维修和回收路径。",
+    "lesson": "说明流程在哪一步将可再用组件与待材料回收组件分开。",
+    "observation": null
+  },
+  {
+    "id": "ref-t12-33",
+    "title": "光伏系统生命周期清单与评价",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/07/IEA-PVPS-T12-33-2026-REPORT-LCI-2026.pdf",
+    "sha256": "95fc2469fbda449a0769596e28e3adab49b4cc1e5552d0bb402b6494063f07cb",
+    "topics": [
+      "生命周期",
+      "物料",
+      "能耗"
+    ],
+    "locator": "PDF 第14页，执行摘要",
+    "summary": "报告将物料、能量流和排放清单作为光伏生命周期评价的基础。",
+    "lesson": "比较环境结果前先说明清单覆盖的阶段、数据来源和边界。",
+    "observation": null
+  },
+  {
+    "id": "ref-t12-34",
+    "title": "光伏产业物料流",
+    "publisher": "IEA PVPS",
+    "year": 2026,
+    "url": "https://iea-pvps.org/wp-content/uploads/2026/09/IEA-PVPS-T12-34-2026-REPORT-Material-Flows-PV.pdf",
+    "sha256": "aeacbc1e554a10ad6757197bafacd587d9b87f3f388e351fc9b4f6346229b15e",
+    "topics": [
+      "原材料",
+      "晶硅",
+      "供应链"
+    ],
+    "locator": "PDF 第12页，执行摘要",
+    "summary": "报告聚焦占主要市场份额的硅基光伏，讨论装机扩张带来的原材料需求。",
+    "lesson": "材料需求预测注明技术路线和部署情景，避免外推到所有组件。",
+    "observation": null
+  },
+  {
+    "id": "ref-t12-2021",
+    "title": "面向回收的光伏组件设计指南",
+    "publisher": "IEA PVPS",
+    "year": 2021,
+    "url": "https://iea-pvps.org/wp-content/uploads/2021/10/T12_2021_PV-Design-for-Recycling-Guidelines_Report.pdf",
+    "sha256": "047dea4c7be88e9a5dd2672f02a40b717943dc7d450cfd0f4546d0b4db27d5b6",
+    "topics": [
+      "可回收设计",
+      "组件材料"
+    ],
+    "locator": "PDF 第9页，执行摘要",
+    "summary": "报告从组件设计环节考察寿命终点的材料回收问题。",
+    "lesson": "写设计建议时明确哪一步拆解或材料分离会受设计影响。",
+    "observation": null
+  },
+  {
+    "id": "ref-snapshot",
+    "title": "全球光伏市场快照（2025年版）",
+    "publisher": "IEA PVPS",
+    "year": 2025,
+    "url": "https://iea-pvps.org/wp-content/uploads/2025/04/Snapshot-of-Global-PV-Markets_2025.pdf",
+    "sha256": "9dad6e4200321157303a6e32ad9b2d45c642cab1604a0e09dfda127a5d907a74",
+    "topics": [
+      "全球市场",
+      "装机容量"
+    ],
+    "locator": "PDF 第5页，执行摘要",
+    "summary": "摘要同时报告了2024年全球新增规模和年末累计规模，并讨论组件供应对价格的影响。",
+    "lesson": "用不同表头标清新增与累计，注明统计年份与出版年份。",
+    "observation": null
+  },
+  {
+    "id": "ref-iea-supply",
+    "title": "全球光伏供应链专题报告",
+    "publisher": "国际能源署（IEA）",
+    "year": 2022,
+    "url": "https://iea.blob.core.windows.net/assets/4eedd256-b3db-4bc6-b5aa-2711ddfc1f90/SpecialReportonSolarPVGlobalSupplyChains.pdf",
+    "sha256": "7eec4dfbf295e2362b0d9d4e11cc6a899f8f5552d56b56d2474dd416748e198f",
+    "topics": [
+      "中国制造",
+      "供应链",
+      "多晶硅",
+      "硅片"
+    ],
+    "locator": "PDF 第7页，执行摘要",
+    "summary": "报告分多晶硅、硅锭、硅片、电池、组件等环节讨论制造产能的地理集中度。",
+    "lesson": "描述供应链集中度时明确环节，并区别制造份额与需求份额。",
+    "observation": null
+  },
+  {
+    "id": "ref-irena-costs",
+    "title": "2023年可再生能源发电成本",
+    "publisher": "IRENA",
+    "year": 2024,
+    "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2024/Sep/IRENA_Renewable_power_generation_costs_in_2023.pdf",
+    "sha256": "cf1dac19827462c12e905094de94e4cca22a3d29260c0f67d8cef43810d57a7f",
+    "topics": [
+      "装机成本",
+      "组件成本",
+      "公用事业光伏"
+    ],
+    "locator": "PDF 第89页，光伏总安装成本",
+    "summary": "本页按构成讨论公用事业级光伏总安装成本的下降，单列组件成本的贡献。",
+    "lesson": "描述项目成本变化时区分组件、其他设备和安装环节。",
+    "observation": null
+  }
+]

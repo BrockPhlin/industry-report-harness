@@ -21,7 +21,7 @@ from .errors import AppError
 from . import irena
 from . import eurostat
 from . import nbs
-from . import module_prices, studies
+from . import module_prices, report_excerpts, studies
 from .manufacturing import RELEASES as MANUFACTURING_RELEASES, manufacturing_observations
 from .policy import POLICIES, TAX_TOPICS, parse_policy
 from .store import now
@@ -244,6 +244,7 @@ class SolarLibrary:
             if "raw_digest" not in {row["name"] for row in db.execute("PRAGMA table_info(solar_sources)")}:
                 db.execute("ALTER TABLE solar_sources ADD COLUMN raw_digest TEXT")
             module_prices.install(db)
+            report_excerpts.install(db)
             db.execute("""CREATE VIEW IF NOT EXISTS solar_current_sources AS
                 SELECT s.* FROM solar_sources s WHERE s.id=COALESCE(
                     (SELECT p.source FROM solar_price_editions p WHERE p.url=s.url),
@@ -621,6 +622,10 @@ class SolarLibrary:
             jobs.extend(module_prices.jobs(plan, force="module_prices" in groups))
         if auto or "studies" in groups:
             jobs.extend(studies.jobs(plan, force="studies" in groups))
+            with closing(self.store.connect()) as db:
+                for sid, notice in report_excerpts.selected_observations(db, plan):
+                    keys.append(sid)
+                    notices.append(notice)
         with ThreadPoolExecutor(max_workers=4) as pool:
             results = list(pool.map(lambda job: self.ingest(*job), jobs))
         # Batch partner rows within a reporter, product and year. Keep separate
@@ -754,6 +759,8 @@ class SolarLibrary:
                         location = "总计" if region == "China" and is_provincial else region
                         if is_module_price and passages:
                             location = passages[0]["locator"] + f" · 中国 · {samples[0][0]}年"
+                        if src["origin"] in report_excerpts.BY_URL and passages:
+                            location = f"{passages[0][0]} · {region}"
                         add(
                             f"{location} · {metric} · {unit}",
                             f"{region}，{metric}：{data}。" + note,
@@ -824,7 +831,9 @@ class SolarLibrary:
             origin = source["url"]
             if table := module_prices.TABLES.get(origin):
                 source.update(locator=table.locator, reference_id=f"pvps-china-{table.year}")
-            if origin in policy_urls:
+            if report := report_excerpts.BY_URL.get(origin):
+                source.update(kind="study", locator=report["locator"], reference_id=report["id"])
+            elif origin in policy_urls:
                 source["kind"] = "policy"
             elif origin in study_urls or origin in module_prices.TABLES:
                 source["kind"] = "study"

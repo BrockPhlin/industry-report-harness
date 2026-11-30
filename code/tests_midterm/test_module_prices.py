@@ -46,7 +46,9 @@ class ModulePriceTests(unittest.TestCase):
                               for metric in module_prices.METRICS.values()] for year in expected}
             self.assertEqual(by_year, expected)
             self.assertEqual({r["unit"] for r in data}, {"元/W"})
-            self.assertEqual(len(lib.summary()["sources"]), 4)
+            sources = lib.summary()["sources"]
+            self.assertEqual(sum(s.get("url") in module_prices.TABLES for s in sources), 3)
+            self.assertTrue(any(s["title"] == "earlier work" for s in sources))
 
     def test_readable_catalog_cannot_supply_unchecked_observations(self):
         self.assertFalse(selected_reports(["cpia-roadmap-2024-2025"])[0]["sections"])

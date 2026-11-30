@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .module_prices import TABLES
 from .studies import STUDIES
+from . import report_excerpts
 
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
@@ -34,6 +35,7 @@ def _load():
             entry.update(title=study.title, publisher=study.publisher, url=study.landing)
         elif entry["role"] == "method":
             entry["title"] = styles[entry.pop("style")]["source"]
+    entries.extend(report_excerpts.cards())
     return {entry["id"]: entry for entry in entries}
 
 

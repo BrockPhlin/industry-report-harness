@@ -7,9 +7,9 @@ function reportCard(report, picker, verified) {
   const title = element("h4", report.title);
   const published = report.year ? report.year + " 年出版" : "";
   const metadata = element("div",undefined,"record-metadata");
-  const badge = element("span",verified ? "已核对入库" : "可查阅","record-status");
+  const badge = element("span",verified ? (verified.observations ? "已核对入库" : "摘记已入库") : "可查阅","record-status");
   metadata.append(element("p",[report.publisher,published].filter(Boolean).join(" · "),"library-meta"),badge);
-  if (verified) metadata.append(element("p",verified.locator+" · "+verified.observations+" 条观测","library-meta"));
+  if (verified) metadata.append(element("p",[verified.locator, verified.observations ? verified.observations+" 条观测" : verified.passages+" 条摘记"].join(" · "),"library-meta"));
   const entry = element("div",undefined,"record-title");
   entry.append(title,element("p",report.summary));
   card.append(entry,metadata);
@@ -61,21 +61,30 @@ function reportsView(reports, picker, selectedIds, verified) {
   category.setAttribute("role", "group");
   category.setAttribute("aria-label", "筛选参考报告");
   const list = element("div");
+  const search = element("input");
+  search.type = "search";
+  search.placeholder = "搜报告、机构或主题，如组件回收";
+  search.setAttribute("aria-label", "搜索参考报告");
+  let activeFilter = "all";
+  search.oninput = () => populate(activeFilter);
   function populate(filter) {
+    activeFilter = filter;
+    const query = search.value.trim().toLowerCase();
     for (const choice of category.children) choice.setAttribute("aria-pressed", String(choice.dataset.role === filter));
     list.replaceChildren();
     for (const [role, title] of [["industry","光伏行业研究"], ["method","跨领域写法参考"]]) {
       if (filter !== "all" && filter !== role) continue;
-      const items = reports.filter(r => r.role === role);
+      const items = reports.filter(r => r.role === role &&
+        [r.title, r.publisher, r.year, r.summary, ...r.topics].join(" ").toLowerCase().includes(query));
       const group = element("section", undefined, "library-group");
-      group.append(element("h3", title));
+      group.append(element("h3", title + "（" + items.length + "）"));
       if (role === "method") group.append(element("p", "这些报告提供章节组织、图表和论证写法。光伏数据另查原始来源。", "library-meta"));
       if (items.length) {
         const head = element("div",undefined,"catalog-head");
         for (const text of ["报告名称与内容","出版与收录","使用方式"]) head.append(element("span",text));
         group.append(head);
       }
-      if (!items.length) group.append(element("p", "这个类别还没有收录报告。"));
+      if (!items.length) group.append(element("p", query ? "没有匹配的报告。" : "这个类别还没有收录报告。"));
       for (const report of items) {
         const card = reportCard(report, picker, verified.get(report.id));
         if (!picker && selectedIds.includes(report.id)) card.append(element("small", "这份研究已选用"));
@@ -89,7 +98,7 @@ function reportsView(reports, picker, selectedIds, verified) {
     option.dataset.role = value;
     category.append(option);
   }
-  container.append(category, list);
+  container.append(search, category, list);
   populate("all");
   return container;
 }
@@ -292,7 +301,7 @@ function openLibrary() {
       let panel;
       if (tab === "reports") {
         const [{reports}, data] = await Promise.all([api("/references"), loadLibrary().catch(()=>null)]);
-        const verified = new Map((data?.sources || []).filter(s=>s.reference_id && s.observations)
+        const verified = new Map((data?.sources || []).filter(s=>s.reference_id && (s.observations || s.passages))
           .map(s=>[s.reference_id,s]));
         panel = reportsView(reports, picker, selectedIds, verified);
         if (!data) panel.prepend(element("p","本机入库状态暂时无法读取，仍可查阅出版方原文。","caption"));
