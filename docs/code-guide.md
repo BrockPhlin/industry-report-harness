@@ -6,6 +6,16 @@
 
 离线简报用 LangGraph 运行检索、补查和写作节点。联网长报告由 Python 按阶段调度，用 SQLite 保存断点。[中期验证记录](../presentations/02-midterm/evidence/README.md)里的 DeepSeek Harness 和 Pi CLI 试验分别用本机模拟模型调用同一只读检索工具。
 
+## 智能体怎样调用工具
+
+![光伏研究工作台的 Harness 循环与两条执行路径](figures/pv-agent-harness.png)
+
+[可缩放的 SVG 原图](figures/pv-agent-harness.svg) · [可直接用于投影的 PNG](figures/pv-agent-harness.png)
+
+自定义研究可以联网。模型拟定检索范围后，Python 根据地区、年份、指标和用户选定的来源安排任务。例如，程序可以读取国家能源局的发布目录，按标题和年份筛选相关发布，再打开原文；组件价格则访问已登记的 IEA PVPS 年报，用原件指纹核对已审核的价格表。当前接入的是定向来源检索，通用网页搜索引擎尚未接入。[联网调度与目录检索](../code/report_app/solar_data.py) · [价格表及版本核对](../code/report_app/module_prices.py)
+
+固定简报的模型工具入口是 `search_evidence`，在本次选定的本地资料里查指标。自定义研究的联网采集、分省比较和引用检查由程序调度。DeepSeek Harness 和 Pi CLI 的接入实验分别验证了调用编号回传和检索工具扩展，日常写作由本组的 Python 流程运行。[固定简报编排](../code/report_app/pv_agent.py) · [自定义报告生成](../code/report_app/long_report.py) · [工具接入实录](../presentations/02-midterm/evidence/README.md)
+
 ## 组内演示
 
 1. 打开工作台首页，选组件价格研究题，与模型讨论读者、年度、计量单位和可用来源。确认工作范围，随后开始写作。标准演示的两个章名和数据源可在[同题参数](../code/examples/module-price-scope.json)复核。
