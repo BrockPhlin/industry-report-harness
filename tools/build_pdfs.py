@@ -390,7 +390,13 @@ def draw_items(pdf, items):
         elif item["type"] == "table":
             slide_table(pdf,item)
         elif item["type"] == "image":
-            pdf.drawImage(str(ROOT/item["path"]),item["x"],720-item["y"]-item["h"],
+            image = str(ROOT / item["path"])
+            if "crop" in item:
+                from PIL import Image as RasterImage
+                from reportlab.lib.utils import ImageReader
+                with RasterImage.open(image) as original:
+                    image = ImageReader(original.crop(item["crop"]))
+            pdf.drawImage(image,item["x"],720-item["y"]-item["h"],
                           width=item["w"],height=item["h"],preserveAspectRatio=True,mask='auto')
         elif item["type"] == "flow":
             pdf.setStrokeColor(colors.HexColor(BLUE));pdf.setLineWidth(1.5)
