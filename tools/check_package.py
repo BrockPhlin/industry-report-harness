@@ -209,6 +209,10 @@ with zipfile.ZipFile(deck_pptx) as file:
             labels = {t.text for t in svg.findall(".//{http://www.w3.org/2000/svg}tspan")}
             assert all(p["heading"] in labels for p in diagram["parts"] if p["type"] == "node")
         notes = ET.fromstring(file.read(f"ppt/notesSlides/notesSlide{index}.xml"))
-        assert slide["speech"] in speech and slide["speech"] in "".join(notes.itertext())
+        body = next(sp.find("p:txBody", ns) for sp in notes.findall(".//p:sp", ns)
+                    if sp.find("p:nvSpPr/p:nvPr/p:ph[@type='body']", ns) is not None)
+        paragraphs = ["".join(t.text or "" for t in para.findall(".//a:t", ns))
+                      for para in body.findall("a:p", ns)]
+        assert slide["speech"] in speech and slide["speech"] == "\n".join(paragraphs)
 
 print('All package checks passed: opening and midterm artifacts, links and speech notes.')
