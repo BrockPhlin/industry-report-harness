@@ -19,16 +19,18 @@
 
 ![图1　光伏研究工作台的提问入口。研究员可以从价格问题开始，再限定产品、时间和资料来源。](../ppt/media/workbench-start.png){width=95%}
 
-## 中期范围与验收
+## 表1　中期需求、负责模块与验收操作
+
+本次交付沿用[中期需求快照 da4931e](https://github.com/BrockPhlin/industry-report-harness/blob/da4931e/presentations/02-midterm/report/report.md)中的 M1–M4。表1列出已经实现的四项；展示后新增的两项需求及验收条件列在第15页。
 
 | 需求 | 实现位置 | 交付时怎样核对 |
 | --- | --- | --- |
-| M1 明确范围 | 工作台保存读者、地区、时期、指标和来源，确认后逐章取证。 | 比较三年组件典型价时，产品和单位一致，每个数能回到对应年表。 |
-| M2 保留缺项 | 固定简报逐项核对必查指标，在原资料包内补查一次。 | 拿掉能源局资料后，装机栏保留“待核实”，制造指标仍有出处。 |
-| M3 审阅并导出 | 研究员查看正文和来源，确认后导出 Markdown 和 PDF。 | 打开交付件，可以看见核对过的数、单位和仍缺的项。 |
-| M4 可追踪与恢复 | 工具事件保留请求与结果，检查点记录已完成章。 | 检查中断后的运行记录，确认已完成的章可以复用。 |
+| M1 明确范围 | research 保存并确认范围；module_prices.jobs 选年表，SolarLibrary.select 编证据短号。 | 下载本次 evidence.json，找报告证据 E5：series 为2024年、0.70，unit 为元/W。按 locator 打开 PDF 第13页表6，核对标准晶硅组件行的典型价列。 |
+| M2 保留缺项 | pv_agent 对照章节必查指标，在原资料包内补查一次。 | 拿掉能源局资料后，装机栏保留“待核实”，制造指标仍有出处。 |
+| M3 审阅并导出 | research.edit 保存研究草稿；approve 接收核对确认后交付定稿。 | 打开交付件，可以看见核对过的数、单位和仍缺的项。 |
+| M4 可追踪与恢复 | pv_checkpoint 按章保存进度和输入指纹，运行记录留存请求与结果。 | 检查中断后的运行记录，确认已完成的章可以复用。 |
 
-设计面向年度产业简报。资料覆盖、计量口径和可验收的缺项由项目组按公开案例确定；实际研究员的使用频率与节省的工时还需另行调查。
+四项需求的验收输入来自公开案例。实际研究员的使用频率与核对用时仍待调查。
 
 ## 为什么为光伏研究单独做工作台
 
@@ -74,7 +76,7 @@
 
 ![图4　2024年中国调查 PDF 第13页表6。最右列是典型价0.70元/W，中间一列是最高价0.98元/W。](../ppt/media/pvps-2024-table6.png){width=88%}
 
-归档稿中的 E5 指向表6的典型价，文件指纹标识采用的 PDF 版本。明年发布方换版后，仍可核对这次读的是哪一格。三份年表支持年度对比；逐月涨跌、现货成交均价和降价原因需要另外取证。
+归档价格报告的证据 E5 指向表6的典型价，文件指纹标识采用的 PDF 版本。明年发布方换版后，仍可核对这次读的是哪一格。三份年表支持年度对比；逐月涨跌、现货成交均价和降价原因需要另外取证。
 
 <!-- pagebreak -->
 
@@ -90,13 +92,13 @@
 | --- | --- | --- |
 | 发布原件 | 发布方链接、对应年份、原件指纹，以及物理页与印刷页。 | 同一年报告若换版，可先辨认采用的原件，再打开对应表。 |
 | 可取数的观测 | 从同一产品行按列登记，保留年份、指标、单位、数值和原文位置。 | 写典型价取典型列，写区间同时取两端，避免把最高价填入典型价。 |
-| 本次报告的证据 | 确认稿的证据文件把三年九个价格和三条读表说明编为 E1 至 E12。 | 从正文编号找到对应记录，再打开原件。编号在本次任务内解释。 |
+| 本次报告的证据 | 确认稿的证据文件把三年九个价格和三条读表说明编为报告证据 E1 至 E12。 | 从正文编号找到对应记录，再打开原件。编号在本次任务内解释。 |
 
 这次任务中，三本年调提供数字，参考报告选择列表为空。另做研究时，用户也可以只借某一章的写法，相关产业数字仍须逐项取证。
 
 ## 展示后老师的建议：让一条证据成为可复用的知识单元
 
-老师提出，E1、E2 背后的内容值得留下，供以后的报告继续用。以本稿 E5 为例，值得复用的是“中国、2024年、标准晶硅组件、年度典型价、0.70元/W”以及原表的版本、页码和列名。我们拟给这条记录一个跨报告稳定的标识。新稿可以给它编另一个短号；遇到来源换版，则保留新旧两版及对应引文，接手的人仍能查清旧稿当时写0.70的依据。
+老师提出，每条有出处的观测都值得留下，供以后的报告继续用。以价格报告的证据 E5 为例，值得复用的是“中国、2024年、标准晶硅组件、年度典型价、0.70元/W”以及原表的版本、页码和列名。我们拟给这条记录一个跨报告稳定的标识。新稿可以给它编另一个短号；遇到来源换版，则保留新旧两版及对应引文，接手的人仍能查清旧稿当时写0.70的依据。
 
 <!-- pagebreak -->
 
@@ -154,9 +156,9 @@
 
 ![图10　按 DeepSeek Harness 接入记录重画的时序图。箭头表示数据传递方向；最后一次传递可以用第二轮请求核对。](figures/tool-roundtrip.pdf){width=98%}
 
-## 两次实验各看哪份记录
+## 两次接入实验各看哪份记录
 
-| 核对点 | DeepSeek Harness SDK 记录 | Pi CLI 扩展记录 |
+| 核对点 | 中期接入实验 E4 · DeepSeek Harness | 中期接入实验 E5 · Pi CLI |
 | --- | --- | --- |
 | 谁发起、谁查询 | 模拟模型提出查询，SDK 经 MCP 工具桥调用光伏查询。 | 模拟模型选用 search_evidence，真实 CLI 扩展调用已有的 Python 查询。 |
 | 返回了什么 | 工具返回值为2.78，单位为亿千瓦；定位到能源局原文“（三）光伏发电建设和运行情况”。 | 返回同一指标编号、年份、数值、来源和定位。 |
@@ -170,6 +172,8 @@
 
 ![图11　固定简报的一章。对照模板检查数据，初查有缺项时补查，再保存证据和进度。](figures/section-flow.pdf){width=95%}
 
+## 表2　核心接口的输入、输出与错误处理
+
 | 接口与模块 | 输入 | 输出、约束与错误处理 |
 | --- | --- | --- |
 | 固定简报生成（run） | 新任务目录、模板、来源与事实；可排除某一来源 | 新任务写出草稿和运行记录。缺资料写入缺项；目录冲突报错。 |
@@ -179,22 +183,24 @@
 | 人工确认（approve） | 任务编号或目录、显式确认 | 检查受保护字段，调用 Typst 编排 Markdown，保存 PDF、定稿和正文指纹。 |
 | 分省比较（/api/comparisons） | 同期、指标、所选地区 | 返回两期值、差额、相对变化率和名次。口径变化的地区列入缺口。 |
 
-自定义研究支持在网页修改待确认草稿，保存时带上所见版本的指纹；遇到另一窗口已保存新稿，系统提示刷新。固定简报的修订稿从命令行提交并显式确认。对缺项或冲突的修改须经过校验，以免润色时丢失原本要交给研究员判断的内容。
+研究员保存草稿时，网页向 POST /api/research/{id}/edit 提交两个字符串：markdown 是修改后的正文，revision 是该窗口打开草稿时的 SHA-256。两人打开同一稿，先保存者得到 HTTP 200 和更新后的任务；后保存者收到 HTTP 409，error.code 为 invalid_input，error.message 为“草稿已更新，请刷新后再修改”。冲突检查发生在写入前，后保存者刷新、对照新稿再改。
 
 <!-- pagebreak -->
 
 # 10　数据如何留存、复核和恢复
 
+## 表3　核心实体、存储字段与关联
+
 | 实体 | 关键字段或文件 | 关联与一致性 |
 | --- | --- | --- |
 | 简报模板、来源、事实 | 章节的必查编号；事实的 source、period、value、unit；来源的公开链接与 locator | 编号连接章节与事实，来源 ID 连接事实与发布方。同一页面可记录多项指标，各有自己的原文定位。 |
-| 工作台任务与来源版本 | SQLite 保存任务、规划、来源 URL、内容指纹及解析出的数据或摘录 | 每项观测关联一个来源版本。同一 URL 内容更新后，可对照两次使用的记录。 |
+| 工作台任务与来源版本 | solar_sources 的整数主键 id 标识一版来源，url 与 digest 共同唯一。 | solar_observations 通过 source 关联该版本；source、region、year、metric 组成主键，unit 和 value 按文本保存。 |
 | 报告引用与写作参考 | trace.json 中的证据编号、原文定位与来源版本；参考报告 ID 和章节摘记 | 正文中的引文回查本次使用的证据。参考摘记只描述写作维度，单独保存。 |
 | 已完成章与确认件 | 输入指纹、已完成章节、进行中章；reviewed 中的定稿、PDF 和确认记录 | 同一输入可恢复完成章。确认记录中的 SHA-256 对应定稿文字，可用来检查文件配对。 |
 
 ![图12　展示中的证据详情。读者由本稿的编号找到发布方和原文定位，再与原表逐项对照。](../ppt/media/demo-source.png){width=70%}
 
-来源的文件指纹回答“取到的是不是同一版”，报告内的证据编号回答“这一句用了哪条记录”。同一份资料可以供多章引用；一份报告也会用到多份资料。三年价格表的原件发生变化后，需要重新核对才能把新版数值写入库。联网暂时失败但已有快照时，程序注明历史来源。
+图12中，证据导出接口 GET /api/research/{id}/evidence.json 返回 evidence 数组。归档项的 ref 为“E5”，source 为整数2，series 含一组年份与原值 [2024, "0.70"]，locator 给出原表行列的定位线索。ref 在本次任务内分配，source 指向本机来源版本；两者都不能直接充当跨报告知识单元标识。原件变更后需重新核表；断网时若复用旧快照，报告注明历史来源。
 
 固定简报的任务指纹涵盖模板、来源、事实、运行模式和模型路由。检查点按章保存，写齐草稿和运行记录后才发布任务目录。中断恢复实验在第二章开始前退出，重启后复用第一章、重跑第二章。未完成的外部请求可能重复计次。当前部署为单机审阅；多人远程写入仍需设计身份和权限。
 
@@ -248,7 +254,7 @@
 
 | 首轮输出中的说法 | 同一轮能够查到什么 | 审阅时怎样改 |
 | --- | --- | --- |
-| “最低价与最高价的具体数值未在证据样例中出现” | E2 与 E3 给出2023年最低0.90、最高1.80元/W；E10 与 E11 给出2025年最低0.60、最高0.90元/W。 | 回查三张年表和九项价格。把已取得的年度三档价从“缺失”中移出。 |
+| “最低价与最高价的具体数值未在证据样例中出现” | 本次价格报告的证据 E2、E3 给出2023年最低0.90、最高1.80元/W；E10 与 E11 给出2025年最低0.60、最高0.90元/W。 | 回查三张年表和九项价格。把已取得的年度三档价从“缺失”中移出。 |
 | 读者可能想知道价格在哪个月变化 | 每份原表按年列数，没有逐月报价。 | 在“读数限制”中保留月度资料缺口，说明需要哪类新资料。 |
 | 读者可能把典型价理解为加权均价 | 三张表没有给出按成交量加权所需的交易量。 | 沿用原表的“典型价”列名，给加权均价另设取证条件。 |
 
@@ -291,7 +297,7 @@
 
 ## AI 使用与修订记录
 
-GLM 参与取证请求和起草，Codex 辅助整理接口与排版，Carbon、Opus 曾为展示提供建议。来源和定位由崔大元整理，郭润航独立复跑，程文博负责交付核验。12月1日展示后修订：把老师对写前讨论和知识单元的两条建议列入第2、4页设计及本页验收计划。
+GLM 参与取证请求和起草，Codex 辅助整理接口与排版，Carbon、Opus 曾为展示提供建议。来源和定位由崔大元整理，郭润航独立复跑，程文博负责交付核验。12月1日展示后修订：第2、4页纳入老师关于写前讨论和知识单元的建议，本页列出验收计划。提交稿进一步补齐表1至表3的需求、接口及观测字段，给价格证据和框架接入实验分别标明出处。
 
 <!-- pagebreak -->
 
@@ -303,12 +309,12 @@ GLM 参与取证请求和起草，Codex 辅助整理接口与排版，Carbon、O
 
 [工信部《2024年全国光伏制造行业运行情况》](https://wap.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/xyyx/art/2025/art_1717bf6fa0a34311a2c347fb9623e607.html)与[国家能源局《2024年可再生能源并网运行情况》](https://www.nea.gov.cn/20250221/e10f363cabe3458aaf78ba4558970054/c.html)支持三项统计。报告只摘取对应段落中的数字及口径。
 
-[DeepSeek Harness SDK](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.2.2-rc.5/packages/bundle/sdk-minimal)、[Pi coding agent](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent)、[DeepSeek chat-demo](https://github.com/deepseek-ai/chat-demo)与[LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)用于设计对照。两版原生接口分别见 [DeepSeek MCP 工具桥接代码](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts#L126-L177)与 [Pi 扩展文档](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/extensions.md)。本组接入方式与原始运行结果可核对 [E4 的 SDK 与 MCP 收据](https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/deepseek-harness.json)及 [E5 的 CLI 扩展收据](https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/pi-cli.json)。对话交互借鉴 DeepSeek chat-demo；研究范围的确认和按章取证由本组实现。
+[DeepSeek Harness SDK](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.2.2-rc.5/packages/bundle/sdk-minimal)、[Pi coding agent](https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent)、[DeepSeek chat-demo](https://github.com/deepseek-ai/chat-demo)与[LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)用于设计对照。两版原生接口分别见 [DeepSeek MCP 工具桥接代码](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts#L126-L177)与 [Pi 扩展文档](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/extensions.md)。本组接入方式与原始运行结果可核对 [DeepSeek 接入实验（中期 E4）的 SDK 与 MCP 收据](https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/deepseek-harness.json)及 [Pi 接入实验（中期 E5）的 CLI 扩展收据](https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/pi-cli.json)。对话交互借鉴 DeepSeek chat-demo；研究范围的确认和按章取证由本组实现。
 
 首轮覆盖误报见[同稿附表、引用与原句](https://github.com/BrockPhlin/industry-report-harness/blob/codex/midterm-delivery/presentations/02-midterm/evidence/module-price-first-run.json)。
 
-[中期 E1–E9 记录、样张与复跑命令](https://github.com/BrockPhlin/industry-report-harness/tree/cbbb1df/presentations/02-midterm/evidence)与[补充验证 E9–E12](https://github.com/BrockPhlin/industry-report-harness/tree/7876b7c/presentations/03-final/evidence)按阶段编号。中期 E9 为郭润航的离线复跑；补充 E9 为合成的资料冲突。自定义研究可对照[联网试写的制造与价格原稿](https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/工作台联网研究_2024年制造与价格.md)。
+[中期实验 E1–E9 的记录、样张与复跑命令](https://github.com/BrockPhlin/industry-report-harness/tree/cbbb1df/presentations/02-midterm/evidence)与[补充验证 E9–E12](https://github.com/BrockPhlin/industry-report-harness/tree/7876b7c/presentations/03-final/evidence)按阶段编号。两套实验目录各自编号：中期实验 E9 是郭润航的离线复跑，补充实验 E9 是合成的资料冲突。报告正文中的证据短号则从每份稿的证据清单查询。自定义研究可对照[联网试写的制造与价格原稿](https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/工作台联网研究_2024年制造与价格.md)。
 
-[资料核查与定向评测](https://github.com/BrockPhlin/industry-report-harness/blob/d41a7c7/docs/报告核查与修订.md)对照错省、错年、错指标等错误；[期间变化率回归](https://github.com/BrockPhlin/industry-report-harness/blob/d41a7c7/code/tests_midterm/test_series_growth.py)使用 E1 与 E2 两个中国光伏直流侧序列，原件可回查[IEA PVPS 全球趋势报告](https://iea-pvps.org/trends_reports/trends-2026/)。
+[资料核查与定向评测](https://github.com/BrockPhlin/industry-report-harness/blob/d41a7c7/docs/报告核查与修订.md)对照错省、错年、错指标等错误；[期间变化率回归](https://github.com/BrockPhlin/industry-report-harness/blob/d41a7c7/code/tests_midterm/test_series_growth.py)使用该测试样例中的中国光伏新增和累计直流侧序列，原件可回查[IEA PVPS 全球趋势报告](https://iea-pvps.org/trends_reports/trends-2026/)。
 
 [PR #10 设计报告](https://github.com/BrockPhlin/industry-report-harness/pull/10)、[PR #11 展示交接](https://github.com/BrockPhlin/industry-report-harness/pull/11)、[PR #12 来源表](https://github.com/BrockPhlin/industry-report-harness/pull/12)与[PR #13 技术供稿](https://github.com/BrockPhlin/industry-report-harness/pull/13)提供团队交付记录。各项课程要求见[课程评分细则](https://github.com/BrockPhlin/industry-report-harness/blob/7876b7c/materials/references/课程报告与评分细则.md)。
