@@ -1,0 +1,10 @@
+{
+  "question": "这几年，中国光伏组件变便宜了吗？",
+  "workflow": "discuss",
+  "scope": "面向产业研究员，比较2023—2025年中国标准晶硅组件的年度典型价，单位为人民币元/W。按年列出原表最低、典型、最高价。只引用 IEA PVPS 中国年度调查，月度现货价和加权均价超出本次范围。",
+  "target": 800,
+  "style": "research",
+  "outline": ["三年典型价的变化", "年度价格区间与读数限制"],
+  "source_groups": ["module_prices"],
+  "reference_ids": []
+}

@@ -1,0 +1,4 @@
+year,min,typical,max,pdf_page,printed_page,table,pdf_url,pdf_sha256
+2023,0.90,1.00,1.80,9,8,6,https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf,4d397b51436b5467a9599512f11c9ac126ae77f4fe3d90b7c821e06ffcb1f6b2
+2024,0.62,0.70,0.98,13,11,6,https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf,7eb8ca73b827ab6bc6ed368cb28554c29b44083d266f1aeb50b5f90dbe43942a
+2025,0.60,0.69,0.90,13,12,7,https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf,70088a7636359e191970015f46bd42dd0b2d04ddf3a2a0acdf4a11535e9e237f

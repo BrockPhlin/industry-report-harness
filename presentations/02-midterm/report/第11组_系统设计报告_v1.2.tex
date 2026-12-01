@@ -1,0 +1,305 @@
+% 从本目录执行 xelatex -halt-on-error -interaction=nonstopmode 第11组_系统设计报告_v1.2.tex 两次。
+% 编写与重建入口见 tools/midterm/build_design_report.py。图片和字体的相对路径以本目录为准。
+\documentclass[UTF8,12pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=23mm,right=23mm,top=26mm,bottom=25mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,tabularx,array,fancyhdr,hyperref,fontspec}
+\setCJKmainfont[Path=../../../assets/fonts/,BoldFont=LXGWWenKai-Medium.ttf]{LXGWWenKai-Regular.ttf}
+\setCJKsansfont[Path=../../../assets/fonts/,BoldFont=LXGWWenKai-Medium.ttf]{LXGWWenKai-Regular.ttf}
+\definecolor{zblue}{HTML}{003F88}\definecolor{ink}{HTML}{243448}\definecolor{muted}{HTML}{506581}
+\definecolor{pale}{HTML}{E9F1F9}\definecolor{hair}{HTML}{BED0E2}
+\hypersetup{colorlinks=true,linkcolor=zblue,urlcolor=zblue,pdftitle={第11组 系统设计报告 v1.2},pdfauthor={软件工程管理第11组},bookmarksnumbered=true}
+\linespread{1.0}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\tabcolsep}{5pt}\setlength{\emergencystretch}{18pt}
+\newcommand{\chaptertitle}[1]{\vspace*{0pt}{\color{zblue}\fontsize{22}{26}\selectfont\bfseries #1\par}\vspace{3pt}{\color{hair}\hrule height .8pt}\vspace{6pt}}
+\newcommand{\subhead}[1]{\par\addvspace{8pt}{\color{zblue}\fontsize{14}{18}\selectfont\bfseries #1\par}\vspace{1pt}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\capline}[1]{{\color{muted}\fontsize{10}{12}\selectfont #1\par}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{muted}《软件工程管理》\quad 第11组}
+\fancyhead[R]{\small\color{muted}产业智能报告生成系统 \quad 系统设计报告 v1.2}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.45pt}\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height\headrulewidth\hfill}}
+\begin{document}
+\color{ink}\fontsize{12}{16}\selectfont
+\pagenumbering{Roman}\thispagestyle{empty}
+
+\noindent\includegraphics[width=39mm]{../../../assets/brand/logo_blue.png}\par\vspace{7mm}
+{\fontsize{29}{36}\selectfont\bfseries\color{zblue}产业智能报告生成系统\par}
+{\fontsize{20}{25}\selectfont\color{zblue}系统设计报告\par}\vspace{4mm}
+{\large 《软件工程管理》第11组 · 中期交付\par}\vspace{3mm}
+日期：2026-12-01　版本：v1.2\par
+统筹与中期汇报：程文博　设计报告原稿：田亦洁\par
+组员：田亦洁、李佳雨、许子萌、崔大元、郭润航\par
+\vspace{3mm}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}去年简报中的“每瓦七毛”指的是哪种组件、哪一种价格？本组为接手续写年度简报的研究员设计了光伏报告工作台。研究员与系统约定比较范围，按章节查证据、起草，再从正文回到原表。报告以三年组件价格和一次删除装机资料的对照，说明系统如何支持核对与交付。\vspace{3pt}}}\par
+\subhead{目录}\begingroup\setlength{\parskip}{3pt}
+\fontsize{10.5}{13.5}\selectfont\setlength{\parskip}{1pt}
+\hyperlink{reportpart1}{1　接手年度简报的人要核对什么\dotfill 1}\par
+\hyperlink{reportpart2}{2　从一句提问到一份研究任务书\dotfill 2}\par
+\hyperlink{reportpart3}{3　资料库与三年价格原表\dotfill 3}\par
+\hyperlink{reportpart4}{4　三本调查怎样成为可复查的研究资料\dotfill 4}\par
+\hyperlink{reportpart5}{5　智能体如何取证，研究员如何接手\dotfill 5}\par
+\hyperlink{reportpart6}{6　运行环境与两种研究路径的取舍\dotfill 6}\par
+\hyperlink{reportpart7}{7　开源框架的两项借鉴\dotfill 7}\par
+\hyperlink{reportpart8}{8　一次工具调用怎样算接通\dotfill 8}\par
+\hyperlink{reportpart9}{9　核心流程与接口\dotfill 9}\par
+\hyperlink{reportpart10}{10　数据如何留存、复核和恢复\dotfill 10}\par
+\hyperlink{reportpart11}{11　中断恢复的粒度与代价\dotfill 11}\par
+\hyperlink{reportpart12}{12　用导出的 PDF 验证设计\dotfill 12}\par
+\hyperlink{reportpart13}{13　同一份稿里，表格和文字为什么会打架\dotfill 13}\par
+\hyperlink{reportpart14}{14　逐句核查：同一个数也可能用错\dotfill 14}\par
+\hyperlink{reportpart15}{15　小组交接与下一轮验收\dotfill 15}\par
+\hyperlink{reportpart16}{参考资料与复核入口\dotfill 附录}\par
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\hypertarget{reportpart1}{}
+\pdfbookmark[1]{1　接手年度简报的人要核对什么}{outline1}
+\chaptertitle{1　接手年度简报的人要核对什么}
+上一版写着“每瓦七毛”，接手的研究员要回答两个问题：去年取的是哪种组件、哪一列价格？今年的数还能按同一口径比较吗？开题后，我们按老师的建议把范围收窄到中国光伏。工信部有制造统计，国家能源局有并网统计，IEA PVPS 的中国年度调查又连续给出了同类组件的三档价格。组员可以先翻原表确定答案，再检查系统找对了什么、漏了什么。\par
+{\centering\includegraphics[width=0.95\linewidth]{\detokenize{../ppt/media/workbench-start.png}}\par}\capline{图1　光伏研究工作台的提问入口。研究员可以从价格问题开始，再限定产品、时间和资料来源。}
+\subhead{表1　中期需求、负责模块与验收操作}
+本次交付沿用\href{https://github.com/BrockPhlin/industry-report-harness/blob/da4931e/presentations/02-midterm/report/report.md}{中期需求快照 da4931e}中的 M1–M4。表1列出已经实现的四项；展示后新增的两项需求及验收条件列在第15页。\par
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 需求 & \bfseries\color{zblue} 实现位置 & \bfseries\color{zblue} 交付时怎样核对\\ \hline
+M1 明确范围 & research 保存并确认范围；module\_prices.jobs 选年表，SolarLibrary.select 编证据短号。 & 下载本次 evidence.json，找报告证据 E5：series 为2024年、0.70，unit 为元/W。按 locator 打开 PDF 第13页表6，核对标准晶硅组件行的典型价列。\\ \hline
+M2 保留缺项 & pv\_agent 对照章节必查指标，在原资料包内补查一次。 & 拿掉能源局资料后，装机栏保留“待核实”，制造指标仍有出处。\\ \hline
+M3 审阅并导出 & research.edit 保存研究草稿；approve 接收核对确认后交付定稿。 & 打开交付件，可以看见核对过的数、单位和仍缺的项。\\ \hline
+M4 可追踪与恢复 & pv\_checkpoint 按章保存进度和输入指纹，运行记录留存请求与结果。 & 检查中断后的运行记录，确认已完成的章可以复用。\\ \hline
+\end{tabularx}\endgroup\par
+四项需求的验收输入来自公开案例。实际研究员的使用频率与核对用时仍待调查。\par
+\subhead{为什么为光伏研究单独做工作台}
+通用智能体可以读材料、运行脚本、写出初稿。GPT Researcher 把问题拆开检索后汇集来源，STORM 从不同视角提问并组织提纲。本组把设计重点放在下一位接手的人身上：他拿到去年的报告，能从“每瓦七毛”回到当时采用的那一格；如果今年缺表，能看见哪个栏目仍待核实。把这些约定保存在任务书、指标和证据记录里，团队就能按同一口径更新报告。\par
+\clearpage
+\hypertarget{reportpart2}{}
+\pdfbookmark[1]{2　从一句提问到一份研究任务书}{outline2}
+\chaptertitle{2　从一句提问到一份研究任务书}
+“这几年，中国光伏组件变便宜了吗？”这个问题已经足够开始讨论，但直接写稿会遇到三个选择：看哪一种组件、看哪一种价格、按月还是按年比较。不同选择会得到不同的表和结论。工作台把这些选择留在写作开始之前，供研究员逐项确认。\par
+{\centering\includegraphics[width=0.81\linewidth]{\detokenize{../ppt/media/demo-home.png}}\par}\capline{图2　演示任务的确认页。资料来源、提纲和篇幅都对用户可见，点“编辑范围”还能返回修改。}
+\subhead{确认会改变后面的哪些操作}
+归档会话有两轮讨论。第一轮提出是否细分功率档、某年度缺表怎样处理。第二轮由用户指定只取 Standard module crystalline silicon 一行，跨年保留最低、典型、最高三列。如果原表没有这一行，就在该年标缺。任务由此确定为“中国、2023—2025年、人民币元/W、IEA PVPS 中国年度调查”。\par
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 用户确认的条件 & \bfseries\color{zblue} 传给后续步骤 & \bfseries\color{zblue} 核对办法\\ \hline
+比较同一产品的年度价格 & 只选组件年度价格资料组，按年份保留三档报价。 & 翻开三份年表，核对行名、列名和单位。\\ \hline
+交付约800字的短报告 & 提纲分为典型价的变化、年度区间与读数限制两章。 & 对照会话提纲与定稿标题。归档确认件记录长度为708。\\ \hline
+月度现货价、加权均价不在范围内 & 编写限制说明时，区分表内可读出的量与还缺的材料。 & 查稿中有没有用年度三个点推断逐月走势。\\ \hline
+\end{tabularx}\endgroup\par
+\subhead{展示后老师的建议：把“先聊好，再写”做深}
+老师希望我们继续发展写作前的讨论。比如研究员说“我关心的是电站买到手的价”，系统就该追问交易环节，并告诉他组件年度调查能回答到哪里。下一版拟在任务书上保留“已谈妥”和“还缺什么”两栏，显示用户改了哪一条、哪些章节要跟着改。这样研究员能在动笔前发现两个人所说的“价格”并非同一件事。\par
+\clearpage
+\hypertarget{reportpart3}{}
+\pdfbookmark[1]{3　资料库与三年价格原表}{outline3}
+\chaptertitle{3　资料库与三年价格原表}
+工作台收录43份参考报告，其中41份为行业报告、2份供跨行业写作参考。最近扩充的35份包括15份国别市场调查、20份专题报告；13条装机观测保留了原表的统计期、单位和交流侧或直流侧口径。研究员可以按机构或主题筛选，展开页码摘记，再决定本题用哪些材料。写作参考帮助组织章节；正文里的产业数字须另有证据编号。\par
+{\centering\includegraphics[width=0.86\linewidth]{\detokenize{../ppt/media/reference-selection.png}}\par}\capline{图3　资料库的报告选择界面节选。选中报告后，对应的写作摘记随任务保存。}
+\subhead{资料有43份，这道题实际取哪三份？}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 调查对应的年份 & \bfseries\color{zblue} 最低／典型／最高（人民币元/W） & \bfseries\color{zblue} IEA PVPS 中国年度调查的原表位置\\ \hline
+2023 & 0.90／1.00／1.80 & 印刷页8，表6；PDF第9页。\\ \hline
+2024 & 0.62／0.70／0.98 & 印刷页11，表6；PDF第13页。\\ \hline
+2025 & 0.60／0.69／0.90 & 印刷页12，表7；PDF第13页。\\ \hline
+\end{tabularx}\endgroup\par
+{\centering\includegraphics[width=0.88\linewidth]{\detokenize{../ppt/media/pvps-2024-table6.png}}\par}\capline{图4　2024年中国调查 PDF 第13页表6。最右列是典型价0.70元/W，中间一列是最高价0.98元/W。}
+归档价格报告的证据 E5 指向表6的典型价，文件指纹标识采用的 PDF 版本。明年发布方换版后，仍可核对这次读的是哪一格。三份年表支持年度对比；逐月涨跌、现货成交均价和降价原因需要另外取证。\par
+\clearpage
+\hypertarget{reportpart4}{}
+\pdfbookmark[1]{4　三本调查怎样成为可复查的研究资料}{outline4}
+\chaptertitle{4　三本调查怎样成为可复查的研究资料}
+年度调查都叫“中国光伏应用调查”。仅靠文件标题，研究员难以确认某一年的具体数字；按表号跨年抓取同样会出错。2023年与2024年用表6，2025年同类价格移到表7。工作台因此把调查年份、PDF页码、表号和价格类别一起交给取数程序。\par
+{\centering\includegraphics[width=0.93\linewidth]{\detokenize{figures/annual-surveys.pdf}}\par}\capline{图5　三份 IEA PVPS 中国年度调查封面，沿用中期展示原图。下方列的是各版用于读取组件价格的表号。}
+\subhead{库里留什么，本次写作带走什么}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 资料层次 & \bfseries\color{zblue} 组件价格案例中的内容 & \bfseries\color{zblue} 接手时如何使用\\ \hline
+发布原件 & 发布方链接、对应年份、原件指纹，以及物理页与印刷页。 & 同一年报告若换版，可先辨认采用的原件，再打开对应表。\\ \hline
+可取数的观测 & 从同一产品行按列登记，保留年份、指标、单位、数值和原文位置。 & 写典型价取典型列，写区间同时取两端，避免把最高价填入典型价。\\ \hline
+本次报告的证据 & 确认稿的证据文件把三年九个价格和三条读表说明编为报告证据 E1 至 E12。 & 从正文编号找到对应记录，再打开原件。编号在本次任务内解释。\\ \hline
+\end{tabularx}\endgroup\par
+这次任务中，三本年调提供数字，参考报告选择列表为空。另做研究时，用户也可以只借某一章的写法，相关产业数字仍须逐项取证。\par
+\subhead{展示后老师的建议：让一条证据成为可复用的知识单元}
+老师提出，每条有出处的观测都值得留下，供以后的报告继续用。以价格报告的证据 E5 为例，值得复用的是“中国、2024年、标准晶硅组件、年度典型价、0.70元/W”以及原表的版本、页码和列名。我们拟给这条记录一个跨报告稳定的标识。新稿可以给它编另一个短号；遇到来源换版，则保留新旧两版及对应引文，接手的人仍能查清旧稿当时写0.70的依据。\par
+\clearpage
+\hypertarget{reportpart5}{}
+\pdfbookmark[1]{5　智能体如何取证，研究员如何接手}{outline5}
+\chaptertitle{5　智能体如何取证，研究员如何接手}
+{\centering\includegraphics[width=1.0\linewidth]{\detokenize{../../../docs/figures/pv-agent-harness.png}}\par}\capline{图6　展示使用的智能体架构图。上方是任务循环，左侧是自定义研究，右侧是固定简报，底部是人工审阅与导出。}
+\subhead{自定义研究：先商定范围，再按章写}
+工作台借鉴 chat-demo 的多轮对话。用户确认国家、年份、指标和章节后，Python 服务调用 long\_report.generate，先拟提纲，再到已接入的机构目录或数据接口定向检索。程序将可用证据按章交给模型，并保存 Markdown 草稿与来源版本。若指定范围取不到可核对资料，研究员需要调整条件。演示采用2023—2025年中国标准晶硅组件这一范围，归档的两章报告使用9条价格和3条原表说明。\par
+\subhead{固定简报：预先规定必查项}
+固定简报的章节稳定，适合用 LangGraph 显式安排初查、补查和写稿。模型从本章允许的指标中提出查询，宿主程序运行只读工具。首次未命中时只补查缺失指标；同一批材料仍缺来源时，程序把缺项交给研究员。两条路径最终都保留供人核对的原文位置。系统默认部署在本机，模型密钥取自私有配置，导出文件不包含密钥。\par
+\clearpage
+\hypertarget{reportpart6}{}
+\pdfbookmark[1]{6　运行环境与两种研究路径的取舍}{outline6}
+\chaptertitle{6　运行环境与两种研究路径的取舍}
+两种任务需要不同的自由度。研究员提出一个新问题时，要先谈范围并选择资料。复跑每年同款简报时，更需要稳定的栏目和一致的缺项规则。两条路径共享光伏资料的指标含义和人工审阅习惯，内部按各自的需求安排取证。\par
+{\centering\includegraphics[width=1.0\linewidth]{\detokenize{figures/workbench-architecture.pdf}}\par}\capline{图7　从启动任务到交付件。绿色路径用于同一模板的固定简报，蓝色路径用于研究员自定问题的长报告。}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 运行环节 & \bfseries\color{zblue} 工程选择及理由 & \bfseries\color{zblue} 对使用者和部署的影响\\ \hline
+浏览与任务管理 & 浏览器访问本机 Python 3.12 服务。工作台用 SQLite 保存研究任务与资料快照。 & 组员可在一台电脑完成演示，重新打开任务时仍能查看所用资料。\\ \hline
+取数与写稿 & 自定义研究按选定来源联网获取数据，固定简报可用登记资料离线复跑。在线模型通过配置的 Chat Completions 接口调用。 & 预置样稿可直接查证；自行生成在线稿需要可用的模型配置与相应数据源。\\ \hline
+审阅与发布 & Markdown 留作可读、可修改的正文，Typst 负责生成新版 PDF。 & 研究员可以交接正文和证据记录；读者拿 PDF 对照图、表和原始出处。\\ \hline
+\end{tabularx}\endgroup\par
+\subhead{为什么保留一个离线入口}
+同一份资料、同一条规则，两位组员应当都能复现“拿掉能源局来源后，装机栏空缺”的结果。离线入口让组员单独检查取数和补查；在线运行再检查模型实际请求了什么、写出了什么。两类记录并列保存，定位问题时就能区分资料包、规则和模型这三个环节。当前的本机部署没有提供可供多人远程使用的身份与权限体系。\par
+\clearpage
+\hypertarget{reportpart7}{}
+\pdfbookmark[1]{7　开源框架的两项借鉴}{outline7}
+\chaptertitle{7　开源框架的两项借鉴}
+\subhead{DeepSeek Harness：每个结果回到对应的请求}
+同一章会出现模型主动查到的数，也会出现程序补查的数。我们借鉴 DeepSeek Harness 的工具回传，把初查结果连同原调用编号送入下一轮，把补查结果另列。本组用真实 SDK 和 MCP 工具运行装机查询，模拟模型指定指标；第二轮请求收到同号结果、2.78亿千瓦和能源局原文位置。\par
+{\centering\includegraphics[width=0.82\linewidth]{\detokenize{../ppt/media/dsh-github-call.png}}\par}\capline{图8　DeepSeek Harness 的 MCP 工具桥接代码。工具名和参数传到宿主执行，结果回到该次调用。}
+\subhead{Pi CLI：同一段取数程序可以供另一智能体调用}
+我们在 Pi 扩展中注册 search\_evidence，参数只接受产量、价格或新增装机。扩展调用已有的 Python 查询；这样，两个入口沿用同一指标定义。实验使用真实 CLI 和工具、模拟模型回复。我们先看执行起止，再检查下一轮请求确实带回原值及出处。日常工作台运行本组的 Python 流程；这两次接入实验验证了工具往返，没有测量模型自主选工具的准确率。\par
+{\centering\includegraphics[width=0.54\linewidth]{\detokenize{../ppt/media/pi-github-events.png}}\par}\capline{图9　Pi 官方 JSON 事件表节选。开始事件记录输入，结束事件记录结果；是否进入下一轮另查会话记录。}
+\clearpage
+\hypertarget{reportpart8}{}
+\pdfbookmark[1]{8　一次工具调用怎样算接通}{outline8}
+\chaptertitle{8　一次工具调用怎样算接通}
+工具面板显示“执行成功”，只说明查询程序运行过。如果结果没被送入模型的下一次请求，后面的写作仍可能没有看到资料。组里以“2024年全国光伏发电新增装机”为探针，分别核对框架发出了什么、工具查到了什么、下一轮请求实际带回了什么。\par
+{\centering\includegraphics[width=0.98\linewidth]{\detokenize{figures/tool-roundtrip.pdf}}\par}\capline{图10　按 DeepSeek Harness 接入记录重画的时序图。箭头表示数据传递方向；最后一次传递可以用第二轮请求核对。}
+\subhead{两次接入实验各看哪份记录}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 核对点 & \bfseries\color{zblue} 中期接入实验 E4 · DeepSeek Harness & \bfseries\color{zblue} 中期接入实验 E5 · Pi CLI\\ \hline
+谁发起、谁查询 & 模拟模型提出查询，SDK 经 MCP 工具桥调用光伏查询。 & 模拟模型选用 search\_evidence，真实 CLI 扩展调用已有的 Python 查询。\\ \hline
+返回了什么 & 工具返回值为2.78，单位为亿千瓦；定位到能源局原文“（三）光伏发电建设和运行情况”。 & 返回同一指标编号、年份、数值、来源和定位。\\ \hline
+怎样判定接通 & 收据记录两次模型请求，第二次含工具结果，调用编号为 toolu\_pv。 & 事件中有执行开始和结束；另从模型端检查到第二次请求含工具结果。\\ \hline
+\end{tabularx}\endgroup\par
+这项验证支持一个具体的工程决定：光伏指标查询由项目维护一份，接入其他智能体时在扩展里适配参数与结果。以后若增加按主题查找旧报告的工具，可以沿用同样的接入试验，先让固定请求查到指定旧稿。至于新工具能否被真实模型在适当时机选中，要用另外的开放问题做测试。\par
+\clearpage
+\hypertarget{reportpart9}{}
+\pdfbookmark[1]{9　核心流程与接口}{outline9}
+\chaptertitle{9　核心流程与接口}
+{\centering\includegraphics[width=0.95\linewidth]{\detokenize{figures/section-flow.pdf}}\par}\capline{图11　固定简报的一章。对照模板检查数据，初查有缺项时补查，再保存证据和进度。}
+\subhead{表2　核心接口的输入、输出与错误处理}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 接口与模块 & \bfseries\color{zblue} 输入 & \bfseries\color{zblue} 输出、约束与错误处理\\ \hline
+固定简报生成（run） & 新任务目录、模板、来源与事实；可排除某一来源 & 新任务写出草稿和运行记录。缺资料写入缺项；目录冲突报错。\\ \hline
+证据查询（search\_evidence） & 章节允许查询的指标编号 & 返回命中条目的原值、单位、时段和定位。未知或越界的工具请求不能进入章内结果。\\ \hline
+模型适配（ChatWriter） & 章要求、允许的工具；第二次请求附工具结果 & 首轮请求查询，次轮给出选用编号和可选观察。编号不属于本章命中集时校验失败。\\ \hline
+网页研究（/api/research） & 研究问题、范围、章节、来源与参考报告 & 返回任务编号和状态。先讨论的任务须确认才能写；缺可核对资料时提示调整。\\ \hline
+人工确认（approve） & 任务编号或目录、显式确认 & 检查受保护字段，调用 Typst 编排 Markdown，保存 PDF、定稿和正文指纹。\\ \hline
+分省比较（/api/comparisons） & 同期、指标、所选地区 & 返回两期值、差额、相对变化率和名次。口径变化的地区列入缺口。\\ \hline
+\end{tabularx}\endgroup\par
+研究员保存草稿时，网页向 POST /api/research/\{id\}/edit 提交两个字符串：markdown 是修改后的正文，revision 是该窗口打开草稿时的 SHA-256。两人打开同一稿，先保存者得到 HTTP 200 和更新后的任务；后保存者收到 HTTP 409，error.code 为 invalid\_input，error.message 为“草稿已更新，请刷新后再修改”。冲突检查发生在写入前，后保存者刷新、对照新稿再改。\par
+\clearpage
+\hypertarget{reportpart10}{}
+\pdfbookmark[1]{10　数据如何留存、复核和恢复}{outline10}
+\chaptertitle{10　数据如何留存、复核和恢复}
+\subhead{表3　核心实体、存储字段与关联}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 实体 & \bfseries\color{zblue} 关键字段或文件 & \bfseries\color{zblue} 关联与一致性\\ \hline
+简报模板、来源、事实 & 章节的必查编号；事实的 source、period、value、unit；来源的公开链接与 locator & 编号连接章节与事实，来源 ID 连接事实与发布方。同一页面可记录多项指标，各有自己的原文定位。\\ \hline
+工作台任务与来源版本 & solar\_sources 的整数主键 id 标识一版来源，url 与 digest 共同唯一。 & solar\_observations 通过 source 关联该版本；source、region、year、metric 组成主键，unit 和 value 按文本保存。\\ \hline
+报告引用与写作参考 & trace.json 中的证据编号、原文定位与来源版本；参考报告 ID 和章节摘记 & 正文中的引文回查本次使用的证据。参考摘记只描述写作维度，单独保存。\\ \hline
+已完成章与确认件 & 输入指纹、已完成章节、进行中章；reviewed 中的定稿、PDF 和确认记录 & 同一输入可恢复完成章。确认记录中的 SHA-256 对应定稿文字，可用来检查文件配对。\\ \hline
+\end{tabularx}\endgroup\par
+{\centering\includegraphics[width=0.7\linewidth]{\detokenize{../ppt/media/demo-source.png}}\par}\capline{图12　展示中的证据详情。读者由本稿的编号找到发布方和原文定位，再与原表逐项对照。}
+图12中，证据导出接口 GET /api/research/\{id\}/evidence.json 返回 evidence 数组。归档项的 ref 为“E5”，source 为整数2，series 含一组年份与原值 [2024, "0.70"]，locator 给出原表行列的定位线索。ref 在本次任务内分配，source 指向本机来源版本；两者都不能直接充当跨报告知识单元标识。原件变更后需重新核表；断网时若复用旧快照，报告注明历史来源。\par
+固定简报的任务指纹涵盖模板、来源、事实、运行模式和模型路由。检查点按章保存，写齐草稿和运行记录后才发布任务目录。中断恢复实验在第二章开始前退出，重启后复用第一章、重跑第二章。未完成的外部请求可能重复计次。当前部署为单机审阅；多人远程写入仍需设计身份和权限。\par
+\clearpage
+\hypertarget{reportpart11}{}
+\pdfbookmark[1]{11　中断恢复的粒度与代价}{outline11}
+\chaptertitle{11　中断恢复的粒度与代价}
+固定简报的第一章已经写好，第二章刚要查装机时程序中断。如果整份重写，第一章的外部调用也会重新发生；如果跳过第二章，报告又不完整。系统以“已写完并保存的一章”为恢复单位，重启后从未完成章重新查询。\par
+{\centering\includegraphics[width=1.0\linewidth]{\detokenize{figures/checkpoint-recovery.pdf}}\par}\capline{图13　按真实模型恢复记录重画。两行分别跟踪同一次任务的两个章节，右端标出重启后各自的处理。}
+\subhead{从运行记录还原一次中断}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 观察的阶段 & \bfseries\color{zblue} 存下来的信息 & \bfseries\color{zblue} 可以核实的结果\\ \hline
+第一章完成 & 制造与价格章选中产量和价格两条证据，缺项列表为空。 & 恢复记录标记已复用1章。后续重试落在第二章。\\ \hline
+第二章重启 & 记录 resume\_retry，章节为“发电新增装机”，其后才出现该章的查询和取证。 & 能区分“上轮已完成”和“本轮重新调用”。\\ \hline
+新的草稿写齐 & 第二章从能源局找到新增装机，草稿中该章的缺项列表为空。 & 审阅人可以顺着本轮结果确认新增装机的出处。\\ \hline
+\end{tabularx}\endgroup\par
+输入指纹用来辨认任务：更换资料、模板或模型路由后，先前保存的章节不能直接当作新任务的运行结果。章级恢复也有成本。如果对外请求已发出，而本地还没记下完整结果，重试可能重复计次。因此重试记录只说明系统重新尝试了哪一步；涉及模型费用时，还要另查服务方的调用记录。\par
+复核入口为中期证据目录中的 glm-resume.json。阅读时先找 resumed\_sections，再依次查看第二章的重试、查询和草稿事件，可以把图中两条路径与实际记录一一对应。\par
+\clearpage
+\hypertarget{reportpart12}{}
+\pdfbookmark[1]{12　用导出的 PDF 验证设计}{outline12}
+\chaptertitle{12　用导出的 PDF 验证设计}
+我们给同一道2024年光伏简报题两组输入，只改变是否提供国家能源局资料。图14、图15截取两次 GLM 导出的同一栏。原始两份 PDF 和调用记录见末页证据索引。\par
+{\centering\includegraphics[width=0.78\linewidth]{\detokenize{../evidence/glm-full-excerpt.png}}\par}\capline{图14　完整输入。装机栏给出2024年全国光伏发电新增装机2.78亿千瓦及来源编号。}
+{\centering\includegraphics[width=0.78\linewidth]{\detokenize{../evidence/glm-missing-excerpt.png}}\par}\capline{图15　取走能源局资料后，装机栏显示待核实。工信部支持的组件产量和价格变化仍可查。}
+\subhead{几类错误，各用什么办法核对}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 验收问题 & \bfseries\color{zblue} 实际观察 & \bfseries\color{zblue} 据此作出的调整或判断\\ \hline
+资料少一份会怎样？ & 装机初查、补查均未命中；定稿保留缺项。郭润航用固定离线决策独立复跑，同一栏结果一致。 & 在这一组输入上可以复现缺项处理；样本尚不足以估计普遍准确率。\\ \hline
+附表有出处，是否就答对了题？ & 一次联网试写问组件产量，附表却选了同一发布中的多晶硅。 & 按题目和正文已引指标选表，用原记录重算并重新生成，附表均落到组件产量588 GW。\\ \hline
+数字都对，分母是否选对？ & 一份稿把年度新增与累计装机的增长都写成16.2\%。后者从1049升至1464 GWdc，实际约39.6\%。 & 能唯一确定指标与首末值时再复算；涉及因果解释或分母不明时，提示人工复核。\\ \hline
+\end{tabularx}\endgroup\par
+这些核对分别针对来源、题意和计算口径。最后的审阅仍要回到原表，确认“用了哪个数”和“这个数能否回答研究问题”。\par
+\clearpage
+\hypertarget{reportpart13}{}
+\pdfbookmark[1]{13　同一份稿里，表格和文字为什么会打架}{outline13}
+\chaptertitle{13　同一份稿里，表格和文字为什么会打架}
+首轮真实模型试写出现过一个很有代表性的问题。附表已列齐三年最低、典型、最高价，正文的“资料局限”却说最低价与最高价没有出现在证据样例中。这种错误很难靠检查某一个数字发现，必须把文字中的判断与整张附表、整组证据放在一起读。\par
+\subhead{从原稿找反例}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 首轮输出中的说法 & \bfseries\color{zblue} 同一轮能够查到什么 & \bfseries\color{zblue} 审阅时怎样改\\ \hline
+“最低价与最高价的具体数值未在证据样例中出现” & 本次价格报告的证据 E2、E3 给出2023年最低0.90、最高1.80元/W；E10 与 E11 给出2025年最低0.60、最高0.90元/W。 & 回查三张年表和九项价格。把已取得的年度三档价从“缺失”中移出。\\ \hline
+读者可能想知道价格在哪个月变化 & 每份原表按年列数，没有逐月报价。 & 在“读数限制”中保留月度资料缺口，说明需要哪类新资料。\\ \hline
+读者可能把典型价理解为加权均价 & 三张表没有给出按成交量加权所需的交易量。 & 沿用原表的“典型价”列名，给加权均价另设取证条件。\\ \hline
+\end{tabularx}\endgroup\par
+{\centering\includegraphics[width=0.95\linewidth]{\detokenize{../ppt/media/sample-pdf-price-chart.png}}\par}\capline{图16　确认后导出件的价格图取年度典型价1.00、0.70、0.69元/W。图适合观察三个年度点，年度内的变化要另取资料。}
+这一案例说明为什么要交接原稿和确认稿。单看最后的年度价格图，组员难以发现初稿曾把表内已有的数列为缺项。仓库分别保留首轮草稿指纹、覆盖说明及同稿引用，以及确认后的正文和证据清单。复核时可以检查问题如何被发现、定稿怎样说明局限；这一次修订还不足以说明后续每篇稿都能自动消除这种矛盾。\par
+\clearpage
+\hypertarget{reportpart14}{}
+\pdfbookmark[1]{14　逐句核查：同一个数也可能用错}{outline14}
+\chaptertitle{14　逐句核查：同一个数也可能用错}
+原表里出现过某个数，不能直接证明句子写对了。把湖北的累计装机填到江西新增装机一栏，数字、单位甚至来源链接都可能对得上。写稿检查先限定本句所引证据，再按可识别的地区、年份、指标、统计期和单位匹配量值。判断原因或排名时，审阅人还要确认原文是否支持该判断。\par
+{\centering\includegraphics[width=0.99\linewidth]{\detokenize{figures/review-cases.pdf}}\par}\capline{图17　仓库定向评测记录的复核结果。每项直接列出命中数和该类样例数；另列的三条人工判断题单独处理。}
+\subhead{两个最容易误读的检验}
+期间变化率要先确定分母。同一份稿曾把年度新增和期末累计的增长都写成16.2\%。累计量从1049升至1464 GWdc，应以1049为基数计算，即（1464 − 1049）÷ 1049，约为39.6\%。只核对两个端点会放过错误；把增长率同指标、起止年和基期一起核对，才找得出错在何处。\par
+资料修订是另外一种检查。评测在临时库里保留8条观测，把江西的一项数据从−41.9改为−40.9万千瓦，并移去湖北的一项累计值。比对写稿时的资料与修改后的快照，结果为1项改值、1项缺失、6项相同。这里的改值和删行都是测试输入，不能解释为发布方实际修订过数据。\par
+图中的12条陈述用于检验已发现的错法，样本没有从所有生成报告中随机抽取。因此组里保留各类题目的分母和失败原因。后续评估新一版时，应另取未参与改规则的题目，事先写出预期出处，再比较误报、漏报和交由人工判断的内容。\par
+\clearpage
+\hypertarget{reportpart15}{}
+\pdfbookmark[1]{15　小组交接与下一轮验收}{outline15}
+\chaptertitle{15　小组交接与下一轮验收}
+六位成员围绕同一个问题交接：缺少能源局资料时，读者最后收到的 PDF 应该写什么？崔大元整理指标与原文位置，许子萌梳理工具初查和补查，郭润航独立跑出完整、缺源两套样张。田亦洁将条件写入设计报告，李佳雨对照样张，程文博合并修改、联调并核对最终交付件。对应文件和 PR 可从参考资料页回查。\par
+\subhead{展示后的两项优先需求，怎样验收}
+\par\begingroup\fontsize{10.5}{13.5}\selectfont\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{hair}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}Y}\hline
+\rowcolor{pale}
+\bfseries\color{zblue} 用户任务 & \bfseries\color{zblue} 中期基础与后续改动 & \bfseries\color{zblue} 验收办法\\ \hline
+在聊天中改一次研究范围 & 目前可讨论并确认。下一步记录改动，让用户看到哪些资料、章节需要随之调整。 & 同题先谈年度典型价，再改问月度现货价。检查任务书能否标出缺少逐月报价；用户确认前不启动写作。\\ \hline
+在新报告中复用旧稿的一条证据 & 目前短号随稿保存。下一步为同一观测建立稳定标识，分别记录来源版本和各稿短号。 & 让另一位组员在两份稿中找到同一条2024年典型价。再用测试副本改值，核对新稿提示变化、旧稿仍能回到原表。\\ \hline
+\end{tabularx}\endgroup\par
+{\centering\includegraphics[width=1.0\linewidth]{\detokenize{../evidence/发电新增装机_同栏对照_郭润航fixture.png}}\par}\capline{图18　郭润航独立复跑所得的两份固定简报，截取同一栏并排核对。这个交接件让另一位成员可以直接验收缺源时的显示。}
+小组在周一课后用同题样稿商定验收条件，再提 PR，由组长联调。后续仍保留按主题推荐团队旧稿、为正文插入带出处的产业原图这两项需求。\par
+\subhead{AI 使用与修订记录}
+GLM 参与取证请求和起草，Codex 辅助整理接口与排版，Carbon、Opus 曾为展示提供建议。来源和定位由崔大元整理，郭润航独立复跑，程文博负责交付核验。12月1日展示后修订：第2、4页纳入老师关于写前讨论和知识单元的建议，本页列出验收计划。提交稿进一步补齐表1至表3的需求、接口及观测字段，给价格证据和框架接入实验分别标明出处。\par
+\clearpage
+\fancyfoot[R]{\small\color{muted}参考资料}
+\hypertarget{reportpart16}{}
+\pdfbookmark[1]{参考资料与复核入口}{outline16}
+\chaptertitle{参考资料与复核入口}
+资料库可对照\href{https://github.com/BrockPhlin/industry-report-harness/blob/ea7e37e/code/data/studies/report-excerpts.json}{35份新增报告的来源与页码}。产品比较参考 \href{https://docs.gptr.dev/docs/gpt-researcher/getting-started/introduction}{GPT Researcher 项目说明}和 \href{https://github.com/stanford-oval/storm}{Stanford STORM 官方仓库}。\par
+本次运行的\href{https://github.com/BrockPhlin/industry-report-harness/blob/codex/midterm-delivery/presentations/02-midterm/evidence/module-prices/session.json}{会话与确认范围}、\href{https://github.com/BrockPhlin/industry-report-harness/blob/codex/midterm-delivery/presentations/02-midterm/evidence/module-prices/evidence.json}{证据与定位}和\href{https://github.com/BrockPhlin/industry-report-harness/blob/codex/midterm-delivery/presentations/02-midterm/evidence/module-prices/report.pdf}{确认后的价格报告}配套归档。IEA PVPS 中国年度调查的标准晶硅组件价格分别见\href{https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf\#page=9}{2023年调查表6}、\href{https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf\#page=13}{2024年调查表6}和\href{https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf\#page=13}{2025年调查表7}。页码链接定位到 PDF 的物理页，正文同时列出了印刷页码。\par
+\href{https://wap.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/xyyx/art/2025/art\_1717bf6fa0a34311a2c347fb9623e607.html}{工信部《2024年全国光伏制造行业运行情况》}与\href{https://www.nea.gov.cn/20250221/e10f363cabe3458aaf78ba4558970054/c.html}{国家能源局《2024年可再生能源并网运行情况》}支持三项统计。报告只摘取对应段落中的数字及口径。\par
+\href{https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.2.2-rc.5/packages/bundle/sdk-minimal}{DeepSeek Harness SDK}、\href{https://github.com/earendil-works/pi/tree/v1.6.0/packages/coding-agent}{Pi coding agent}、\href{https://github.com/deepseek-ai/chat-demo}{DeepSeek chat-demo}与\href{https://docs.langchain.com/oss/python/langgraph/graph-api}{LangGraph Graph API}用于设计对照。两版原生接口分别见 \href{https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/mcp/mcp-client/src/tools.ts\#L126-L177}{DeepSeek MCP 工具桥接代码}与 \href{https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/extensions.md}{Pi 扩展文档}。本组接入方式与原始运行结果可核对 \href{https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/deepseek-harness.json}{DeepSeek 接入实验（中期 E4）的 SDK 与 MCP 收据}及 \href{https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/pi-cli.json}{Pi 接入实验（中期 E5）的 CLI 扩展收据}。对话交互借鉴 DeepSeek chat-demo；研究范围的确认和按章取证由本组实现。\par
+首轮覆盖误报见\href{https://github.com/BrockPhlin/industry-report-harness/blob/codex/midterm-delivery/presentations/02-midterm/evidence/module-price-first-run.json}{同稿附表、引用与原句}。\par
+\href{https://github.com/BrockPhlin/industry-report-harness/tree/cbbb1df/presentations/02-midterm/evidence}{中期实验 E1–E9 的记录、样张与复跑命令}与\href{https://github.com/BrockPhlin/industry-report-harness/tree/7876b7c/presentations/03-final/evidence}{补充验证 E9–E12}按阶段编号。两套实验目录各自编号：中期实验 E9 是郭润航的离线复跑，补充实验 E9 是合成的资料冲突。报告正文中的证据短号则从每份稿的证据清单查询。自定义研究可对照\href{https://github.com/BrockPhlin/industry-report-harness/blob/ae07f1d/presentations/02-midterm/evidence/\%E5\%B7\%A5\%E4\%BD\%9C\%E5\%8F\%B0\%E8\%81\%94\%E7\%BD\%91\%E7\%A0\%94\%E7\%A9\%B6\_2024\%E5\%B9\%B4\%E5\%88\%B6\%E9\%80\%A0\%E4\%B8\%8E\%E4\%BB\%B7\%E6\%A0\%BC.md}{联网试写的制造与价格原稿}。\par
+\href{https://github.com/BrockPhlin/industry-report-harness/blob/d41a7c7/docs/\%E6\%8A\%A5\%E5\%91\%8A\%E6\%A0\%B8\%E6\%9F\%A5\%E4\%B8\%8E\%E4\%BF\%AE\%E8\%AE\%A2.md}{资料核查与定向评测}对照错省、错年、错指标等错误；\href{https://github.com/BrockPhlin/industry-report-harness/blob/d41a7c7/code/tests\_midterm/test\_series\_growth.py}{期间变化率回归}使用该测试样例中的中国光伏新增和累计直流侧序列，原件可回查\href{https://iea-pvps.org/trends\_reports/trends-2026/}{IEA PVPS 全球趋势报告}。\par
+\href{https://github.com/BrockPhlin/industry-report-harness/pull/10}{PR \#10 设计报告}、\href{https://github.com/BrockPhlin/industry-report-harness/pull/11}{PR \#11 展示交接}、\href{https://github.com/BrockPhlin/industry-report-harness/pull/12}{PR \#12 来源表}与\href{https://github.com/BrockPhlin/industry-report-harness/pull/13}{PR \#13 技术供稿}提供团队交付记录。各项课程要求见\href{https://github.com/BrockPhlin/industry-report-harness/blob/7876b7c/materials/references/\%E8\%AF\%BE\%E7\%A8\%8B\%E6\%8A\%A5\%E5\%91\%8A\%E4\%B8\%8E\%E8\%AF\%84\%E5\%88\%86\%E7\%BB\%86\%E5\%88\%99.md}{课程评分细则}。\par
+\subhead{篇幅统计}
+正文第1至15页，LibreOffice Writer 26.8.0.0.alpha0 字数统计为 8131 字。统计包含正文标题、段落、表格、图注与 AI 使用说明；封面目录、参考资料及图内文字不计入。
+\end{document}

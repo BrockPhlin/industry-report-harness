@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" font-family="LXGW WenKai, 霞鹜文楷, serif">
+  <title id="title">光伏研究工作台的智能体架构</title>
+  <desc id="desc">上方展示计划、工具、结果、检查的基本循环。下方左侧是由 Python 调度的联网研究流程，右侧是由 LangGraph 编排的固定简报流程。两条路径分别处理证据，再由人核对并导出。</desc>
+  <defs>
+    <marker id="nav" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#124077" />
+    </marker>
+    <marker id="faint" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6D869C" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="58" y="66" font-family="Smiley Sans, 得意黑" font-style="oblique" font-size="45" fill="#124077" text-anchor="start">光伏研究工作台的智能体架构</text>
+  <text x="60" y="109" font-size="24" font-weight="400" fill="#41596B" text-anchor="start">研究员定范围，模型参与规划和写作，程序负责执行工具、保存证据和检查结果。</text>
+  <path d="M60 133 H1540" fill="none" stroke="#124077" stroke-width="2" stroke-linejoin="round" />
+  <text x="60" y="176" font-size="27" font-weight="500" fill="#124077" text-anchor="start">基本 Harness 循环</text>
+  <text x="340" y="175" font-size="21" font-weight="400" fill="#41596B" text-anchor="start">同一个工作原则，两条实际运行路径</text>
+  <rect x="60" y="202" width="268" height="80" rx="6" fill="#EBF2FA" stroke="none" stroke-width="1.5" />
+  <text x="194" y="234" font-size="23" font-weight="500" fill="#124077" text-anchor="middle">读取任务</text>
+  <text x="194" y="264" font-size="18" font-weight="400" fill="#41596B" text-anchor="middle">问题、范围、当前章节</text>
+  <rect x="363" y="202" width="268" height="80" rx="6" fill="#EBF2FA" stroke="none" stroke-width="1.5" />
+  <text x="497" y="234" font-size="23" font-weight="500" fill="#124077" text-anchor="middle">决定下一步</text>
+  <text x="497" y="264" font-size="18" font-weight="400" fill="#41596B" text-anchor="middle">按计划或模型请求选动作</text>
+  <rect x="666" y="202" width="268" height="80" rx="6" fill="#EBF2FA" stroke="none" stroke-width="1.5" />
+  <text x="800" y="234" font-size="23" font-weight="500" fill="#124077" text-anchor="middle">执行工具</text>
+  <text x="800" y="264" font-size="18" font-weight="400" fill="#41596B" text-anchor="middle">检索资料、取数或计算</text>
+  <rect x="969" y="202" width="268" height="80" rx="6" fill="#EBF2FA" stroke="none" stroke-width="1.5" />
+  <text x="1103" y="234" font-size="23" font-weight="500" fill="#124077" text-anchor="middle">读回结果</text>
+  <text x="1103" y="264" font-size="18" font-weight="400" fill="#41596B" text-anchor="middle">指标、来源、位置或缺项</text>
+  <rect x="1272" y="202" width="268" height="80" rx="6" fill="#EBF2FA" stroke="none" stroke-width="1.5" />
+  <text x="1406" y="234" font-size="23" font-weight="500" fill="#124077" text-anchor="middle">检查任务状态</text>
+  <text x="1406" y="264" font-size="18" font-weight="400" fill="#41596B" text-anchor="middle">继续处理 / 完成后交付</text>
+  <path d="M328 242 h32" fill="none" stroke="#124077" stroke-width="2" stroke-linejoin="round" marker-end="url(#nav)" />
+  <path d="M631 242 h32" fill="none" stroke="#124077" stroke-width="2" stroke-linejoin="round" marker-end="url(#nav)" />
+  <path d="M934 242 h32" fill="none" stroke="#124077" stroke-width="2" stroke-linejoin="round" marker-end="url(#nav)" />
+  <path d="M1237 242 h32" fill="none" stroke="#124077" stroke-width="2" stroke-linejoin="round" marker-end="url(#nav)" />
+  <path d="M1406 283 V308 H497 V285" fill="none" stroke="#6D869C" stroke-width="2" stroke-linejoin="round" marker-end="url(#faint)" />
+  <rect x="782" y="290" width="349" height="31" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+  <text x="957" y="313" font-size="19" font-weight="400" fill="#41596B" text-anchor="middle">有缺项或还有下一章，继续处理</text>
+  <rect x="60" y="352" width="724" height="365" rx="7" fill="#FFFFFF" stroke="#CCDAE5" stroke-width="1.5" />
+  <rect x="61" y="353" width="722" height="81" rx="6" fill="#E6F4F1" stroke="none" stroke-width="1.5" />
+  <text x="82" y="388" font-size="27" font-weight="500" fill="#00685E" text-anchor="start">自定义研究　｜　按题联网查资料</text>
+  <text x="82" y="417" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">Python 按阶段调度；模型拟提纲，程序按研究范围选择来源。</text>
+  <text x="82" y="472" font-size="20" font-weight="500" fill="#00685E" text-anchor="start">联网检索</text>
+  <text x="228" y="469" font-size="21" font-weight="400" fill="#182E44" text-anchor="start">筛选机构发布目录，下载原表或调用数据接口。</text>
+  <text x="228" y="500" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">例：核对 IEA PVPS 年报的版本，取已核验的组件价格。</text>
+  <path d="M81 526 H763" fill="none" stroke="#CCDAE5" stroke-width="2" stroke-linejoin="round" />
+  <text x="82" y="563" font-size="20" font-weight="500" fill="#00685E" text-anchor="start">资料与工具</text>
+  <text x="228" y="560" font-size="21" font-weight="400" fill="#182E44" text-anchor="start">SQLite 存数值、单位、原文位置和版本；可附分省比较。</text>
+  <text x="228" y="591" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">研究员勾选的参考报告按章提供写作摘记，事实另配证据。</text>
+  <path d="M81 617 H763" fill="none" stroke="#CCDAE5" stroke-width="2" stroke-linejoin="round" />
+  <text x="82" y="654" font-size="20" font-weight="500" fill="#00685E" text-anchor="start">逐章生成</text>
+  <text x="228" y="651" font-size="21" font-weight="400" fill="#182E44" text-anchor="start">给模型本章的证据编号，起草后核对数值、单位和引用。</text>
+  <text x="228" y="682" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">按章保存进度；来源暂时不可用时，标明所用历史快照。</text>
+  <rect x="816" y="352" width="724" height="365" rx="7" fill="#FFFFFF" stroke="#CCDAE5" stroke-width="1.5" />
+  <rect x="817" y="353" width="722" height="81" rx="6" fill="#EBF2FA" stroke="none" stroke-width="1.5" />
+  <text x="838" y="388" font-size="27" font-weight="500" fill="#124077" text-anchor="start">固定简报　｜　按章调用本地证据工具</text>
+  <text x="838" y="417" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">LangGraph 编排；实时模式下，模型从本章允许的指标中选择。</text>
+  <text x="838" y="472" font-size="20" font-weight="500" fill="#124077" text-anchor="start">提出工具请求</text>
+  <text x="984" y="469" font-size="21" font-weight="400" fill="#182E44" text-anchor="start">模型请求 search_evidence，宿主执行本地只读查询。</text>
+  <text x="984" y="500" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">可查组件产量、组件价格同比变化、全国光伏新增装机。</text>
+  <path d="M837 526 H1519" fill="none" stroke="#CCDAE5" stroke-width="2" stroke-linejoin="round" />
+  <text x="838" y="563" font-size="20" font-weight="500" fill="#124077" text-anchor="start">返回与补查</text>
+  <text x="984" y="560" font-size="21" font-weight="400" fill="#182E44" text-anchor="start">初查结果带原调用号返回。少了必需的项，程序再查一次。</text>
+  <text x="984" y="591" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">补查限定在本次资料内，单独标记，仍缺则写“待核实”。</text>
+  <path d="M837 617 H1519" fill="none" stroke="#CCDAE5" stroke-width="2" stroke-linejoin="round" />
+  <text x="838" y="654" font-size="20" font-weight="500" fill="#124077" text-anchor="start">写稿与留痕</text>
+  <text x="984" y="651" font-size="21" font-weight="400" fill="#182E44" text-anchor="start">模型用命中项写作；程序核对证据编号并记录各步。</text>
+  <text x="984" y="682" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">按章保存检查点，中断后可继续。离线演示用规则代替模型。</text>
+  <path d="M422 717 V735 H800 M1178 717 V735 H800 M800 735 V756" fill="none" stroke="#124077" stroke-width="2" stroke-linejoin="round" marker-end="url(#nav)" />
+  <rect x="60" y="758" width="1480" height="66" rx="6" fill="#143D68" stroke="none" stroke-width="1.5" />
+  <text x="82" y="800" font-size="25" font-weight="500" fill="white" text-anchor="start">研究员核对与导出</text>
+  <text x="357" y="800" font-size="23" font-weight="400" fill="white" text-anchor="start">核对正文和出处，处理待核实的内容，确认后导出 Markdown / PDF。</text>
+  <text x="60" y="866" font-size="20" font-weight="500" fill="#124077" text-anchor="start">架构借鉴</text>
+  <text x="184" y="866" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">chat-demo：先聊范围，再写作</text>
+  <text x="575" y="866" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">DeepSeek Harness：按调用号回传</text>
+  <text x="1032" y="866" font-size="19" font-weight="400" fill="#41596B" text-anchor="start">Pi CLI：接入现有工具，观察执行事件</text>
+</svg>

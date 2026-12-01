@@ -1,0 +1,16 @@
+\documentclass[border=3pt]{standalone}
+\input{figure-style}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink]
+\foreach \x/\t in {2/首次运行,7.1/重启时读取,12.2/继续执行} {
+\node[captionlabel,anchor=center] at (\x,0) {\t};}
+\node[flowbox] (a) at (2,-1.1) {第一章完成\\制造与价格};
+\node[flowbox] (b) at (7.1,-1.1) {校验输入指纹\\读取已完成章};
+\node[flowbox] (c) at (12.2,-1.1) {复用第一章\\保留原有证据};
+\draw[link] (a)--(b); \draw[link] (b)--(c);
+\node[flowbox] (d) at (2,-2.9) {第二章尚未完成\\发电新增装机};
+\node[flowbox] (e) at (7.1,-2.9) {记录重试\\resume\_retry};
+\node[flowbox,fixed] (f) at (12.2,-2.9) {重查装机来源\\保存第二章};
+\draw[link] (d)--(e); \draw[link] (e)--(f);
+\end{tikzpicture}
+\end{document}

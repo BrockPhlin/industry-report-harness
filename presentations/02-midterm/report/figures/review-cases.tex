@@ -1,0 +1,15 @@
+\documentclass[border=3pt]{standalone}
+\input{figure-style}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink]
+\node[captionlabel] at (0,.55) {同一组定向样例：旧版与当前版的判定};
+\foreach \y/\lbl/\old/\new/\den in {0/正确陈述获放行/2/3/3,-1.6/植入错误被拦下/3/6/6} {
+\node[legendtext] at (0,\y-.45) {\lbl};
+\fill[edge!55] (4,\y-.43) rectangle ++(\old*.95,.34);
+\fill[teal] (4,\y-.99) rectangle ++(\new*.95,.34);
+\node[legendtext] at (4+\old*.95+.15,\y-.26) {旧版 \old/\den};
+\node[legendtext] at (4+\new*.95+.15,\y-.82) {当前 \new/\den};
+}
+\node[legendtext] at (0,-3.25) {另有 3 条需人工判断，涵盖缺引用、无效编号和缺少依据的因果解释。};
+\end{tikzpicture}
+\end{document}

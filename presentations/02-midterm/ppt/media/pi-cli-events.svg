@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 155 1160 494" width="1160" height="494" role="img">
+  <title>Pi 通过扩展调用已有的光伏检索工具，以及旧稿检索的设想</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#003F88" />
+    </marker>
+  </defs>
+  <rect x="60" y="155" width="1160" height="494" fill="#FFFFFF" />
+  <text x="65" y="185" font-size="26" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+    <tspan x="65" dy="0">一次真实的工具接入</tspan>
+  </text>
+  <g>
+    <title>Pi 扩展　search_evidence</title>
+    <rect x="65" y="216" width="520" height="118" fill="#ECF3FA" stroke="#B5C8DB" stroke-width="1" />
+    <text x="77" y="247" font-size="23" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+      <tspan x="77" dy="0">Pi 扩展　search_evidence</tspan>
+    </text>
+    <text x="77" y="276" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#233042" font-weight="normal">
+      <tspan x="77" dy="0">一个入口，参数从组件产量、组件价格、</tspan>
+      <tspan x="77" dy="24.8">新增装机三个指标中选一个。</tspan>
+    </text>
+  </g>
+  <g>
+    <title>本组已有的 Python 工具</title>
+    <rect x="65" y="352" width="520" height="118" fill="#FFFFFF" stroke="#B5C8DB" stroke-width="1" />
+    <text x="77" y="383" font-size="23" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+      <tspan x="77" dy="0">本组已有的 Python 工具</tspan>
+    </text>
+    <text x="77" y="412" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#233042" font-weight="normal">
+      <tspan x="77" dy="0">传入 pv-new-capacity，返回数值、单位、</tspan>
+      <tspan x="77" dy="24.8">发布方和原文位置。</tspan>
+    </text>
+  </g>
+  <text x="638" y="184" font-size="25" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+    <tspan x="638" dy="0">Pi 1.6 CLI 运行记录节选</tspan>
+  </text>
+  <rect x="635" y="216" width="580" height="254" fill="#ECF3FA" stroke="none" stroke-width="0" />
+  <text x="654" y="257" font-size="22" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+    <tspan x="654" dy="0">工具开始　tool_execution_start</tspan>
+  </text>
+  <text x="654" y="306" font-size="22" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+    <tspan x="654" dy="0">工具结束　tool_execution_end</tspan>
+  </text>
+  <text x="654" y="356" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#233042" font-weight="normal">
+    <tspan x="654" dy="0">第二轮请求收到：国家能源局，2.78 亿千瓦。</tspan>
+    <tspan x="654" dy="24.8">原文位置：《2024 年可再生能源并网运行情况》</tspan>
+    <tspan x="654" dy="24.8">（三）光伏发电建设和运行情况。</tspan>
+  </text>
+  <text x="65" y="511" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#52647C" font-weight="normal">
+    <tspan x="65" dy="0">本次用模拟模型发起请求，检索和返回走真实工具。</tspan>
+  </text>
+  <rect x="65" y="555" width="1150" height="87" fill="#ECF3FA" stroke="none" stroke-width="0" />
+  <text x="82" y="602" font-size="22" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+    <tspan x="82" dy="0">下一步想接的工具：按主题、年份找团队旧稿，返回相关章节、原表位置，交给研究员挑。</tspan>
+  </text>
+</svg>

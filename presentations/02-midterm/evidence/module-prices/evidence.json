@@ -1,0 +1,408 @@
+{
+  "id": "5ffbad76aa6142779ca1a5650000c840",
+  "question": "这几年，中国光伏组件变便宜了吗？",
+  "revision": "fca3c0addbb6539f7840bae0b9d0335a0cbbaddeda94dfa1841e9dcab5a4ca60",
+  "length": 708,
+  "outline": [
+    "三年典型价的变化",
+    "年度价格区间与读数限制"
+  ],
+  "approved": true,
+  "evidence": [
+    {
+      "ref": "E1",
+      "source": 1,
+      "title": "IEA PVPS《2023 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "digest": "4d397b51436b5467a9599512f11c9ac126ae77f4fe3d90b7c821e06ffcb1f6b2",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第9页（印刷第8页），表6 · 中国 · 2023年 · 标准晶硅组件年度典型价 · 元/W",
+      "text": "China，标准晶硅组件年度典型价：2023年 1.00 元/W。",
+      "series": [
+        [
+          2023,
+          "1.00"
+        ]
+      ],
+      "raw_series": [
+        [
+          2023,
+          "1.00"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度典型价",
+      "region": "China"
+    },
+    {
+      "ref": "E2",
+      "source": 1,
+      "title": "IEA PVPS《2023 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "digest": "4d397b51436b5467a9599512f11c9ac126ae77f4fe3d90b7c821e06ffcb1f6b2",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第9页（印刷第8页），表6 · 中国 · 2023年 · 标准晶硅组件年度最低价 · 元/W",
+      "text": "China，标准晶硅组件年度最低价：2023年 0.90 元/W。",
+      "series": [
+        [
+          2023,
+          "0.90"
+        ]
+      ],
+      "raw_series": [
+        [
+          2023,
+          "0.90"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度最低价",
+      "region": "China"
+    },
+    {
+      "ref": "E3",
+      "source": 1,
+      "title": "IEA PVPS《2023 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "digest": "4d397b51436b5467a9599512f11c9ac126ae77f4fe3d90b7c821e06ffcb1f6b2",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第9页（印刷第8页），表6 · 中国 · 2023年 · 标准晶硅组件年度最高价 · 元/W",
+      "text": "China，标准晶硅组件年度最高价：2023年 1.80 元/W。",
+      "series": [
+        [
+          2023,
+          "1.80"
+        ]
+      ],
+      "raw_series": [
+        [
+          2023,
+          "1.80"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度最高价",
+      "region": "China"
+    },
+    {
+      "ref": "E4",
+      "source": 1,
+      "title": "IEA PVPS《2023 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "digest": "4d397b51436b5467a9599512f11c9ac126ae77f4fe3d90b7c821e06ffcb1f6b2",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第9页（印刷第8页），表6",
+      "text": "本组口径说明：原表按年列出标准晶硅组件的最低、典型和最高价格，单位为人民币元/W。表中未给出成交权重、月度报价或逐笔交易记录，无法据此计算加权均价或还原月度价格。"
+    },
+    {
+      "ref": "E5",
+      "source": 2,
+      "title": "IEA PVPS《2024 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "digest": "7eb8ca73b827ab6bc6ed368cb28554c29b44083d266f1aeb50b5f90dbe43942a",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第11页），表6 · 中国 · 2024年 · 标准晶硅组件年度典型价 · 元/W",
+      "text": "China，标准晶硅组件年度典型价：2024年 0.70 元/W。",
+      "series": [
+        [
+          2024,
+          "0.70"
+        ]
+      ],
+      "raw_series": [
+        [
+          2024,
+          "0.70"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度典型价",
+      "region": "China"
+    },
+    {
+      "ref": "E6",
+      "source": 2,
+      "title": "IEA PVPS《2024 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "digest": "7eb8ca73b827ab6bc6ed368cb28554c29b44083d266f1aeb50b5f90dbe43942a",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第11页），表6 · 中国 · 2024年 · 标准晶硅组件年度最低价 · 元/W",
+      "text": "China，标准晶硅组件年度最低价：2024年 0.62 元/W。",
+      "series": [
+        [
+          2024,
+          "0.62"
+        ]
+      ],
+      "raw_series": [
+        [
+          2024,
+          "0.62"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度最低价",
+      "region": "China"
+    },
+    {
+      "ref": "E7",
+      "source": 2,
+      "title": "IEA PVPS《2024 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "digest": "7eb8ca73b827ab6bc6ed368cb28554c29b44083d266f1aeb50b5f90dbe43942a",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第11页），表6 · 中国 · 2024年 · 标准晶硅组件年度最高价 · 元/W",
+      "text": "China，标准晶硅组件年度最高价：2024年 0.98 元/W。",
+      "series": [
+        [
+          2024,
+          "0.98"
+        ]
+      ],
+      "raw_series": [
+        [
+          2024,
+          "0.98"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度最高价",
+      "region": "China"
+    },
+    {
+      "ref": "E8",
+      "source": 2,
+      "title": "IEA PVPS《2024 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "digest": "7eb8ca73b827ab6bc6ed368cb28554c29b44083d266f1aeb50b5f90dbe43942a",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第11页），表6",
+      "text": "本组口径说明：原表按年列出标准晶硅组件的最低、典型和最高价格，单位为人民币元/W。表中未给出成交权重、月度报价或逐笔交易记录，无法据此计算加权均价或还原月度价格。"
+    },
+    {
+      "ref": "E9",
+      "source": 3,
+      "title": "IEA PVPS《2025 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "digest": "70088a7636359e191970015f46bd42dd0b2d04ddf3a2a0acdf4a11535e9e237f",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第12页），表7 · 中国 · 2025年 · 标准晶硅组件年度典型价 · 元/W",
+      "text": "China，标准晶硅组件年度典型价：2025年 0.69 元/W。",
+      "series": [
+        [
+          2025,
+          "0.69"
+        ]
+      ],
+      "raw_series": [
+        [
+          2025,
+          "0.69"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度典型价",
+      "region": "China"
+    },
+    {
+      "ref": "E10",
+      "source": 3,
+      "title": "IEA PVPS《2025 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "digest": "70088a7636359e191970015f46bd42dd0b2d04ddf3a2a0acdf4a11535e9e237f",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第12页），表7 · 中国 · 2025年 · 标准晶硅组件年度最低价 · 元/W",
+      "text": "China，标准晶硅组件年度最低价：2025年 0.60 元/W。",
+      "series": [
+        [
+          2025,
+          "0.60"
+        ]
+      ],
+      "raw_series": [
+        [
+          2025,
+          "0.60"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度最低价",
+      "region": "China"
+    },
+    {
+      "ref": "E11",
+      "source": 3,
+      "title": "IEA PVPS《2025 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "digest": "70088a7636359e191970015f46bd42dd0b2d04ddf3a2a0acdf4a11535e9e237f",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第12页），表7 · 中国 · 2025年 · 标准晶硅组件年度最高价 · 元/W",
+      "text": "China，标准晶硅组件年度最高价：2025年 0.90 元/W。",
+      "series": [
+        [
+          2025,
+          "0.90"
+        ]
+      ],
+      "raw_series": [
+        [
+          2025,
+          "0.90"
+        ]
+      ],
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度最高价",
+      "region": "China"
+    },
+    {
+      "ref": "E12",
+      "source": 3,
+      "title": "IEA PVPS《2025 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "digest": "70088a7636359e191970015f46bd42dd0b2d04ddf3a2a0acdf4a11535e9e237f",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第12页），表7",
+      "text": "本组口径说明：原表按年列出标准晶硅组件的最低、典型和最高价格，单位为人民币元/W。表中未给出成交权重、月度报价或逐笔交易记录，无法据此计算加权均价或还原月度价格。"
+    }
+  ],
+  "retrieval": [
+    {
+      "source": "IEA PVPS《2023 年中国光伏应用调查》组件价格表",
+      "result": "联网核对，内容未变",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9"
+    },
+    {
+      "source": "IEA PVPS《2024 年中国光伏应用调查》组件价格表",
+      "result": "联网核对，内容未变",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13"
+    },
+    {
+      "source": "IEA PVPS《2025 年中国光伏应用调查》组件价格表",
+      "result": "联网核对，内容未变",
+      "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13"
+    }
+  ],
+  "operations": [
+    {
+      "stage": "plan",
+      "label": "拟定提纲与检索范围",
+      "started_at": "2026-11-29T07:43:52+00:00",
+      "status": "completed",
+      "model_requests": 1,
+      "seconds": 2.34,
+      "reported_tokens": {
+        "prompt_tokens": 983,
+        "completion_tokens": 135,
+        "total_tokens": 1118
+      }
+    },
+    {
+      "stage": "retrieve",
+      "label": "联网取数与核对快照",
+      "started_at": "2026-11-29T07:43:54+00:00",
+      "status": "completed",
+      "model_requests": 0,
+      "seconds": 2.66
+    },
+    {
+      "stage": "coverage",
+      "label": "核对资料覆盖范围",
+      "started_at": "2026-11-29T07:43:57+00:00",
+      "status": "completed",
+      "model_requests": 0,
+      "seconds": 0.0
+    },
+    {
+      "stage": "draft",
+      "label": "三年典型价的变化",
+      "started_at": "2026-11-29T07:43:57+00:00",
+      "status": "completed",
+      "model_requests": 3,
+      "seconds": 19.09,
+      "reported_tokens": {
+        "prompt_tokens": 7415,
+        "completion_tokens": 1276,
+        "total_tokens": 8691
+      }
+    },
+    {
+      "stage": "draft",
+      "label": "年度价格区间与读数限制",
+      "started_at": "2026-11-29T07:44:16+00:00",
+      "status": "completed",
+      "model_requests": 2,
+      "seconds": 8.87,
+      "reported_tokens": {
+        "prompt_tokens": 5899,
+        "completion_tokens": 510,
+        "total_tokens": 6409
+      }
+    },
+    {
+      "stage": "review",
+      "label": "三年典型价的变化",
+      "started_at": "2026-11-29T07:44:25+00:00",
+      "status": "completed",
+      "model_requests": 1,
+      "seconds": 3.82,
+      "reported_tokens": {
+        "prompt_tokens": 2967,
+        "completion_tokens": 176,
+        "total_tokens": 3143
+      }
+    },
+    {
+      "stage": "review",
+      "label": "年度价格区间与读数限制",
+      "started_at": "2026-11-29T07:44:28+00:00",
+      "status": "completed",
+      "model_requests": 1,
+      "seconds": 5.05,
+      "reported_tokens": {
+        "prompt_tokens": 2736,
+        "completion_tokens": 229,
+        "total_tokens": 2965
+      }
+    },
+    {
+      "stage": "summary",
+      "label": "从核过的正文选择摘要",
+      "started_at": "2026-11-29T07:44:34+00:00",
+      "status": "completed",
+      "model_requests": 1,
+      "seconds": 1.55,
+      "reported_tokens": {
+        "prompt_tokens": 1637,
+        "completion_tokens": 47,
+        "total_tokens": 1684
+      }
+    }
+  ],
+  "writing_references": [],
+  "writing_notes_offered": {},
+  "markdown_sha256": "fca3c0addbb6539f7840bae0b9d0335a0cbbaddeda94dfa1841e9dcab5a4ca60"
+}

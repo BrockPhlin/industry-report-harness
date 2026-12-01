@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 155 1160 494" width="1160" height="494" role="img">
+  <title>本组取数与 DeepSeek Harness 工具回传的对应关系</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#003F88" />
+    </marker>
+  </defs>
+  <rect x="60" y="155" width="1160" height="494" fill="#FFFFFF" />
+  <text x="65" y="180" font-size="23" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+    <tspan x="65" dy="0">DeepSeek Harness 接入实验　·　真实 SDK / MCP 工具，模型回复由本机模拟</tspan>
+  </text>
+  <g>
+    <title>模型发出请求</title>
+    <rect x="65" y="212" width="345" height="120" fill="#ECF3FA" stroke="#B5C8DB" stroke-width="1" />
+    <text x="77" y="243" font-size="23" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+      <tspan x="77" dy="0">模型发出请求</tspan>
+    </text>
+    <text x="77" y="272" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#233042" font-weight="normal">
+      <tspan x="77" dy="0">查 2024 年全国光伏新增装机</tspan>
+      <tspan x="77" dy="24.8">调用编号　toolu_pv</tspan>
+    </text>
+  </g>
+  <polyline points="410,274 463,274" fill="none" stroke="#003F88" stroke-width="2.5" marker-end="url(#tip)" />
+  <g>
+    <title>工具查到原文</title>
+    <rect x="467" y="212" width="345" height="120" fill="#ECF3FA" stroke="#B5C8DB" stroke-width="1" />
+    <text x="479" y="243" font-size="23" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+      <tspan x="479" dy="0">工具查到原文</tspan>
+    </text>
+    <text x="479" y="272" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#233042" font-weight="normal">
+      <tspan x="479" dy="0">国家能源局　2.78 亿千瓦</tspan>
+      <tspan x="479" dy="24.8">定位到“光伏发电建设和运行情况”</tspan>
+    </text>
+  </g>
+  <polyline points="812,274 865,274" fill="none" stroke="#003F88" stroke-width="2.5" marker-end="url(#tip)" />
+  <g>
+    <title>下一轮拿到这条结果</title>
+    <rect x="869" y="212" width="346" height="120" fill="#ECF3FA" stroke="#B5C8DB" stroke-width="1" />
+    <text x="881" y="243" font-size="23" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+      <tspan x="881" dy="0">下一轮拿到这条结果</tspan>
+    </text>
+    <text x="881" y="272" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#233042" font-weight="normal">
+      <tspan x="881" dy="0">tool_result 附原来的编号</tspan>
+      <tspan x="881" dy="24.8">tool_use_id = toolu_pv</tspan>
+    </text>
+  </g>
+  <text x="65" y="394" font-size="25" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+    <tspan x="65" dy="0">本组固定简报怎样用这条思路</tspan>
+  </text>
+  <g>
+    <title>模型点名查的指标</title>
+    <rect x="65" y="429" width="550" height="105" fill="#FFFFFF" stroke="#B5C8DB" stroke-width="1" />
+    <text x="77" y="460" font-size="23" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+      <tspan x="77" dy="0">模型点名查的指标</tspan>
+    </text>
+    <text x="77" y="489" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#233042" font-weight="normal">
+      <tspan x="77" dy="0">首次命中的值和出处，随本次调用号交回。</tspan>
+    </text>
+  </g>
+  <g>
+    <title>程序后来补到的指标</title>
+    <rect x="664" y="429" width="551" height="105" fill="#FFFFFF" stroke="#B5C8DB" stroke-width="1" />
+    <text x="676" y="460" font-size="23" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+      <tspan x="676" dy="0">程序后来补到的指标</tspan>
+    </text>
+    <text x="676" y="489" font-size="20" font-family="LXGW WenKai, KaiTi, serif" fill="#233042" font-weight="normal">
+      <tspan x="676" dy="0">补查结果另列，写作时仍能看出它来自哪一轮。</tspan>
+    </text>
+  </g>
+  <rect x="65" y="585" width="1150" height="62" fill="#ECF3FA" stroke="none" stroke-width="0" />
+  <text x="79" y="622" font-size="21" font-family="LXGW WenKai, KaiTi, serif" fill="#003F88" font-weight="bold">
+    <tspan x="79" dy="0">例如写制造章节，先查到组件产量、再补查价格时，两项指标可以在同一章各自注明出处。</tspan>
+  </text>
+</svg>
