@@ -75,7 +75,7 @@ def _compare_year(year, before, unit, basis, current, observations):
     return "changed", after, "两份记录在相同口径下数值有变。"
 
 
-def _consistent_with_display(observed, displayed, unit):
+def consistent_with_display(observed, displayed, unit):
     value = _decimal(observed)
     if value is None or _decimal(displayed) is None:
         return False
@@ -113,7 +113,7 @@ def compare_evidence(store, evidence):
                 before = recorded
                 basis = "raw_series" if raw else "display_only"
                 if not raw and unit and year in old and old[year][0] == unit and (
-                    _consistent_with_display(old[year][1], recorded, unit)
+                    consistent_with_display(old[year][1], recorded, unit)
                 ):
                     basis, before = "stored_snapshot", old[year][1]
                 if not all((region, metric, unit)) or not url:

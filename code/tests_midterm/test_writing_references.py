@@ -48,7 +48,7 @@ class WritingReferenceTests(unittest.TestCase):
 
     def test_discussion_preserves_user_fields_and_empty_selection(self):
         cards = selected_reports(IDS)
-        with patch.object(report, "answer", return_value="选择可比的统计口径。") as model:
+        with patch.object(report, "answer", return_value=dict(reply="选择可比的统计口径。", scope="各省比较", open_questions=[], outline=[])) as model:
             report.discuss({}, "比较各省", [], "沿用讨论范围", references=cards)
             _, prompt, payload = model.call_args.args
             self.assertIn("不可将其他行业的数字", prompt)

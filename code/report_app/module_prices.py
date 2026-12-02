@@ -89,22 +89,38 @@ def jobs(plan, *, force=False):
                 force or wants_prices or f"pvps-china-{t.year}" in selected)]
 
 
+def price_frequency(text):
+    """Classify the explicitly requested frequency, ignoring excluded observations."""
+    text = re.sub(r"(?:不推算|无需|不需要|不比较|不讨论|不要|不涉及|不采用|不看|不考虑|不计入|不用|不查|不取|不研究|不分析|不写|不含|不必|不再(?:查|看|研究|比较)?)[^，,。；;]*", "", text)
+    text = re.sub(r"[^，,。；;]*(?:超出(?:本次|研究|统计)?范围|不在[^，,。；;]*范围(?:内)?|不纳入[^，,。；;]*)", "", text)
+    # “从年度典型价改问月度现货价” refers to one new scope.
+    revisions = re.split(r"改为|改成|改问|改查|改看|换成", text)
+    if revisions[-1] and re.search(r"年度|年价|按年|逐年|逐月|月度|现货|加权|季度", revisions[-1]):
+        text = revisions[-1]
+    detailed = re.search(r"逐月|按月|每月|月度|月均|现货|加权均价|季度|[0-9]{1,2}月", text)
+    annual = re.search(r"年度|逐年|按年|全年|每年", text)
+    if detailed:
+        return "mixed" if annual else "detailed"
+    return "annual" if annual else None
+
+
 def annual_only_gap(task):
-    """Use the latest user-specified scope when it explicitly changes the requested frequency."""
+    # New confirmed tasks contain only the accepted specification. Older tasks
+    # may still carry the original conversation and manually edited scope.
     turns = [turn.get("question", "") for turn in task.get("商定事项", [])]
     for text in [task.get("范围", ""), *reversed(turns), task.get("需求", "")]:
-        if not text:
-            continue
-        # A request may explicitly exclude the more granular series.
-        text = re.sub(r"(?:不推算|无需|不需要|不比较|不讨论|不要|不涉及|不采用|不写|不含|不必)[^，,。；;]*", "", text)
-        text = re.sub(r"[^，,。；;]*(?:超出(?:本次|研究|统计)?范围|不在[^，,。；;]*范围(?:内)?|不纳入[^，,。；;]*)", "", text)
-        short = re.search(r"逐月|按月|每月|月度|月均|现货|加权均价|季度|[0-9]{1,2}月", text)
-        annual = re.search(r"年度|逐年|按年|全年|每年", text)
-        if short or annual:
-            if short:
-                return "partial" if annual else "unsupported"
-            return None
+        frequency = price_frequency(text)
+        if frequency:
+            return {"annual": None, "mixed": "partial", "detailed": "unsupported"}[frequency]
     return None
+
+
+def discussion_price_gap(scope, groups):
+    if not (("组件" in scope and re.search(r"价|便宜|贵", scope)) or "module_prices" in groups):
+        return ""
+    if price_frequency(scope) in ("mixed", "detailed"):
+        return "组件年度调查只列最低、典型和最高价。逐月、现货或加权价格需要对应频率和口径的原始资料。"
+    return ""
 
 
 def coverage_gaps(plan, evidence):

@@ -18,7 +18,7 @@ from .reference_catalog import selected_reports
 from .service import text_field
 from .store import now
 from .solar_data import SOURCE_GROUPS, SolarLibrary
-from . import long_report
+from . import knowledge, long_report, module_prices
 
 
 class Research:
@@ -45,6 +45,14 @@ class Research:
                 id TEXT PRIMARY KEY, signature TEXT NOT NULL UNIQUE,
                 calculation TEXT NOT NULL, markdown TEXT NOT NULL)""")
             columns = {r["name"] for r in db.execute("PRAGMA table_info(long_jobs)")}
+            if "knowledge_records" not in columns:
+                db.execute("ALTER TABLE long_jobs ADD COLUMN knowledge_records TEXT NOT NULL DEFAULT '[]'")
+            if "parent_report_id" not in columns:
+                db.execute("ALTER TABLE long_jobs ADD COLUMN parent_report_id TEXT")
+            if "scope_revision" not in columns:
+                db.execute("ALTER TABLE long_jobs ADD COLUMN scope_revision INTEGER NOT NULL DEFAULT 0")
+            if "scope_note" not in columns:
+                db.execute("ALTER TABLE long_jobs ADD COLUMN scope_note TEXT NOT NULL DEFAULT '{}'")
             if "outline" not in columns:
                 db.execute("ALTER TABLE long_jobs ADD COLUMN outline TEXT DEFAULT '[]'")
             if "source_groups" not in columns:
@@ -53,6 +61,29 @@ class Research:
                 db.execute("ALTER TABLE long_jobs ADD COLUMN comparison_id TEXT")
             if "reference_ids" not in columns:
                 db.execute("ALTER TABLE long_jobs ADD COLUMN reference_ids TEXT NOT NULL DEFAULT '[]'")
+
+    def select_knowledge(self, key, data):
+        if "version_ids" not in data:
+            raise AppError("请提供勾选的版本列表")
+        with self.lock:
+            if key in self.active:
+                raise AppError("请等待当前讨论回复后修改", 409)
+            spec = self.spec(key)
+            if not spec or spec["phase"] != "planning":
+                raise AppError("写作开始后不能改动所引的知识版本", 409)
+            ids = data["version_ids"]
+            records = knowledge.resolve(self, ids, spec["knowledge_records"])
+            errors = knowledge.compatible_selection(dict(spec, knowledge_records=records), self.rows(key)["question"])
+            if errors:
+                raise AppError("；".join(errors), 409, "knowledge_scope_conflict")
+            with closing(self.store.connect()) as db, db:
+                expected = data.get("scope_revision", spec["scope_revision"])
+                changed = db.execute("""UPDATE long_jobs SET knowledge_records=?,scope_revision=scope_revision+1
+                                     WHERE id=? AND phase='planning' AND scope_revision=?""",
+                                     (json.dumps(records, ensure_ascii=False),key,expected)).rowcount
+                if not changed:
+                    raise AppError("任务书已经更新，请刷新后再选",409)
+        return self.task(key)
 
     def create_comparison(self, selection):
         from .comparison_report import render_comparison
@@ -129,18 +160,28 @@ class Research:
         return titles
 
     def spec(self, key, *, checkpoint=False):
-        fields = "workflow,scope,target,style,phase,turns,progress,outline,source_groups,comparison_id,reference_ids" + (
+        fields = "scope_revision,scope_note,workflow,scope,target,style,phase,turns,progress,outline,source_groups,comparison_id,reference_ids" + (
             ",checkpoint" if checkpoint else ""
         )
         with closing(self.store.connect()) as db:
-            row = db.execute(f"SELECT {fields} FROM long_jobs WHERE id=?", (key,)).fetchone()
+            row = db.execute(f"SELECT {fields}, knowledge_records, parent_report_id FROM long_jobs WHERE id=?", (key,)).fetchone()
         if row is None:
             return None
         result = dict(row)
+        result["knowledge_records"] = json.loads(result["knowledge_records"])
+        result["knowledge_version_ids"] = [v["version_id"] for v in result["knowledge_records"]]
         result["turns"] = json.loads(result["turns"])
         result["outline"] = json.loads(result["outline"])
         result["source_groups"] = json.loads(result["source_groups"])
         result["reference_ids"] = json.loads(result["reference_ids"])
+        note = json.loads(result.pop("scope_note"))
+        result["scope_change"] = note.get("change")
+        result["scope_gaps"] = list(note.get("open_questions", []))
+        price_gap = module_prices.discussion_price_gap(result["scope"], result["source_groups"])
+        if price_gap and price_gap not in result["scope_gaps"]:
+            result["scope_gaps"].append(price_gap)
+        result["scope_current"] = bool(note.get("contract"))
+        result["scope_confirmed"] = result["scope_current"] and result["phase"] == "writing"
         if checkpoint:
             result["checkpoint"] = json.loads(result["checkpoint"])
         return result
@@ -151,6 +192,22 @@ class Research:
         outline = self.outline(data)
         groups = self.source_groups(data)
         references = self.writing_references(data)
+        parent_id = data.get("parent_report_id")
+        if parent_id is not None:
+            if not isinstance(parent_id, str):
+                raise AppError("旧稿编号无效")
+            if parent_id != "sample-price":
+                self.rows(parent_id)
+                with closing(self.store.connect()) as db:
+                    if not db.execute("SELECT 1 FROM long_jobs WHERE id=?", (parent_id,)).fetchone():
+                        raise AppError("请选择已核对的研究报告", 409, "report_not_approved")
+            if not knowledge.approved_archive(self, parent_id):
+                raise AppError("原报告尚未确认或归档文件不完整，请检查核对稿与证据记录后再开始", 409, "report_not_approved")
+        records = knowledge.resolve(self, data.get("knowledge_version_ids", []))
+        if data.get("workflow") == "direct":
+            errors = knowledge.compatible_selection(dict(scope=scope, source_groups=groups, knowledge_records=records), question)
+            if errors:
+                raise AppError("；".join(errors), 409, "knowledge_scope_conflict")
         comparison_id = data.get("comparison_id")
         if comparison_id is not None:
             saved = self.saved_comparison(comparison_id)
@@ -173,12 +230,24 @@ class Research:
         key = uuid4().hex
         self.root.mkdir(exist_ok=True)
         turns = []
+        note = {}
         if workflow == "discuss":
-            context = scope or question
+            context = scope
             if comparison_id:
                 context += "\n已附计算资料：" + comparison_scope(json.loads(saved["calculation"]))
-            reply = long_report.discuss(self.config, question, [], context, references=references)
-            turns.append(dict(question=question, answer=reply))
+            reply = long_report.discuss(self.config, question, [], question, references=references,
+                                        scope=context, outline=outline)
+            previous = scope
+            if not scope or reply.get("scope_changed", bool(parent_id)):
+                scope = reply["scope"].strip()
+                outline = reply["outline"] if previous else (outline or reply["outline"])
+            elif not outline:
+                outline = reply["outline"]
+            turns.append(dict(question=question, answer=reply["reply"]))
+            note = dict(contract=True, open_questions=reply["open_questions"])
+            if previous and previous != scope:
+                note["change"] = dict(before=previous, after=scope)
+                turns[-1]["scope_change"] = note["change"]
         phase = "planning" if workflow == "discuss" else "writing"
         with closing(self.store.connect()) as db, db:
             db.execute(
@@ -186,8 +255,8 @@ class Research:
                 (key, question, "[]", "live", model, now()),
             )
             db.execute(
-                """INSERT INTO long_jobs(id,workflow,scope,target,style,phase,turns,outline,source_groups,comparison_id,reference_ids)
-                   VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                """INSERT INTO long_jobs(id,workflow,scope,target,style,phase,turns,outline,source_groups,comparison_id,reference_ids,scope_note)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     key,
                     workflow,
@@ -200,11 +269,23 @@ class Research:
                     json.dumps(groups),
                     comparison_id,
                     json.dumps([r["id"] for r in references]),
+                    json.dumps(note, ensure_ascii=False),
                 ),
             )
+            db.execute("UPDATE long_jobs SET knowledge_records=?,parent_report_id=? WHERE id=?",
+                       (json.dumps(records, ensure_ascii=False), parent_id, key))
         if phase == "writing":
             self.launch(key)
         return self.task(key)
+
+    @staticmethod
+    def check_scope_revision(spec, data):
+        if not spec or spec["phase"] != "planning":
+            raise AppError("只有写作前可以修改或确认任务书", 409)
+        if "scope_revision" in data:
+            supplied = data["scope_revision"]
+            if type(supplied) is not int or supplied != spec["scope_revision"]:
+                raise AppError("任务书已更新，请刷新后核对", 409, "scope_revision_conflict")
 
     def plan_turn(self, key, data):
         question = text_field(data, "question", 2400, True)
@@ -214,29 +295,40 @@ class Research:
             self.active.add(key)
         try:
             spec = self.spec(key)
-            if not spec or spec["phase"] != "planning":
-                raise AppError("研究已开始写作", 409)
+            self.check_scope_revision(spec, data)
             turns = spec["turns"]
             reply = long_report.discuss(self.config, self.rows(key)["question"], turns, question,
-                                        references=self.writing_references(spec))
-            turns.append(dict(question=question, answer=reply))
+                                        references=self.writing_references(spec), scope=spec["scope"], outline=spec["outline"])
+            changed = reply.get("scope_changed", True) or not spec["scope"]
+            revised = reply["scope"].strip() if changed else spec["scope"]
+            outline = reply["outline"] if changed else spec["outline"]
+            note = dict(contract=True, open_questions=reply["open_questions"])
+            if revised != spec["scope"]:
+                note["change"] = dict(before=spec["scope"], after=revised)
+            turns.append(dict(question=question, answer=reply["reply"]))
+            if note.get("change"):
+                turns[-1]["scope_change"] = note["change"]
             target = data.get("target")
             if target is None:
                 target = long_report.requested_length(question, spec["target"])
             if type(target) is not int or not long_report.MIN_LENGTH <= target <= long_report.MAX_LENGTH:
                 raise AppError("正文字数须在800至10000之间")
             with closing(self.store.connect()) as db, db:
-                db.execute(
-                    "UPDATE long_jobs SET turns=?,target=? WHERE id=?",
-                    (json.dumps(turns, ensure_ascii=False), target, key),
-                )
+                updated = db.execute(
+                    """UPDATE long_jobs SET turns=?,target=?,scope=?,outline=?,scope_note=?,scope_revision=scope_revision+1
+                       WHERE id=? AND phase='planning' AND scope_revision=?""",
+                    (json.dumps(turns, ensure_ascii=False), target, revised, json.dumps(outline, ensure_ascii=False),
+                     json.dumps(note, ensure_ascii=False), key, spec["scope_revision"]),
+                ).rowcount
+                if not updated:
+                    raise AppError("任务书已更新，请刷新后重新讨论", 409, "scope_revision_conflict")
         finally:
             with self.lock:
                 self.active.discard(key)
         return self.task(key)
 
     def revise_scope(self, key, data):
-        references_only = data.keys() == {"reference_ids"}
+        references_only = data.keys() - {"scope_revision"} == {"reference_ids"}
         scope = None if references_only else text_field(data, "scope", 1800)
         target = data.get("target")
         style = data.get("style")
@@ -259,27 +351,47 @@ class Research:
             if key in self.active:
                 raise AppError("请等待当前讨论回复后修改", 409)
             with closing(self.store.connect()) as db, db:
+                db.execute("BEGIN IMMEDIATE")
+                spec = self.spec(key)
+                self.check_scope_revision(spec, data)
+                note = None
+                if scope is not None and (scope != spec["scope"] or not spec["scope_revision"]):
+                    note = json.dumps(dict(contract=True, change=dict(before=spec["scope"], after=scope)), ensure_ascii=False)
                 changed = db.execute(
                     """UPDATE long_jobs SET scope=COALESCE(?,scope),target=COALESCE(?,target),
                                style=COALESCE(?,style),outline=COALESCE(?,outline),source_groups=COALESCE(?,source_groups),
-                               reference_ids=COALESCE(?,reference_ids)
-                               WHERE id=? AND phase='planning'""",
-                    (scope, target, style, outline, groups, reference_ids, key),
+                               reference_ids=COALESCE(?,reference_ids),scope_note=COALESCE(?,scope_note),
+                               scope_revision=scope_revision+1 WHERE id=? AND phase='planning'""",
+                    (scope, target, style, outline, groups, reference_ids, note, key),
                 ).rowcount
                 if not changed:
                     raise AppError("只有确认写作前可以调整范围", 409)
         return self.task(key)
 
-    def begin(self, key):
-        with self.lock:
-            if key in self.active:
-                raise AppError("请等待范围讨论完成", 409)
-            with closing(self.store.connect()) as db, db:
-                if not db.execute(
-                    "UPDATE long_jobs SET phase='writing' WHERE id=? AND phase='planning'", (key,)
-                ).rowcount:
-                    raise AppError("这份研究已经开始写作", 409)
-        self.launch(key)
+    def begin(self, key, data=None):
+        lease = None
+        try:
+            with self.lock, closing(self.store.connect()) as db, db:
+                if key in self.active:
+                    raise AppError("请等待范围讨论完成", 409)
+                db.execute("BEGIN IMMEDIATE")
+                spec = self.spec(key)
+                self.check_scope_revision(spec, data or {})
+                conflicts = knowledge.compatible_selection(spec, self.rows(key)["question"])
+                if conflicts:
+                    raise AppError("；".join(conflicts), 409, "knowledge_scope_conflict")
+                if (set(spec["source_groups"]) == {"module_prices"}
+                        and module_prices.price_frequency(spec["scope"]) == "detailed"):
+                    raise AppError("只选了组件年度价格原表。请补充对应频率的原始资料，或把范围改为年度价格。", 409, "scope_source_gap")
+                # Readers in other processes can observe the new phase immediately
+                # on commit, before our executor has received the job.
+                lease = self.acquire_run(key)
+                db.execute("UPDATE long_jobs SET phase='writing' WHERE id=?", (key,))
+        except Exception:
+            if lease is not None:
+                lease.close()
+            raise
+        self.launch(key, lease=lease)
         return self.task(key)
 
     def settings(self):
@@ -320,8 +432,8 @@ class Research:
                        comparison=bundle, revision=bundle["markdown_sha256"])
             return row
         with self.lock:
-            active = key in self.active
-        spec = self.spec(key)
+            spec = self.spec(key)
+            active = key in self.active or self.other_worker(key)
         if spec:
             row["spec"] = spec
         if spec and spec["phase"] == "planning":
@@ -351,7 +463,7 @@ class Research:
                     length=trace["body_length"],
                     outline=trace["plan"]["sections"],
                 )
-        elif active or self.other_worker(key):
+        elif active:
             row["status"] = "running"
             checkpoint = self.root / f".{key}.pv-checkpoint/completed.json"
             try:
@@ -414,29 +526,31 @@ class Research:
         except AppError:
             return True
 
-    def launch(self, key):
-        row = self.rows(key)
-        if row["mode"] == "comparison":
-            raise AppError("这份分省对比已完成，调整选项可生成新的对比报告", 409)
-        spec = self.spec(key)
-        if spec and spec["phase"] != "writing":
-            raise AppError("请先确认范围并开始写作", 409)
-        with self.lock:
-            if key in self.active or (self.root / key).is_dir():
-                raise AppError("任务正在运行或已完成", 409)
-            self.active.add(key)
-        with closing(self.store.connect()) as db, db:
-            db.execute("UPDATE research SET error='' WHERE id=?", (key,))
+    def launch(self, key, *, lease=None):
+        registered = False
         try:
-            lease = self.acquire_run(key)
-            try:
-                self.pool.submit(self.generate, row, lease)
-            except RuntimeError:
-                lease.close()
-                raise
-        except Exception:
+            row = self.rows(key)
+            if row["mode"] == "comparison":
+                raise AppError("这份分省对比已完成，调整选项可生成新的对比报告", 409)
+            spec = self.spec(key)
+            if spec and spec["phase"] != "writing":
+                raise AppError("请先确认范围并开始写作", 409)
             with self.lock:
-                self.active.discard(key)
+                if key in self.active or (self.root / key).is_dir():
+                    raise AppError("任务正在运行或已完成", 409)
+                if lease is None:
+                    lease = self.acquire_run(key)
+                self.active.add(key)
+                registered = True
+            with closing(self.store.connect()) as db, db:
+                db.execute("UPDATE research SET error='' WHERE id=?", (key,))
+            self.pool.submit(self.generate, row, lease)
+        except Exception:
+            if lease is not None:
+                lease.close()
+            if registered:
+                with self.lock:
+                    self.active.discard(key)
             raise
 
     def generate(self, row, lease):
@@ -458,8 +572,11 @@ class Research:
                 if not spec["comparison_id"] and "evidence" not in spec["checkpoint"]:
                     from .comparison_intent import infer_comparison
                     if not spec["source_groups"] or "grid" in spec["source_groups"]:
-                        instructions = "\n".join([spec["scope"], *(t["question"] for t in spec["turns"])])
-                        selection = infer_comparison(row["question"], instructions, spec["outline"])
+                        if spec.get("scope_confirmed"):
+                            selection = infer_comparison(spec["scope"], "", spec["outline"])
+                        else:
+                            instructions = "\n".join([spec["scope"], *(t["question"] for t in spec["turns"])])
+                            selection = infer_comparison(row["question"], instructions, spec["outline"])
                         if selection:
                             progress("正在按两期原表计算分省变化和排名")
                             with long_report.record_stage(self.config, spec["checkpoint"], save,

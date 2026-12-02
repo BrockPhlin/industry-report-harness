@@ -91,13 +91,14 @@ async function libraryTest(browser, width, height, baseURL, empty) {
     await page.waitForFunction(()=>!location.hash);
     assert.equal(new URL(page.url()).hash, "");
     if (model === "local-library-qa") {
+      await page.locator("#composer-options summary").click();
       await page.getByRole("button",{name:"参考报告",exact:true}).click();
       const selectFirst = modal.getByRole("checkbox",{name:"选用 " + first.title});
       const selectOther = modal.getByRole("checkbox",{name:"选用 " + other.title});
       await selectFirst.check();
       await selectOther.check();
       await modal.getByRole("button",{name:"保存选择"}).click();
-      await page.getByRole("button",{name:"参考报告 · 2"}).waitFor();
+      assert.equal(await page.locator("#references-btn").textContent(),"参考报告 · 2");
       await page.getByLabel("研究问题",{exact:true}).fill("请比较光伏新增装机并注明口径。");
       await page.getByRole("button",{name:"发送问题"}).click();
       await page.getByRole("button",{name:"确认范围，开始写作"}).waitFor();
@@ -106,6 +107,7 @@ async function libraryTest(browser, width, height, baseURL, empty) {
       assert.deepEqual(row.spec.reference_ids,[first.id,other.id]);
       assert.ok(row.spec.turns[0].answer.includes(first.title) && row.spec.turns[0].answer.includes(other.title));
       await page.reload();
+      await page.locator("#composer-options summary").click();
       await page.getByRole("button",{name:"参考报告 · 2"}).click();
       assert.equal(await selectOther.isChecked(),true);
       const scope = {scope:"另一页更新的研究范围",target:row.spec.target,style:row.spec.style,
@@ -113,18 +115,29 @@ async function libraryTest(browser, width, height, baseURL, empty) {
       assert.equal((await context.request.post("/api/research/" + id + "/scope",{data:scope})).status(),200);
       await selectOther.uncheck();
       await modal.getByRole("button",{name:"保存选择"}).click();
-      await page.getByRole("button",{name:"参考报告 · 1"}).waitFor();
+      await modal.getByText("任务书已更新，请刷新后核对").waitFor();
+      assert.deepEqual((await get("/" + id)).spec.reference_ids,[first.id,other.id]);
+      await page.reload();
+      await page.locator("#composer-options summary").click();
+      await page.locator("#references-btn").click();
+      await selectOther.uncheck();
+      await modal.getByRole("button",{name:"保存选择"}).click();
+      await modal.waitFor({state:"hidden"});
       assert.deepEqual((await get("/" + id)).spec.reference_ids, [first.id]);
       assert.deepEqual((await get("/" + id)).spec.outline, scope.outline);
+      await page.locator("#composer-options summary").click();
       await page.locator("#focus-btn").click();
       assert.equal((await context.request.post("/api/research/" + id + "/scope",
         {data:{reference_ids:[other.id]}})).status(),200);
       await page.getByRole("button",{name:"保存",exact:true}).click();
-      await page.getByRole("dialog").waitFor({state:"hidden"});
+      await page.getByRole("dialog").getByText("任务书已更新，请刷新后核对").waitFor();
       assert.deepEqual((await get("/" + id)).spec.reference_ids, [other.id]);
       await page.goto("/");
+      if (width<=760) await page.locator("#menu").click();
+      await page.locator("#tools-menu summary").click();
       await page.locator("#use-price").click();
-      await page.getByRole("button",{name:"约 800 字"}).waitFor();
+      await page.locator("#undo-price").waitFor();
+      assert.equal(await page.locator("#focus-btn").textContent(),"约 800 字");
       await page.locator("#send").click();
       const scopeSheet = page.locator(".scope-sheet");
       await scopeSheet.getByRole("link",{name:/同范围/}).waitFor();

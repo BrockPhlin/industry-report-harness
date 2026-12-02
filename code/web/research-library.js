@@ -260,7 +260,7 @@ function openLibrary() {
     save.disabled = true;
     try {
       if (row) {
-        const updated = await api("/" + row.id + "/scope", {reference_ids:[...ids]});
+        const updated = await api("/" + row.id + "/scope", {reference_ids:[...ids],scope_revision:row.spec.scope_revision});
         if (version !== state.version) return;
         render(updated);
       } else {

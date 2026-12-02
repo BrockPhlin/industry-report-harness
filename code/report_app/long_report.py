@@ -111,17 +111,34 @@ def answer(config, instruction, data, *, structured=True):
     raise AppError("模型返回的结构不完整，可重试本步。", 502, "draft_reply_invalid")
 
 
-def discuss(config, question, turns, message, *, references=()):
+def discuss(config, question, turns, message, *, references=(), scope="", outline=()):
     notes = chapter_notes(references)
-    return answer(
+    result = answer(
         config,
-        "你和用户一起确定光伏研究的任务书。结合之前的讨论，回应新消息，给可以调整的具体范围或章节建议。"
-        "每轮只问一两个最关键的问题。若已清楚，用几句话复述约定并提示点击「确认范围，开始写作」。"
-        "现在尚未取数，请勿给任何未经验证的市场数字。回答控制在180字。"
+        "与研究员讨论光伏研究的任务书。每轮只问最关键的问题，不提供未经核实的市场数字。"
+        "返回 JSON 对象 reply、scope、scope_changed、open_questions、outline。reply 用180字以内自然语言回答。"
+        "scope 用简洁中文记录完整的当前范围，只保留用户已提出或确认的条件，不能把自己的建议写成约定。"
+        "当前任务书是背景，以本轮问题为准；若本轮相比现有范围或章名新增或修改了约定，scope_changed 为 true。若仅确认旧约定、只调整篇幅，scope_changed 为 false，原样保留已有任务书和章名。改题时保留其余仍适用的地区、"
+        "年份、产品原名、单位、来源和限制；像“标准晶硅组件”这样的产品名称须沿用完整原词。open_questions 是最多三条尚待用户确认的问题，已确认则为空数组。"
+        "outline 是当前已约定的章名数组；尚未约定返回空数组。修改范围时更新不再合适的原章名。"
         + ("\n" + REFERENCE_RULE if notes else ""),
-        attach_notes({"初始需求": question, "此前对话": turns, "本轮": message}, notes),
-        structured=False,
+        attach_notes({"初始需求": question, "此前对话": turns, "当前任务书": scope,
+                      "已定提纲": list(outline), "本轮": message}, notes),
     )
+    if not isinstance(result, dict):
+        raise AppError("未收到完整的讨论和任务书，请重试本轮", 502)
+    if "scope_changed" in result and type(result["scope_changed"]) is not bool:
+        raise AppError("讨论返回的范围变更标记无效，请重试本轮", 502)
+    for field, maximum in (("reply", 2400), ("scope", 1800)):
+        if not isinstance(result.get(field), str) or not 0 < len(result[field].strip()) <= maximum:
+            raise AppError("讨论返回的任务书不完整，请重试本轮", 502)
+    for field, size, width in (("open_questions", 3, 180), ("outline", 12, 100)):
+        values = result.get(field)
+        if (not isinstance(values, list) or len(values) > size
+                or any(not isinstance(v, str) or not 0 < len(v.strip()) <= width or "\n" in v.strip() for v in values)):
+            raise AppError("讨论返回的待确认事项或章名无效，请重试本轮", 502)
+        result[field] = list(dict.fromkeys(v.strip() for v in values))
+    return result
 
 
 def length_of(text):
@@ -437,6 +454,8 @@ def choose_evidence(evidence, section):
                     per_region[region] = taken + 1
                     per_source[source] = used + 1
             return selected[:15]
+    # Within the chapter's eligible measures, prefer the author's archived picks.
+    series.sort(key=lambda row: not row.get("knowledge_selected", False))
     cohorts = {}
     for row in series:
         cohorts.setdefault((row["metric"], row["unit"]), []).append(row)
@@ -1589,7 +1608,12 @@ def generate(config, library, root, row, spec, progress, save):
         checkpoint["writing_references"] = references
         save(checkpoint)
     notes = chapter_notes(references)
-    task = dict(需求=row["question"], 范围=spec["scope"], 商定事项=spec["turns"])
+    # A confirmed brief supersedes earlier proposals, also for deterministic
+    # source selection and post-write checks. The conversation stays in SQLite.
+    agreed = spec.get("scope_confirmed") and spec["scope"]
+    question = spec["scope"] if agreed else row["question"]
+    turns = [] if agreed else spec["turns"]
+    task = dict(需求=question, 范围=spec["scope"], 商定事项=turns)
     scope = spec["scope"]
     if spec.get("comparison"):
         description = comparison_scope(spec["comparison"])
@@ -1600,9 +1624,9 @@ def generate(config, library, root, row, spec, progress, save):
         with record_stage(config, checkpoint, save, "plan", "拟定提纲与检索范围") as stage_config:
             checkpoint["plan"] = make_plan(
                 stage_config,
-                row["question"],
+                question,
                 scope,
-                spec["turns"],
+                turns,
                 spec["target"],
                 spec.get("outline", []),
                 spec.get("source_groups", []),
@@ -1616,6 +1640,10 @@ def generate(config, library, root, row, spec, progress, save):
         progress("正在联网查阅统计发布与数据集")
         with record_stage(config, checkpoint, save, "retrieve", "联网取数与核对快照"):
             evidence, notices = library.collect(plan)
+            if spec.get("knowledge_records"):
+                from .knowledge import merge_evidence
+                evidence = merge_evidence(evidence, spec["knowledge_records"], plan)
+                notices.append(dict(source="研究员勾选的知识单元", result=f"按所选版本取回 {len(spec['knowledge_records'])} 条观测"))
             if spec.get("comparison"):
                 next_number = max((int(r["ref"][1:]) for r in evidence), default=0) + 1
                 calculations = calculation_evidence(spec["comparison"], spec["comparison_id"],
@@ -1683,7 +1711,7 @@ def generate(config, library, root, row, spec, progress, save):
             calculated = []
             if spec.get("comparison"):
                 from .comparison_intent import infer_comparison
-                instructions = "\n".join([spec["scope"], *(t["question"] for t in spec["turns"])])
+                instructions = "\n".join([spec["scope"], *(t["question"] for t in turns)])
                 selection = infer_comparison(row["question"], instructions, spec.get("outline", []))
                 frozen = spec["comparison"]["plan"]
                 if (selection and selection["period"] == frozen["period"] and selection["metric"] == frozen["metric"]

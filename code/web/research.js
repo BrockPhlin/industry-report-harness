@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const state = {settings: null, row: null, version: 0, timer: null, busy: false, scope: "", target: null, style: "research", outline: [], source_groups: [], reference_ids: [], comparisonId: null, sampleScope: null, beforePricePreset: null};
+const state = {settings: null, row: null, version: 0, timer: null, busy: false, scope: "", target: null, style: "research", outline: [], source_groups: [], reference_ids: [], comparisonId: null, sampleScope: null, parentReport: null, knowledgeVersions: [], beforePreset: null};
 function element(tag, text, style) {
   const el = document.createElement(tag);
   if (text !== undefined) el.textContent = text;
@@ -30,12 +30,17 @@ async function requestJSON(path, data) {
     throw new Error("暂时连不上工作台，请检查本机服务是否仍在运行。");
   }
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error?.message || "请求失败，请重试。");
+  if (!response.ok) {
+    const err = new Error(result.error?.message || "请求失败，请重试。");
+    err.code = result.error?.code;
+    throw err;
+  }
   return result;
 }
 function api(path, data) { return requestJSON("/api/research" + path, data); }
 function notice(text) { $("notice").textContent = text; }
 function dialog(title, ...children) {
+  $("composer-options").open = false;
   $("dialog-title").textContent = title;
   $("dialog-body").replaceChildren(...children);
   $("dialog").showModal();
@@ -46,17 +51,19 @@ function nav(show) {
   document.body.classList.toggle("nav-open", show);
   $("menu").setAttribute("aria-expanded", String(show));
   $("shade").hidden = !show;
+  document.querySelector("main").inert = show;
+
 }
-const compactHeader = matchMedia("(max-width: 560px)");
-const headerTools = document.querySelector(".header-tools");
-function placeHeaderTools() {
-  (compactHeader.matches ? $("mobile-tools") : document.querySelector("main > header")).append(headerTools);
+const smallNav = matchMedia("(max-width:760px)");
+$("menu").onclick = () => {nav(true); $("close-nav").focus();};
+function closeNavigation() {
+  const wasOpen = document.body.classList.contains("nav-open");
+  nav(false);
+  if (wasOpen) $("menu").focus();
 }
-compactHeader.addEventListener("change", placeHeaderTools);
-placeHeaderTools();
-$("menu").onclick = () => nav(true);
-$("shade").onclick = $("close-nav").onclick = () => nav(false);
-document.addEventListener("keydown", e => { if (e.key === "Escape") nav(false); });
+$("shade").onclick = $("close-nav").onclick = closeNavigation;
+smallNav.addEventListener("change", closeNavigation);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("dialog").open) closeNavigation(); });
 function focusLabel() {
   $("focus-btn").textContent = state.target ? "约 " + state.target + " 字" : "范围与篇幅";
 }
@@ -118,7 +125,7 @@ $("focus-btn").onclick = () => {
     if (state.row?.status === "planning") {
       apply.disabled = true;
       try {
-        const row = await api("/"+state.row.id+"/scope",{...changes,target:changes.target || state.row.spec.target});
+        const row = await api("/"+state.row.id+"/scope",{...changes,target:changes.target || state.row.spec.target,scope_revision:state.row.spec.scope_revision});
         render(row);
       } catch(err) { message.textContent = err.message; return; }
       finally { apply.disabled = false; }
@@ -130,10 +137,15 @@ $("focus-btn").onclick = () => {
     field("写作结构",style),reference,sources,message,apply);
 };
 $("sources").onclick = () => openLibrary();
-$("open-library").onclick = () => openLibrary();
+$("knowledge-library").onclick = () => {nav(false); openKnowledge({browse:true});};
+$("knowledge-btn").onclick = () => openKnowledge();
+$("composer-options").addEventListener("click", e => {
+  if (e.target.tagName === "BUTTON") $("composer-options").open = false;
+});
 $("setup-model").onclick = () => $("model-info").click();
 $("run-example").onclick = () => {
-  if (!state.settings || state.row || state.busy) return;
+  if (!state.settings || state.busy) return;
+  fresh();
   action("", {question:"2024 年中国光伏产业简报",mode:"fixture",focus:state.settings.sections});
 };
 $("references-btn").onclick = () => openLibrary();
@@ -142,13 +154,15 @@ $("use-price").onclick = async () => {
   $("use-price").disabled = true;
   try {
     const preset = await priceScope();
-    if (version !== state.version || state.row || state.busy) return;
-    if (!state.beforePricePreset) {
-      state.beforePricePreset = {workflow:$("workflow").value,comparisonId:state.comparisonId};
-      for (const key of Object.keys(preset)) {
-        if (Object.hasOwn(state,key)) state.beforePricePreset[key] = state[key];
-      }
-    }
+    if (version !== state.version || state.busy) return;
+    if (state.row) fresh();
+    else nav(false);
+    state.beforePreset ||= {
+      question:$("prompt").value,scope:state.scope,target:state.target,style:state.style,outline:state.outline,
+      source_groups:state.source_groups,reference_ids:state.reference_ids,comparisonId:state.comparisonId,
+      parentReport:state.parentReport,knowledgeVersions:state.knowledgeVersions
+    };
+    state.parentReport=null; state.knowledgeVersions=[];
     state.scope = preset.scope;
     state.target = preset.target;
     state.style = preset.style;
@@ -156,13 +170,25 @@ $("use-price").onclick = async () => {
     state.source_groups = [...preset.source_groups];
     state.reference_ids = [...preset.reference_ids];
     state.comparisonId = null;
-    $("workflow").value = preset.workflow;
     $("prompt").value = preset.question;
     focusLabel();
     controls();
     $("prompt").focus();
   } catch (err) { notice(err.message); }
   finally { controls(); }
+};
+$("undo-price").onclick = () => {
+  const prior=state.beforePreset, preset=state.sampleScope;
+  if (!prior || !preset) return;
+  for (const field of ["scope","target","style","outline","source_groups","reference_ids"]) {
+    if (JSON.stringify(state[field])===JSON.stringify(preset[field])) state[field]=prior[field];
+  }
+  if (!state.comparisonId) state.comparisonId=prior.comparisonId;
+  if (!state.knowledgeVersions.length) state.knowledgeVersions=prior.knowledgeVersions;
+  if (!state.parentReport) state.parentReport=prior.parentReport;
+  if ($("prompt").value===preset.question) $("prompt").value=prior.question;
+  state.beforePreset=null;
+  controls(); focusLabel(); $("prompt").focus();
 };
 async function priceScope() {
   state.sampleScope ||= await requestJSON("/api/samples/module-prices/scope");
@@ -171,7 +197,7 @@ async function priceScope() {
 async function matchesSample(row) {
   const preset = await priceScope();
   const spec = row.spec;
-  if (!spec || spec.comparison_id || row.question !== preset.question ||
+  if (!spec || spec.comparison_id || spec.parent_report_id || spec.knowledge_version_ids?.length || row.question !== preset.question ||
       ["scope","style","target","workflow"].some(key=>spec[key] !== preset[key]) ||
       ["outline","source_groups","reference_ids"].some(key=>
         JSON.stringify(spec[key] || []) !== JSON.stringify(preset[key]))) return false;
@@ -184,7 +210,7 @@ async function matchesSample(row) {
 }
 $("model-info").onclick = () => {
   const model = state.settings.model;
-  dialog("模型连接", element("p", model ? "服务端已配置 " + model + "。可以先讨论范围，也可以直接联网写报告。" :
+  dialog("模型连接", element("p", model ? "服务端已配置 " + model + "。讨论并确认研究范围后即可开始写作。" :
     "服务端尚未配置模型。请在 code/.env 设置 MODEL_ENDPOINT、MODEL_NAME 和 MODEL_API_KEY 后重启服务。"),
     element("p", "离线样例使用两份固定资料。"));
 };
@@ -198,25 +224,28 @@ function controls() {
   $("attached-comparison").hidden = !attached;
   if (attached) $("attached-link").href = "#" + state.comparisonId;
   $("run-example").disabled = !state.settings || state.busy;
+  if (!state.busy) $("run-example").textContent="生成固定资料简报";
   $("use-price").disabled = !model || state.busy;
-  $("composer").hidden = !model || Boolean(row && !readyToAsk && !planning);
-  $("custom-heading").hidden = Boolean(row);
+  $("composer").hidden = Boolean(row && !readyToAsk && !planning);
   $("offline-info").hidden = model || !state.settings || Boolean(row && !planning);
-  $("input-area").hidden = Boolean(row && $("composer").hidden && $("offline-info").hidden);
-  $("suggestions").hidden = !model || Boolean(row);
-  $("workflow").hidden = Boolean(row);
-  $("focus-btn").hidden = Boolean(row && !planning);
-  $("focus-btn").disabled = !model || state.busy;
-  $("references-btn").hidden = Boolean(row && !planning);
+  $("input-area").hidden = $("composer").hidden && $("offline-info").hidden;
+  $("composer-options").hidden = Boolean(row && !planning);
+  $("focus-btn").disabled = !state.settings || state.busy;
   $("references-btn").disabled = !state.settings || state.busy;
-  const referenceCount = state.reference_ids.length;
-  $("references-btn").textContent = referenceCount ? "参考报告 · " + referenceCount : "参考报告";
-  $("send").textContent = planning ? "补充要求" : row ? "追问" : $("workflow").value === "direct" ? "提交写作" : "开始讨论";
+  $("knowledge-btn").disabled = !state.settings || state.busy;
+  $("references-btn").textContent = state.reference_ids.length ? "参考报告 · " + state.reference_ids.length : "参考报告";
+  $("knowledge-btn").textContent = state.knowledgeVersions.length ? "已选证据 · " + state.knowledgeVersions.length : "选择证据";
+  $("undo-price").hidden = !state.beforePreset || Boolean(row);
+  $("continuation-info").hidden = !state.parentReport || Boolean(row);
+  $("continuation-info").textContent = state.parentReport ? "沿用上次研究 · " + state.parentReport.title : "";
+  $("send").textContent = planning ? "补充要求" : row ? "追问" : "开始讨论";
   $("send").setAttribute("aria-label",$("send").textContent+"，发送问题");
   $("send").title = planning ? "补充要求" : row ? "发送追问" : "发送研究问题";
   $("prompt").placeholder = planning ? "补充你想看的地区、时间或问题…" : row ? "就这份报告继续提问…" : "输入研究问题，也可以指定年份、读者和篇幅…";
   $("send").disabled = state.busy || !model;
-  $("prompt").disabled = state.busy || !model;
+  $("prompt").disabled = state.busy;
+  const confirm = $("confirm-writing");
+  if (confirm) confirm.disabled = state.busy || !model;
 }
 async function historyList() {
   const rows = await api("");
@@ -227,13 +256,7 @@ async function historyList() {
     return item;
   });
   $("history").replaceChildren(...(items.length ? items : [element("p", "还没有研究记录")]));
-  const recent = rows.slice(0,3).map(r => {
-    const entry = element("a", undefined, "recent-entry");
-    entry.href = "#" + r.id;
-    entry.append(element("span", r.question), element("time", (r.created || "").slice(0,10)), element("span", "→"));
-    return entry;
-  });
-  $("recent-list").replaceChildren(...(recent.length ? recent : [element("p", "新建的研究会保存在这里。", "caption")]));
+
 }
 function fresh() {
   ++state.version;
@@ -244,12 +267,15 @@ function fresh() {
   state.source_groups = [];
   state.reference_ids = [];
   state.comparisonId = null;
-  state.beforePricePreset = null;
+  state.parentReport = null;
+  state.knowledgeVersions = [];
+  state.beforePreset = null;
+  $("composer-options").open = false;
   window.history.replaceState(null, "", location.pathname);
   focusLabel();
   nav(false);
   notice("");
-  $("breadcrumb").textContent = "工作台";
+  $("breadcrumb").textContent = "研究工作台";
   $("canvas").classList.remove("thread", "reading");
   $("conversation").hidden = true;
   $("prompt").value = "";
@@ -257,65 +283,9 @@ function fresh() {
   window.scrollTo(0,0);
   historyList().catch(e => notice(e.message));
 }
-$("new").onclick = fresh;
+$("new").onclick = () => {fresh(); $("prompt").focus();};
 $("detach").onclick = () => { state.comparisonId = null; controls(); $("prompt").focus(); };
 $("compare").onclick = () => openComparison();
-document.querySelectorAll("#suggestions button").forEach(b => b.onclick = () => {
-  const previous = state.beforePricePreset;
-  if (previous) {
-    const preset = state.sampleScope;
-    for (const [key,value] of Object.entries(previous)) {
-      if (key === "workflow") {
-        if ($("workflow").value === preset.workflow) $("workflow").value = value;
-      } else if (key === "comparisonId" || JSON.stringify(state[key]) === JSON.stringify(preset[key])) {
-        state[key] = value;
-      }
-    }
-    state.beforePricePreset = null;
-    focusLabel();
-    controls();
-  }
-  $("prompt").value = b.textContent.replace("↗", "").trim();
-  $("prompt").focus();
-});
-function exampleFacts(facts) {
-  const cards = [];
-  for (const [key, label, issuer] of [
-    ["pv-module-output","全国光伏组件产量","工信部 · 制造"],
-    ["pv-new-capacity","全国光伏发电新增装机","国家能源局 · 建设"]
-  ]) {
-    const fact = facts.find(item => item.id === key);
-    if (!fact) continue;
-    const line = element("div", undefined, "cover-stat");
-    const value = element("div", undefined, "cover-number");
-    value.append(element("b", fact.value), element("span", fact.unit));
-    line.append(element("small",issuer), value, element("span", label));
-    cards.push(line);
-  }
-  $("example-facts").replaceChildren(...cards);
-}
-async function loadPriceStrip() {
-  const params = new URLSearchParams({region:"China",start:"2023",end:"2025",metric:"标准晶硅组件年度典型价",publisher:"IEA PVPS"});
-  try {
-    const rows = await api("/observations?" + params);
-    const values = new Map(rows.map(row=>[row.year,row]));
-    const strip = $("price-strip");
-    if (![2023,2024,2025].every(year=>values.has(year))) {strip.hidden = true; return;}
-    const line = element("div",undefined,"price-values");
-    for (const year of [2023,2024,2025]) {
-      const row = values.get(year);
-      const original = link("",row.url);
-      original.setAttribute("aria-label",year + "年典型价 " + row.value + " " + row.unit + "，打开原表");
-      original.append(element("small",String(year)),element("b",row.value));
-      line.append(original);
-    }
-    strip.replaceChildren(element("small","年度典型价 · 人民币元/W"),line);
-    strip.hidden = false;
-  } catch {
-    // A catalog read failure leaves the research form and archive links usable.
-    $("price-strip").hidden = true;
-  }
-}
 function showFixtureSource(source, metricLine) {
   const section = element("div", undefined, "source-sheet");
   section.append(element("p", source.title, "source-title"), element("p", source.publisher, "caption"));
@@ -344,11 +314,6 @@ function citedEvidence(row) {
   const ids = new Set([...body.matchAll(/\[(E\d+)\]/g)].map(match => match[1]));
   return (row.evidence || []).filter(source => ids.has(source.ref));
 }
-function pricedSampleLink(label) {
-  const a = element("a", label);
-  a.href = "#sample-price";
-  return a;
-}
 function scopeSheet(row) {
   const sheet = element("section",undefined,"scope-sheet");
   const heading = element("div",undefined,"section-head");
@@ -360,14 +325,27 @@ function scopeSheet(row) {
     ["提纲",state.outline.join(" / ") || "根据已确认的范围拟定"],
     ["篇幅", "约 " + state.target + " 字"]
   ]) facts.append(element("dt",name),element("dd",value));
-  const write = button("确认范围，开始写作",()=>action("/write",{}),"action");
+  const spec = row.spec;
+  if (spec.scope_change?.before !== spec.scope_change?.after && spec.scope_change?.before) {
+    facts.append(element("dt","上一次约定"),element("dd",spec.scope_change.before,"superseded-scope"));
+    if (state.scope !== spec.scope_change.after) facts.append(element("dt","本次修订"),element("dd",spec.scope_change.after));
+  }
+  facts.append(element("dt","还缺什么"),element("dd",spec.scope_gaps?.join("；") || "目前没有记录的资料缺口。"));
+  const write = button("确认范围，开始写作",()=>action("/write",{scope_revision:spec.scope_revision}),"action");
+  write.id = "confirm-writing";
   write.disabled = !state.settings.model;
+  const pinned=spec.knowledge_records || [];
+  if (pinned.length) {
+    const names=pinned.map(k=>k.year+" 年"+k.metric+" "+k.value+" "+k.unit);
+    facts.append(element("dt","已选证据"),element("dd",names.join("；")));
+  }
   const actions = element("div",undefined,"actions");
-  const sample = pricedSampleLink("查看组件价格样张 ↗");
-  matchesSample(row).then(same => {
-    if (same) sample.textContent = "打开同范围已生成报告 ↗";
-  }).catch(()=>{});
-  actions.append(write,sample);
+  actions.append(write, button("查看可复用证据" + (state.knowledgeVersions.length ? "（已选 " + state.knowledgeVersions.length + " 条）" : ""),()=>openKnowledge(),"link"));
+  if (row.question===state.sampleScope?.question || row.question.includes("中国光伏组件变便宜了吗")) {
+    const sample=element("a","查看组件价格样张");
+    sample.href="#sample-price"; actions.append(sample);
+    matchesSample(row).then(same=>{if(same) sample.textContent="打开同范围已生成报告";}).catch(()=>{});
+  }
   sheet.append(heading,facts,actions);
   return sheet;
 }
@@ -563,6 +541,7 @@ function operationsView(operations) {
 function render(row) {
   state.row = row;
   state.reference_ids = [...(row.spec?.reference_ids || [])];
+  state.knowledgeVersions = [...(row.spec?.knowledge_version_ids || [])];
   state.comparisonId = null;
   $("canvas").classList.add("thread");
   $("canvas").classList.toggle("reading",row.status === "ready" && Boolean(row.spec));
@@ -585,6 +564,11 @@ function render(row) {
     const title = row.spec && row.status === "ready" ? row.markdown.match(/^# (.+)$/m)?.[1] : null;
     article.append(element("h1", title || row.question, "study-title"),element("div",
       row.mode === "live" ? (row.archived ? "已生成的归档报告 · " : "研究模型 · ") + row.model : "光伏研究室 / 固定资料示例", "byline"));
+  }
+  if (row.spec?.parent_report_id) {
+    const prior=element("a","打开上次使用的报告");
+    prior.href="#"+row.spec.parent_report_id;
+    article.append(prior);
   }
   if (row.spec?.comparison_id) article.append(comparisonLink(row.spec.comparison_id, "查看本次研究所用的对比报告"));
   if (row.spec?.turns?.length) {
@@ -625,7 +609,6 @@ function render(row) {
     if (row.operations?.length) article.append(operationsView(row.operations));
     if (row.spec && state.settings?.model) article.append(button("调整范围后重写",() => {
       fresh();
-      $("workflow").value = "discuss";
       $("prompt").value = row.question;
       state.scope = row.spec.scope;
       state.target = row.spec.target;
@@ -691,6 +674,11 @@ function render(row) {
       const download = element("a", "下载已核对的 PDF", "action");
       download.href = exportBase(row) + "/pdf";
       actions.append(download);
+      if (row.archived || (row.kind !== "comparison" && row.spec)) {
+        const again = button("接着研究",()=>continueResearch(row),"secondary-action");
+        again.id = "continue-research";
+        actions.append(again);
+      }
     } else if (!row.archived) actions.append(button("核对并导出 PDF", () => dialog("已核对这份草稿？",
       element("p", "请检查报告中的指标、单位及出处。确认后将保存本次核对件。"),
       button("确认并生成 PDF", () => { $("dialog").close(); action("/approve", {confirm: true}); }, "action")), "action"));
@@ -762,7 +750,20 @@ async function action(suffix, body) {
     watch(row, version);
     await historyList();
     if (suffix === "/ask") $("input-area").scrollIntoView({block:"end"});
-  } catch (err) { if (version === state.version) notice(err.message); }
+  } catch (err) {
+    if (version === state.version) {
+      notice(err.message);
+      if (err.code === "scope_revision_conflict") {
+        const refresh = button("重新读取任务书", async () => {
+          try {
+            const latest = await api("/"+key);
+            if(version===state.version) {render(latest);notice("");}
+          } catch(e) {notice(e.message);}
+        },"link");
+        $("notice").append(" ",refresh);
+      }
+    }
+  }
   finally {
     if (body.mode === "fixture") {
       const arrow = element("span","→");
@@ -776,10 +777,13 @@ $("composer").onsubmit = e => {
   e.preventDefault();
   const question = $("prompt").value.trim();
   if (!question) { notice("请写下研究问题。"); return; }
-  if (state.row?.status === "planning") action("/plan",{question,target:null});
+  if (!state.settings?.model) {notice("请先连接写作模型，或打开下方的离线样稿。"); return;}
+  if (state.row?.status === "planning") action("/plan",{question,target:null,scope_revision:state.row.spec.scope_revision});
   else if (state.row) action("/ask", {question});
-  else action("",{question, workflow:$("workflow").value, scope:state.scope, target:state.target,
+  else action("",{question, workflow:"discuss", scope:state.scope, target:state.target,
     style:state.style,outline:state.outline,source_groups:state.source_groups,reference_ids:state.reference_ids,
+    knowledge_version_ids:[...state.knowledgeVersions],
+    ...(state.parentReport ? {parent_report_id:state.parentReport.id} : {}),
     ...(state.comparisonId ? {comparison_id:state.comparisonId} : {})});
 };
 $("prompt").onkeydown = e => {
@@ -790,13 +794,15 @@ $("prompt").onkeydown = e => {
 async function init() {
   state.settings = await api("/settings");
   const model = state.settings.model;
+  const facts=state.settings.fixture_facts || [];
+  for(const key of ["pv-module-output","pv-new-capacity"]) {
+    const fact=facts.find(x=>x.id===key);
+    if(fact) $("fixture-facts").append(element("span",fact.metric+" "+fact.value+" "+fact.unit));
+  }
   $("model-label").textContent = model || "离线示例可用";
   $("model-info").classList.toggle("live", Boolean(model));
   $("compare").disabled = false;
-  exampleFacts(state.settings.fixture_facts || []);
-  loadPriceStrip();
-  $("workflow").value = "discuss";
-  $("workflow").onchange = controls;
+
   const originalKey = location.hash.slice(1);
   fresh();
   if (originalKey === "sample-price" || /^[a-f0-9]{32}$/.test(originalKey)) await select(originalKey);

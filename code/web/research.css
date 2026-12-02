@@ -497,3 +497,98 @@ textarea.draft-editor {
   .reading #conversation > .actions > :not(.action) { display:inline-flex; min-height:36px; align-items:center; }
 }
 body:has(#canvas.thread) .new { background:transparent; border-color:transparent; }
+
+/* The entry screen is a conversation. Research controls appear beside the task they affect. */
+:root {
+  --page:#fff; --ink:#20252c; --muted:#596372; --rule:#dde2e8;
+  --mist:#f2f5f9; --accent:#245bc4;
+  font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+#rail {padding:24px 14px 14px; background:#f7f8fa; border-color:#e7eaee;}
+.brand {color:var(--ink); font-weight:650; letter-spacing:.01em; gap:9px; padding-bottom:30px;}
+.solar-mark {display:inline-block; width:21px; height:21px; transform:skew(-12deg); border-radius:5px;
+  background:linear-gradient(to bottom,transparent 46%,white 46% 54%,transparent 54%),linear-gradient(to right,var(--accent) 45%,white 45% 54%,var(--accent) 54%);}
+.new,.plain,#history button {border-radius:10px;}
+.new,body:has(#canvas.thread) .new {background:#e8eef9; color:#204b9d; border:0; margin-bottom:10px;}
+.plain {color:var(--ink); font-weight:500;}
+.plain:hover,#history button:hover,#history button.current {background:#e9edf2; text-decoration:none;}
+#history {min-height:48px; flex:1;}
+.rail-foot {padding-top:12px; border-top:1px solid var(--rule); font-size:14px;}
+#tools-menu {border:none; padding:4px 0;}
+#tools-menu summary {padding:6px 8px;}
+#tools-menu :is(button,a) {display:block; padding:7px 10px; font:inherit; color:var(--muted); text-align:left; text-decoration:none; background:transparent;}
+#tools-menu :is(button,a):hover {color:var(--accent); text-decoration:underline;}
+.connection {min-height:37px; margin-inline:8px; padding:4px 0;}
+.connection i {border-radius:50%;}
+main > header {border:0; min-height:54px; padding-inline:clamp(18px,3vw,45px);}
+.location b {font-size:13px; color:var(--muted); font-weight:500;}
+#canvas:not(.thread) {max-width:850px; padding-top:clamp(50px,18vh,190px);}
+.home-title {display:flex; align-items:center; justify-content:center; gap:17px; border:0; padding:0; margin:0 0 29px;}
+.home-title .solar-mark {width:30px; height:30px; border-radius:7px;}
+.home-title h1 {font-family:inherit; font-size:clamp(23px,3vw,36px); font-weight:620; color:var(--ink); letter-spacing:-.035em;}
+.workspace-grid {display:block;}
+.home-sample {margin-top:20px; text-align:center;}
+.home-sample a {display:inline-flex; gap:9px; color:var(--muted); padding:7px; text-decoration:none; font-size:14px;}
+.home-sample a:hover {color:var(--accent); text-decoration:underline;}
+.thread .home-sample {display:none;}
+#composer {padding:16px 18px; border:1px solid #cfd6e0; border-radius:22px; box-shadow:0 3px 14px rgba(60,74,95,.055);}
+#composer:focus-within {border-color:#9aaecd;}
+#prompt {font-size:16px; min-height:66px; outline-offset:3px; border-radius:6px;}
+.tools {gap:8px; align-items:center;}
+#composer-options {position:relative; padding:0; border:0;}
+#composer-options > summary,.secondary-action {border-radius:18px; background:var(--mist); color:var(--ink); padding:7px 12px; font-size:13px; font-weight:550;}
+#composer-options > div {position:absolute; z-index:2; top:calc(100% + 6px); width:155px; background:white; border:1px solid var(--rule); padding:5px; border-radius:12px; box-shadow:0 6px 16px #22324614;}
+#composer-options button {display:block; width:100%; padding:8px; text-align:left; border-radius:8px; font-size:14px;}
+#composer-options button:hover {background:var(--mist);}
+.send,.action {border-radius:18px; padding:8px 15px;}
+#offline-info {background:none; border:0; color:var(--muted); padding:9px 3px 0;}
+#continuation-info {font-size:13px; color:var(--accent); margin-bottom:8px; overflow-wrap:anywhere;}
+dialog {border:1px solid var(--rule); border-radius:20px; padding:20px; max-height:86dvh;}
+dialog::backdrop {background:#20232952;}
+.dialog-head {border-bottom:1px solid var(--rule);}
+.icon {border-radius:8px;}
+.study-title,.comparison-report h1 {font-family:inherit; font-weight:650; color:var(--ink);}
+#canvas.thread:not(.reading) {max-width:950px;}
+.planning-layout {display:flex; flex-direction:column; gap:20px;}
+.planning-layout > .details {width:100%; max-height:none; padding:4px; border:none; overflow:visible;}
+.planning-layout .answer {padding:10px 4px 0; line-height:1.8;}
+.planning-layout .user {margin:14px 0 0 auto; padding:8px 13px; background:#f0f4fa; border-radius:15px; width:fit-content; max-width:90%; color:var(--ink);}
+.scope-sheet {border:1px solid var(--rule); border-radius:15px; background:#fafbfc;}
+.scope-sheet dl {overflow-wrap:anywhere;}
+.scope-sheet dt,.scope-sheet dd {border-color:#e5e8ec;}
+.superseded-scope {color:var(--muted);}
+.scope-warning {color:var(--amber);}
+.reader {border-top:1px solid var(--rule);}
+#notice:not(:empty) {border:1px solid var(--rule); border-radius:12px; background:white; color:var(--ink);}
+#dialog:has(.knowledge-panel) {width:min(680px,94vw);}
+.knowledge-panel {min-width:0;}
+.knowledge-search {display:flex; gap:8px; align-items:center;}
+.knowledge-search input {flex:1; min-width:0; font:inherit; padding:8px 12px; border:1px solid var(--rule); border-radius:12px;}
+.knowledge-results {max-height:49dvh; overflow:auto;}
+.knowledge-item {padding:12px 0; border-bottom:1px solid var(--rule);}
+.knowledge-item h3 {font-size:15px; color:var(--ink); margin-bottom:6px;}
+.knowledge-option {display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:4px 0; cursor:pointer;}
+.knowledge-option input {accent-color:var(--accent); width:18px; height:18px;}
+.knowledge-value small,.knowledge-version {color:var(--muted); font-size:12px;}
+.knowledge-value small {margin-left:9px;}
+.knowledge-version {margin-left:auto;}
+.knowledge-detail {border:none; padding:4px 0; font-size:13px; overflow-wrap:anywhere;}
+.knowledge-detail summary {color:var(--accent);}
+.knowledge-detail a {display:inline-block; margin-right:12px;}
+.knowledge-controls {margin-top:9px;}
+@media (min-width:761px) {body {grid-template-columns:212px minmax(0,1fr);}}
+@media (max-width:760px) {
+  #canvas:not(.thread) {padding:clamp(55px,14vh,125px) 17px 25px;}
+  .home-title {gap:12px; margin-bottom:22px;}
+  .home-title .solar-mark {width:23px; height:23px; border-radius:5px;}
+  .home-sample {margin-top:14px;}
+  #composer {padding:12px 13px; border-radius:19px;}
+  .tools > .send,.tools summary,.secondary-action {min-height:42px;}
+  .scope-sheet {padding:13px;}
+  .knowledge-version {margin-left:0;}
+  .connection,#tools-menu :is(button,a) {min-height:44px;}
+}
+
+#fixture-facts span {display:block; margin:0 8px 3px; color:var(--muted); font-size:12px;}
+#tools-menu a {min-height:44px;}
+#undo-price {margin-bottom:8px;}
