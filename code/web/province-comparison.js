@@ -135,7 +135,6 @@ function comparisonReport(row) {
     actions.append(button("继续研究这组数据", () => {
       fresh();
       state.comparisonId = row.id;
-      $("workflow").value = "discuss";
       $("prompt").value = "请分析" + plan.period_label + "，" + plan.regions.join("、") + "的" + plan.metric_label +
         "有何变化？请引用两期原表，并说明哪些差异还需要其他资料解释。";
       controls();

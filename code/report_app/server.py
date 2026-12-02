@@ -9,6 +9,7 @@ import re
 import sqlite3
 from urllib.parse import parse_qs, urlsplit
 
+from . import knowledge
 from .errors import AppError
 from .research import Research
 from .reference_catalog import catalog
@@ -82,8 +83,13 @@ def make_server(service, host="127.0.0.1", port=8000):
                 if method == "POST" and origin and origin != expected:
                     raise AppError("请求来源与本地服务不一致", 403, "origin_mismatch")
                 path = urlsplit(self.path).path
-                task = re.fullmatch(r"/api/research/([a-f0-9]{32})(?:/(approve|pdf|ask|retry|plan|write|edit|scope|markdown|evidence\.json|review(?:\.json)?))?", path)
+                task = re.fullmatch(r"/api/research/([a-f0-9]{32})(?:/(approve|pdf|ask|retry|plan|write|edit|scope|knowledge|markdown|evidence\.json|review(?:\.json)?))?", path)
                 if method == "GET":
+                    if path == "/api/knowledge":
+                        params = parse_qs(urlsplit(self.path).query)
+                        return self.respond(200, knowledge.list_units(research, params.get("q",[""])[0],
+                                                                      params.get("report_id",[""])[0],
+                                                                      params.get("task_id",[""])[0]))
                     if path == PRICE_SAMPLE + "/scope":
                         preset = WEB.parent / "examples/module-price-scope.json"
                         return self.respond(200, json.loads(preset.read_bytes()))
@@ -168,6 +174,7 @@ def make_server(service, host="127.0.0.1", port=8000):
                         return self.respond(200, {"status": "ok", "stage": "research", "harness": True})
                     static = {"/": ("research.html", "text/html"), "/research.js": ("research.js", "text/javascript"),
                               "/research-library.js": ("research-library.js", "text/javascript"),
+                              "/knowledge-workspace.js": ("knowledge-workspace.js", "text/javascript"),
                               "/province-comparison.js": ("province-comparison.js", "text/javascript"),
                               "/report-review.js": ("report-review.js", "text/javascript"),
                               "/research.css": ("research.css", "text/css")}
@@ -175,7 +182,7 @@ def make_server(service, host="127.0.0.1", port=8000):
                         name, kind = static[path]
                         return self.respond(200, (WEB / name).read_bytes(), kind + "; charset=utf-8")
                     raise AppError("页面或接口不存在", 404, "not_found")
-                if path not in {"/api/research", "/api/comparisons"} and not (task and task[2] in ("approve", "ask", "retry", "plan", "write", "edit", "scope")):
+                if path not in {"/api/research", "/api/comparisons"} and not (task and task[2] in ("approve", "ask", "retry", "plan", "write", "edit", "scope", "knowledge")):
                     raise AppError("接口不存在", 404, "not_found")
                 if self.headers.get_content_type() != "application/json":
                     raise AppError("请求须为application/json", 415)
@@ -196,6 +203,8 @@ def make_server(service, host="127.0.0.1", port=8000):
                     return self.respond(200, research.create_comparison(data))
                 if path == "/api/research":
                     return self.respond(202, research.start(data))
+                if task[2] == "knowledge":
+                    return self.respond(200, research.select_knowledge(task[1], data))
                 if task[2] == "scope":
                     return self.respond(200, research.revise_scope(task[1], data))
                 if task[2] == "edit":
@@ -203,7 +212,7 @@ def make_server(service, host="127.0.0.1", port=8000):
                 if task[2] == "plan":
                     return self.respond(200, research.plan_turn(task[1], data))
                 if task[2] == "write":
-                    return self.respond(202, research.begin(task[1]))
+                    return self.respond(202, research.begin(task[1], data))
                 if task[2] == "approve":
                     if data.get("confirm") is not True:
                         raise AppError("请先确认已核对草稿")

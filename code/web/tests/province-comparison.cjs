@@ -31,6 +31,7 @@ async function runPage(browser, width, height) {
   try {
     await page.goto("/");
     if (width <= 560) await page.getByRole("button",{name:"打开研究菜单"}).click();
+    await page.locator("#tools-menu summary").click();
     await page.getByRole("button", {name:"分省数据对比"}).click();
     const submit = page.getByRole("button", {name:"生成对比报告"});
     await submit.waitFor();
@@ -127,16 +128,13 @@ async function composerContract(browser, key) {
     }
     const question = "请解释三省该指标的不同变化。";
     await page.locator("#prompt").fill(question);
-    for (const workflow of ["direct","discuss"]) {
-      await page.locator("#workflow").selectOption(workflow);
-      const sent = page.waitForResponse(r=>r.url().endsWith("/api/research")&&r.request().method()==="POST");
-      await page.getByRole("button",{name:"发送问题"}).click();
-      await sent;
-      const body = bodies.at(-1);
-      assert.equal(body.workflow, workflow);
-      assert.equal(body.comparison_id, key);
-      assert.equal(body.question, question);
-    }
+    const sent = page.waitForResponse(r=>r.url().endsWith("/api/research")&&r.request().method()==="POST");
+    await page.locator("#send").click();
+    await sent;
+    const body = bodies.at(-1);
+    assert.equal(body.workflow,"discuss");
+    assert.equal(body.comparison_id,key);
+    assert.equal(body.question,question);
     await page.getByRole("button",{name:"移除",exact:true}).click();
     assert.equal(await page.locator("#attached-comparison").isHidden(),true);
     await page.locator('#history button[data-key="' + key + '"]').click();
@@ -198,7 +196,7 @@ async function citationNavigation(browser, key, savedId) {
     const mobile = await runPage(browser,390,844);
     await composerContract(browser, desktop.key);
     const citation = await citationNavigation(browser, desktop.key, process.env.COMPARISON_RESEARCH_ID);
-    console.log(JSON.stringify({desktop,mobile,composer:["direct","discuss","remove","reset"],
+    console.log(JSON.stringify({desktop,mobile,composer:["discuss","remove","reset"],
       citation},null,2));
   } finally {
     await browser.close();

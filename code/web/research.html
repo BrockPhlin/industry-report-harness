@@ -3,87 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1e3a5f">
+  <meta name="theme-color" content="#ffffff">
   <title>光伏研究室 · 产业研究工作台</title>
   <link rel="stylesheet" href="/research.css">
   <script src="/report-review.js" defer></script>
   <script src="/province-comparison.js" defer></script>
   <script src="/research-library.js" defer></script>
+  <script src="/knowledge-workspace.js" defer></script>
   <script src="/research.js" defer></script>
 </head>
 <body>
-  <aside id="rail">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"><b></b><b></b><b></b></span>光伏研究室
-      <button id="close-nav" class="mobile icon" aria-label="关闭历史研究">×</button>
+  <aside id="rail" aria-label="工作台导航">
+    <div class="brand"><span class="solar-mark" aria-hidden="true"></span>光伏研究室
+      <button id="close-nav" class="mobile icon" aria-label="关闭研究菜单">×</button>
     </div>
-    <button id="new" class="new">＋ 新建研究</button>
-    <button id="sources" class="plain" aria-haspopup="dialog">资料库 <span aria-hidden="true">↗</span></button>
+    <button id="new" class="new"><span aria-hidden="true">＋</span> 新建研究</button>
+    <button id="sources" class="plain" aria-haspopup="dialog">资料库</button>
+    <button id="knowledge-library" class="plain" aria-haspopup="dialog">证据库</button>
     <h2 class="navtitle">研究记录</h2>
     <nav id="history" aria-label="历史研究"></nav>
-    <div class="rail-foot"><div id="mobile-tools"></div></div>
+    <div class="rail-foot">
+      <details id="tools-menu">
+        <summary>研究工具</summary>
+        <button id="compare" type="button" disabled>分省数据对比</button>
+        <button id="use-price" type="button" disabled>使用组件价格任务书</button>
+        <button id="run-example" type="button" disabled>生成固定资料简报</button>
+        <div id="fixture-facts"></div>
+        <a href="/samples/2024-full.pdf" target="_blank" rel="noopener">查看完整资料样张 ↗</a>
+        <a href="/samples/2024-missing.pdf" target="_blank" rel="noopener">查看缺源样张 ↗</a>
+      </details>
+      <button id="model-info" class="connection" aria-haspopup="dialog"><i aria-hidden="true"></i><span id="model-label">读取模型配置…</span></button>
+    </div>
   </aside>
   <button id="shade" aria-label="关闭侧栏" hidden></button>
   <main>
-    <header>
-      <div class="location">
-        <button id="menu" class="mobile icon" aria-label="打开研究菜单" aria-controls="rail" aria-expanded="false">☰</button>
-        <span>光伏研究室</span><i>/</i><b id="breadcrumb">工作台</b>
-      </div>
-      <div class="header-tools">
-        <button id="compare" class="compare-entry" type="button" aria-haspopup="dialog" disabled>分省数据对比</button>
-        <button id="model-info" class="connection"><i></i><span id="model-label">读取模型配置…</span></button>
-      </div>
-    </header>
+    <header><div class="location">
+      <button id="menu" class="mobile icon" aria-label="打开研究菜单" aria-controls="rail" aria-expanded="false">☰</button>
+      <b id="breadcrumb">研究工作台</b>
+    </div></header>
     <div id="canvas">
       <article id="conversation" hidden></article>
-      <div class="home-title"><h1>光伏产业研究工作台</h1><p>提出研究问题，查证公开资料，撰写有出处的报告。</p></div>
+      <div class="home-title"><span class="solar-mark" aria-hidden="true"></span><h1>想研究光伏的哪个问题？</h1></div>
       <div class="workspace-grid">
-        <section id="input-area">
-          <div id="custom-heading" class="section-head"><h2>发起研究</h2><button id="open-library" class="link">浏览资料库 ↗</button></div>
-          <p id="offline-info" hidden>本机当前未连接写作模型。可阅读已有报告，也可用固定资料生成简报。 <button id="setup-model" class="link">查看配置</button></p>
+        <section id="input-area" aria-label="研究对话">
           <form id="composer">
-            <div id="attached-comparison" hidden>
-              <a id="attached-link">已附上这份对比报告</a>
-              <button type="button" id="detach" class="link">移除</button>
-            </div>
+            <div id="attached-comparison" hidden><a id="attached-link">已附上这份对比报告</a>
+              <button type="button" id="detach" class="link">移除</button></div>
+            <div id="continuation-info" hidden></div>
+            <button id="undo-price" class="link" type="button" hidden>撤回组件价格任务书</button>
             <label class="sr" for="prompt">研究问题</label>
-            <textarea id="prompt" rows="3" maxlength="2400" placeholder="你想了解光伏产业的哪个问题？" required></textarea>
+            <textarea id="prompt" rows="2" maxlength="2400" placeholder="输入研究问题…" required></textarea>
             <div class="tools">
-              <select id="workflow" aria-label="写作方式">
-                <option value="discuss">先聊一聊</option>
-                <option value="direct">直接写报告</option>
-              </select>
-              <button type="button" id="focus-btn" class="pill" aria-haspopup="dialog">范围与篇幅</button>
-              <button type="button" id="references-btn" class="pill" aria-haspopup="dialog">参考报告</button>
-              <button id="send" class="send" aria-label="发送问题">开始讨论</button>
+              <details id="composer-options">
+                <summary>研究选项</summary>
+                <div><button type="button" id="focus-btn" aria-haspopup="dialog">范围与篇幅</button>
+                <button type="button" id="references-btn" aria-haspopup="dialog">参考报告</button>
+                <button type="button" id="knowledge-btn" aria-haspopup="dialog">选择证据</button></div>
+              </details>
+              <button id="send" class="send" type="submit">开始讨论</button>
             </div>
           </form>
-          <div id="suggestions"><button>比较近五年中德太阳能发电的变化 ↗</button></div>
-        </section>
-        <section class="sample-panel" aria-labelledby="price-heading">
-          <span class="sample-label">研究案例 · 组件价格</span>
-          <h2 id="price-heading">这几年，中国光伏组件变便宜了吗？</h2>
-          <p>查 IEA PVPS 中国年度调查，对照 2023—2025 年标准晶硅组件的典型价和价格区间。</p>
-          <div id="price-strip" hidden></div>
-          <div class="sample-actions"><button id="use-price" type="button" disabled>填入问题与范围 →</button>
-            <a href="#sample-price">打开已生成报告 ↗</a></div>
+          <p id="offline-info" hidden>尚未连接写作模型。<button id="setup-model" class="link">查看连接设置</button></p>
         </section>
       </div>
-      <section id="welcome">
-        <section class="recent" aria-labelledby="recent-title"><div class="section-head"><h2 id="recent-title">最近研究</h2></div><div id="recent-list"></div></section>
-        <div class="resources">
-          <section class="fixture-panel"><div class="section-head"><h2>2024 年中国光伏产业简报</h2></div>
-            <div id="example-facts" class="example-facts" aria-label="两项不同统计口径的指标"></div>
-            <div class="example-start"><button id="run-example" type="button" disabled>生成示例简报 →</button><small>固定资料 · 无需模型</small></div></section>
-          <section class="archive-samples" aria-labelledby="sample-heading">
-            <div class="section-head"><h2 id="sample-heading">真实 GLM 样张</h2></div>
-            <p>同一道装机问题，两份报告对照阅读。</p>
-            <a href="/samples/2024-full.pdf" target="_blank" rel="noopener">资料齐全的 PDF <span aria-hidden="true">↗</span></a>
-            <a href="/samples/2024-missing.pdf" target="_blank" rel="noopener">缺装机资料的 PDF <span aria-hidden="true">↗</span></a>
-          </section>
-        </div>
-      </section>
+      <div class="home-sample"><a href="#sample-price">阅读一份组件价格研究样稿 <span aria-hidden="true">→</span></a></div>
       <p id="notice" role="status" aria-live="polite"></p>
     </div>
   </main>

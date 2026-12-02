@@ -24,27 +24,28 @@ async function verify(browser, name, width, height) {
   }
   try {
     await page.goto("/");
-    const run = page.getByRole("button",{name:"生成示例简报"});
-    await run.waitFor();
-    await page.locator(".cover-number").first().waitFor();
-    assert.deepEqual(await page.locator(".cover-number b").allTextContents(),["588","2.78"]);
-    const samples = page.getByRole("region", {name:"真实 GLM 样张"});
+    const menu=page.getByRole("button",{name:"打开研究菜单"});
+    if(width<=760) await menu.click();
+    await page.locator("#tools-menu summary").click();
+    const run=page.locator("#run-example");
+    await page.locator("#fixture-facts span").first().waitFor();
+    const factValues=await page.locator("#fixture-facts").innerText();
+    assert.match(factValues,/588 GW/); assert.match(factValues,/2.78 亿千瓦/);
     for (const loc of ["/samples/2024-full.pdf","/samples/2024-missing.pdf"]) {
-      const sampleLink = samples.locator('a[href="' + loc + '"]');
+      const sampleLink = page.locator('#tools-menu a[href="' + loc + '"]');
       assert.ok((await sampleLink.boundingBox()).height >= 44);
       const sample = await context.request.get(loc);
       assert.equal((await sample.body()).subarray(0,5).toString(),"%PDF-");
     }
-    const menu = page.getByRole("button",{name:"打开研究菜单"});
-    if (width <= 560) await menu.click();
     await page.getByRole("button",{name:"离线示例可用"}).click();
     await page.getByRole("dialog",{name:"模型连接"}).waitFor();
-    await page.getByRole("button",{name:"关闭",exact:true}).click();
-    if (width <= 560) await page.getByRole("button",{name:"关闭历史研究"}).click();
+    await page.locator("#dismiss").click();
+    if (width <= 760) await page.locator("#close-nav").click();
     assert.ok(await page.locator("#offline-info").isVisible());
-    assert.ok(await page.locator("#composer").isHidden());
+    assert.ok(await page.locator("#send").isDisabled());
     await noOverflow();
     await screenshot("home");
+    if(width<=760) await menu.click();
     const created = page.waitForRequest(req=>req.method()==="POST"&&new URL(req.url()).pathname==="/api/research");
     await run.click();
     const payload = (await created).postDataJSON();
@@ -100,7 +101,7 @@ async function archive(browser, width) {
   page.on("pageerror", err=>errors.push(err.message));
   try {
     await page.goto("/");
-    await page.locator('.sample-actions a[href="#sample-price"]').click();
+    await page.locator('.home-sample a[href="#sample-price"]').click();
     const reader = page.locator(".reader");
     await reader.waitFor();
     await page.reload();
@@ -147,7 +148,7 @@ async function failureStates(browser) {
     await page.route("**/api/research/settings", route=>route.abort(), {times:1});
     await page.goto("/");
     await page.getByRole("button",{name:"重新连接"}).click();
-    await page.locator(".cover-number").first().waitFor();
+    await page.locator("#offline-info").waitFor();
     const key = "00000000000000000000000000000002";
     const task = {id:key,status:"failed",mode:"live",question:"中断的研究",error:"上次运行中断，可从已完成的章节继续。"};
     await page.route("**/api/research/" + key, route=>route.fulfill({json:task}));
@@ -157,7 +158,8 @@ async function failureStates(browser) {
     await page.getByRole("button",{name:"新建研究"}).click();
     await page.route("**/api/research",route=>route.request().method()==="POST"
       ? route.fulfill({status:503,json:{error:{message:"测试服务暂不可用"}}}) : route.continue());
-    const run = page.getByRole("button",{name:"生成示例简报"});
+    await page.locator("#tools-menu summary").click();
+    const run=page.locator("#run-example");
     await run.click();
     await page.getByText("测试服务暂不可用").waitFor();
     assert.equal(await run.isEnabled(),true);
@@ -176,11 +178,14 @@ async function pricePreset(browser) {
       route.fulfill({status:409,json:{error:{message:"已记录测试请求"}}}) : route.continue());
     await page.goto("/");
     async function choosePrice() {
+      if (!await page.locator("#tools-menu").evaluate(e=>e.open)) await page.locator("#tools-menu summary").click();
       await page.locator("#use-price").click();
-      await page.getByRole("button",{name:"约 800 字"}).waitFor();
+      await page.locator("#undo-price").waitFor();
+      assert.equal(await page.locator("#focus-btn").textContent(),"约 800 字");
     }
     async function submitSuggestion() {
-      await page.locator("#suggestions button").click();
+      await page.locator("#undo-price").click();
+      await page.locator("#prompt").fill("比较近五年中德太阳能发电的变化");
       const waiting = page.waitForRequest(req=>req.method()==="POST" && req.url().endsWith("/api/research"));
       await page.locator("#send").click();
       const data = (await waiting).postDataJSON();
@@ -193,11 +198,13 @@ async function pricePreset(browser) {
     assert.equal(data.scope,"");
     assert.deepEqual(data.outline,[]);
     assert.deepEqual(data.source_groups,[]);
+    await page.locator("#composer-options summary").click();
     await page.locator("#focus-btn").click();
     await page.getByLabel("读者、地区、年份及研究重点").fill("省级调度部门");
     await page.getByLabel("目标正文字数").fill("1350");
     await page.getByRole("button",{name:"保存",exact:true}).click();
     await choosePrice();
+    await page.locator("#composer-options summary").click();
     await page.locator("#focus-btn").click();
     await page.getByLabel("目标正文字数").fill("950");
     await page.getByRole("button",{name:"保存",exact:true}).click();
@@ -209,12 +216,38 @@ async function pricePreset(browser) {
   } finally { await page.close(); }
 }
 
+async function recommendationScope(browser) {
+  const page = await browser.newPage({baseURL:url.origin});
+  try {
+    const key = "00000000000000000000000000000003";
+    const initial = "中国2023年组件价格";
+    const updated = "中国2025年标准晶硅组件典型价";
+    await page.route("**/api/research/"+key, route=>route.fulfill({json:{id:key,question:initial,
+      status:"planning",spec:{scope:updated,scope_revision:2,source_groups:[],style:"research",target:800}}}));
+    async function openRecommendations(expected) {
+      await page.locator("#composer-options summary").click();
+      const request = page.waitForRequest(r=>new URL(r.url()).pathname==="/api/knowledge");
+      await page.locator("#knowledge-btn").click();
+      assert.equal(new URL((await request).url()).searchParams.get("q"),expected);
+      assert.equal(await page.getByLabel("证据范围").inputValue(),"question");
+      await page.locator("#dismiss").click();
+    }
+    await page.goto("/");
+    await page.locator("#prompt").fill(initial);
+    await openRecommendations(initial);
+    await page.goto("/#"+key);
+    await page.locator("#confirm-writing").waitFor();
+    await openRecommendations(updated);
+  } finally {await page.close();}
+}
+
 (async()=>{
   const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE || undefined});
   try {
     console.log(await verify(browser,"desktop",1440,960));
     console.log(await verify(browser,"mobile",390,844));
     await failureStates(browser);
+    await recommendationScope(browser);
     await pricePreset(browser);
     for (const width of [1440,390]) console.log(await archive(browser,width));
   } finally { await browser.close(); }

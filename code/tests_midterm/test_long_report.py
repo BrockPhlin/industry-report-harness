@@ -711,7 +711,7 @@ class WritingTests(unittest.TestCase):
         app = Research(service)
         self.addCleanup(app.pool.shutdown)
         with (
-            patch.object(report, "discuss", return_value="讨论地区和期限"),
+            patch.object(report, "discuss", return_value=dict(reply="讨论地区和期限", scope="比较中国与德国", open_questions=[], outline=[])),
             patch.object(app, "launch") as launch,
         ):
             task = app.start({"workflow": "discuss", "question": "比较中国与德国", "target": 1600})
@@ -724,7 +724,9 @@ class WritingTests(unittest.TestCase):
             self.assertEqual(task["spec"]["outline"], ["新增", "存量"])
             launch.assert_not_called()
             app.begin(task["id"])
-            launch.assert_called_once_with(task["id"])
+            launch.assert_called_once()
+            self.assertEqual(launch.call_args.args, (task["id"],))
+            launch.call_args.kwargs["lease"].close()
             with self.assertRaises(AppError):
                 app.begin(task["id"])
             with self.assertRaises(AppError):
