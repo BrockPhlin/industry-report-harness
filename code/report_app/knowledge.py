@@ -49,6 +49,10 @@ def _legacy_measurements(db, row):
     return values
 
 
+def observation_id(row, year, url):
+    return identity(urldefrag(url).url, row["publisher"], row["region"], row["metric"], year, row["unit"])
+
+
 def observations(row, db=None):
     """An archive can contain several years under one local E number."""
     url = row.get("data_url") or row.get("url")
@@ -64,14 +68,14 @@ def observations(row, db=None):
         if type(year) is not int or not finite:
             continue
         value = str(raw)
-        unit_id = identity(urldefrag(url).url, row["publisher"], row["region"], row["metric"], year, row["unit"])
+        unit_id = observation_id(row, year, url)
         version_id = identity(unit_id, row["digest"], value, row["locator"])
         yield dict(unit_id=unit_id, version_id=version_id, year=year, value=value,
                    **{k: row.get(k) for k in ("metric","unit","region","title","source","url","digest",
                                               "locator","publisher","fetched")}, data_url=url)
 
 
-def _valid_archived_row(row):
+def valid_archived_row(row):
     if not isinstance(row, dict) or not isinstance(row.get("ref"), str):
         return False
     text_fields = ("metric","region","unit","locator","digest","publisher","title","url","data_url","fetched")
@@ -87,6 +91,11 @@ def _valid_archived_row(row):
         ):
             return False
     return True
+
+
+def cited_refs(markdown):
+    article = re.split(r"^## 资料来源\s*$", markdown, maxsplit=1, flags=re.M)[0]
+    return set(re.findall(r"\[(E\d+)\]", article))
 
 
 def approved_archive(research, key):
@@ -113,13 +122,12 @@ def approved_archive(research, key):
         if not isinstance(bundle, dict) or not isinstance(bundle.get("evidence"), list):
             return None
         rows = bundle["evidence"]
-        if not all(_valid_archived_row(row) for row in rows):
+        if not all(valid_archived_row(row) for row in rows):
             return None
-        article = re.split(r"^## 资料来源\s*$", raw.decode("utf-8"), maxsplit=1, flags=re.M)[0]
+        markdown = raw.decode("utf-8")
     except (OSError, ValueError):
         return None
-    used = set(re.findall(r"\[(E\d+)\]", article))
-    return used, rows
+    return dict(id=key, markdown=markdown, evidence=rows, approved=True)
 
 
 def catalog(research, required_report=""):
@@ -134,8 +142,8 @@ def catalog(research, required_report=""):
                 if key == required_report:
                     raise AppError("原报告尚未确认或归档文件不完整，请检查核对稿和证据记录", 409, "report_not_approved")
                 continue
-            used, rows = archive
-            for row in rows:
+            used = cited_refs(archive["markdown"])
+            for row in archive["evidence"]:
                 if row["ref"] not in used:
                     continue
                 for item in observations(row, db):

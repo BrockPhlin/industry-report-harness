@@ -46,6 +46,7 @@ function dialog(title, ...children) {
   $("dialog").showModal();
 }
 $("dismiss").onclick = () => $("dialog").close();
+$("offline-brief").onclick = priceBriefDialog;
 $("dialog").onclick = e => { if (e.target === $("dialog")) $("dialog").close(); };
 function nav(show) {
   document.body.classList.toggle("nav-open", show);
@@ -563,9 +564,10 @@ function render(row) {
   } else {
     const title = row.spec && row.status === "ready" ? row.markdown.match(/^# (.+)$/m)?.[1] : null;
     article.append(element("h1", title || row.question, "study-title"),element("div",
-      row.mode === "live" ? (row.archived ? "已生成的归档报告 · " : "研究模型 · ") + row.model : "光伏研究室 / 固定资料示例", "byline"));
+      row.mode === "live" ? (row.archived ? "已生成的归档报告 · " : "研究模型 · ") + row.model :
+      "离线价格简报 · IEA PVPS 中国年度调查", "byline"));
   }
-  if (row.spec?.parent_report_id) {
+  if (row.spec?.parent_report_id && row.status !== "ready") {
     const prior=element("a","打开上次使用的报告");
     prior.href="#"+row.spec.parent_report_id;
     article.append(prior);
@@ -623,7 +625,8 @@ function render(row) {
   } else {
     if (row.spec) {
       const info = element("details",undefined,"details");
-      info.append(element("summary","取数记录 · 正文 "+row.length+" 字 / 目标 "+row.spec.target+" 字"));
+      const target = row.spec.target ? " / 目标 "+row.spec.target+" 字" : "";
+      info.append(element("summary","取数记录 · 正文 "+row.length+" 字"+target));
       for (const n of row.retrieval || []) info.append(element("p",n.source+" · "+n.result));
       article.append(info);
       if (row.operations?.length) article.append(operationsView(row.operations));
@@ -647,6 +650,13 @@ function render(row) {
       }
     }
     const actions = element("div", undefined, "actions");
+    if (row.archived) actions.append(button("制作离线价格简报", priceBriefDialog, "secondary-action"));
+    if (row.spec?.parent_report_id) {
+      const compare = button("与原稿对照", () => openReportRevision(row), "secondary-action");
+      compare.id = "compare-revision";
+      compare.setAttribute("aria-haspopup", "dialog");
+      actions.append(compare);
+    }
     if (brief) {
       const md = element("a","下载 Markdown");
       md.href = exportBase(row) + "/markdown";

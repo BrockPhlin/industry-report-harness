@@ -14,6 +14,7 @@ from .errors import AppError
 from .research import Research
 from .reference_catalog import catalog
 from .report_review import export_markdown, review_report
+from .report_revision import compare_with_parent
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 SAMPLE_DIR = WEB.parents[1] / "presentations/02-midterm/evidence"
@@ -83,7 +84,7 @@ def make_server(service, host="127.0.0.1", port=8000):
                 if method == "POST" and origin and origin != expected:
                     raise AppError("请求来源与本地服务不一致", 403, "origin_mismatch")
                 path = urlsplit(self.path).path
-                task = re.fullmatch(r"/api/research/([a-f0-9]{32})(?:/(approve|pdf|ask|retry|plan|write|edit|scope|knowledge|markdown|evidence\.json|review(?:\.json)?))?", path)
+                task = re.fullmatch(r"/api/research/([a-f0-9]{32})(?:/(approve|pdf|ask|retry|plan|write|edit|scope|knowledge|markdown|evidence\.json|(?:review|revision)(?:\.json)?))?", path)
                 if method == "GET":
                     if path == "/api/knowledge":
                         params = parse_qs(urlsplit(self.path).query)
@@ -142,6 +143,10 @@ def make_server(service, host="127.0.0.1", port=8000):
                         return self.respond(200, research.settings())
                     if path == "/api/research":
                         return self.respond(200, research.rows())
+                    if task and task[2] in {"revision", "revision.json"}:
+                        comparison = compare_with_parent(research, task[1])
+                        filename = "report-revision.json" if task[2] == "revision.json" else None
+                        return self.respond(200, comparison, filename=filename)
                     if task and task[2] in (None, "pdf", "markdown", "evidence.json", "review", "review.json"):
                         row = research.task(task[1])
                         if task[2] in {"review", "review.json"}:
@@ -177,12 +182,13 @@ def make_server(service, host="127.0.0.1", port=8000):
                               "/knowledge-workspace.js": ("knowledge-workspace.js", "text/javascript"),
                               "/province-comparison.js": ("province-comparison.js", "text/javascript"),
                               "/report-review.js": ("report-review.js", "text/javascript"),
+                              "/report-revision.js": ("report-revision.js", "text/javascript"),
                               "/research.css": ("research.css", "text/css")}
                     if path in static:
                         name, kind = static[path]
                         return self.respond(200, (WEB / name).read_bytes(), kind + "; charset=utf-8")
                     raise AppError("页面或接口不存在", 404, "not_found")
-                if path not in {"/api/research", "/api/comparisons"} and not (task and task[2] in ("approve", "ask", "retry", "plan", "write", "edit", "scope", "knowledge")):
+                if path not in {"/api/research", "/api/comparisons", "/api/price-briefs"} and not (task and task[2] in ("approve", "ask", "retry", "plan", "write", "edit", "scope", "knowledge")):
                     raise AppError("接口不存在", 404, "not_found")
                 if self.headers.get_content_type() != "application/json":
                     raise AppError("请求须为application/json", 415)
@@ -199,6 +205,9 @@ def make_server(service, host="127.0.0.1", port=8000):
                     raise AppError("请求不是完整有效的UTF-8 JSON") from None
                 if not isinstance(data, dict):
                     raise AppError("请求JSON必须为对象")
+                if path == "/api/price-briefs":
+                    from .price_brief import create_price_brief
+                    return self.respond(201, create_price_brief(research, data))
                 if path == "/api/comparisons":
                     return self.respond(200, research.create_comparison(data))
                 if path == "/api/research":

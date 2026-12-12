@@ -1,5 +1,74 @@
 "use strict";
 
+function priceBriefDialog() {
+  const form = element("form", undefined, "price-brief");
+  const intro = element("p", "沿用样稿引用的 IEA PVPS 中国年度调查。选择同一列，比较至少两个年度。");
+  const columns = element("fieldset");
+  columns.append(element("legend", "标准晶硅组件价格"));
+  for (const [value, label] of [["min","最低价"], ["typical","典型价"], ["max","最高价"]]) {
+    const control = element("input");
+    Object.assign(control, {type:"radio", name:"column", value, checked:value==="typical"});
+    const choice = element("label");
+    choice.append(control, label);
+    columns.append(choice);
+  }
+  const years = element("fieldset");
+  years.append(element("legend", "比较年份"));
+  const status = element("p", "正在读取原稿引用的价格…", "caption");
+  status.setAttribute("role", "status");
+  const create = element("button", "确认并生成简报", "action");
+  create.disabled = true;
+  form.append(intro, columns, years, status, create);
+  dialog("制作离线价格简报", form);
+  const choices = new Map();
+  function refresh() {
+    const label = columns.querySelector("input:checked").parentElement.textContent;
+    for (const [year, parts] of choices) {
+      const item = parts.records.find(r=>r.metric==="标准晶硅组件年度"+label);
+      parts.value.textContent = item ? item.value+" "+item.unit : "原表缺项";
+      parts.input.disabled = !item;
+    }
+    const count = years.querySelectorAll("input:checked:enabled").length;
+    create.disabled = count < 2;
+    status.textContent = count < 2 ? "请至少选择两个有数据的年份。" :
+      "已选 "+count+" 个年度。生成后可与原稿对照，核对后导出 PDF。";
+  }
+  requestJSON("/api/knowledge?report_id=sample-price").then(({items})=>{
+    for (const year of [...new Set(items.map(item=>item.year))].sort()) {
+      const input = element("input");
+      Object.assign(input, {type:"checkbox", value:String(year), name:"years", checked:true});
+      const value = element("strong");
+      const choice = element("label");
+      choice.append(input, year+" 年",value);
+      years.append(choice);
+      choices.set(year,{input, value, records:items.filter(r=>r.year===year)});
+    }
+    form.onchange = refresh;
+    refresh();
+  }).catch(err=>{status.textContent=err.message;});
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (create.disabled) return;
+    const data = new FormData(form);
+    const version = state.version;
+    create.disabled = true;
+    columns.disabled = years.disabled = true;
+    try {
+      const row = await requestJSON("/api/price-briefs", {
+        years:data.getAll("years").map(Number), column:data.get("column"), confirm:true
+      });
+      if (form.isConnected && $("dialog").open && state.version===version) {
+        $("dialog").close();
+        await select(row.id);
+      }
+      await historyList();
+    } catch (error) {
+      status.textContent = error.message;
+      columns.disabled = years.disabled = create.disabled = false;
+    }
+  };
+}
+
 function continueResearch(row) {
   fresh();
   state.parentReport = {id:row.archived ? "sample-price" : row.id, title:row.question};

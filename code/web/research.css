@@ -531,6 +531,19 @@ main > header {border:0; min-height:54px; padding-inline:clamp(18px,3vw,45px);}
 .home-sample a {display:inline-flex; gap:9px; color:var(--muted); padding:7px; text-decoration:none; font-size:14px;}
 .home-sample a:hover {color:var(--accent); text-decoration:underline;}
 .thread .home-sample {display:none;}
+#offline-brief {margin:0 8px; font-size:14px; padding:8px;}
+.price-brief {display:grid; gap:16px;}
+.price-brief fieldset {display:flex; flex-wrap:wrap; gap:8px; margin:0; border:0; padding:0; min-width:0;}
+.price-brief legend {margin-bottom:8px; font-weight:600;}
+.price-brief label {display:flex; align-items:center; gap:8px; padding:11px 14px; border:1px solid var(--rule); border-radius:12px; cursor:pointer;}
+.price-brief label:has(:checked) {background:#f2f8f7; border-color:var(--accent);}
+.price-brief input {width:16px; height:16px; margin:0; accent-color:var(--accent);}
+.price-brief label:has(strong) {flex:1 0 100%;}
+.price-brief strong {margin-left:auto; font-variant-numeric:tabular-nums;}
+.price-brief .action {justify-self:end;}
+@media (max-width:520px) {
+  .price-brief label:has(input[type=radio]) {flex:1; padding:10px 4px; gap:4px; font-size:13px; justify-content:center;}
+}
 #composer {padding:16px 18px; border:1px solid #cfd6e0; border-radius:22px; box-shadow:0 3px 14px rgba(60,74,95,.055);}
 #composer:focus-within {border-color:#9aaecd;}
 #prompt {font-size:16px; min-height:66px; outline-offset:3px; border-radius:6px;}
@@ -592,3 +605,45 @@ dialog::backdrop {background:#20232952;}
 #fixture-facts span {display:block; margin:0 8px 3px; color:var(--muted); font-size:12px;}
 #tools-menu a {min-height:44px;}
 #undo-price {margin-bottom:8px;}
+
+/* Keep the two local references beside their numbers, including on narrow screens. */
+#dialog:has(.report-revision) {width:min(865px,95vw);}
+.report-revision {overflow-wrap:anywhere;}
+.revision-summary {font-weight:620; font-size:17px;}
+.revision-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; margin:14px 0; font-size:14px;}
+.revision-toolbar select {margin-right:auto; padding:7px 10px; border-radius:10px; font-size:14px;}
+.revision-list {max-height:49dvh; overflow:auto; overscroll-behavior:contain;}
+.revision-item {border:0; border-top:1px solid var(--rule); padding:0;}
+.revision-item > summary {
+  display:grid; grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) 6em 14px;
+  gap:12px; align-items:center; padding:12px 5px; font-size:14px; font-weight:500; list-style:none;
+}
+.revision-item summary::-webkit-details-marker {display:none;}
+.revision-item summary::after {
+  content:""; width:6px; height:6px; border:solid var(--muted); border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg); justify-self:center;
+}
+.revision-item[open] summary::after {transform:rotate(225deg);}
+.revision-item summary:hover,.revision-item[open] summary {background:#f7f9fc;}
+.revision-item summary:focus-visible {outline-offset:-2px;}
+.revision-item small {display:block; color:var(--muted); font-size:12px; font-weight:400;}
+.revision-values > span {display:block; font-variant-numeric:tabular-nums;}
+.revision-values b {color:var(--accent); font-weight:600; font-size:12px; margin-left:7px;}
+.revision-status {justify-self:end; color:var(--muted); font-size:13px;}
+.revision-item:is([data-status=changed],[data-status=unverified]) .revision-status {color:var(--amber); font-weight:650;}
+.revision-item[data-status=added] .revision-status {color:var(--accent);}
+.revision-details {padding:1px 12px 12px; background:#f7f9fc; font-size:13px;}
+.revision-source {padding:8px 0;}
+.revision-source + .revision-source {border-top:1px dashed var(--rule);}
+.revision-source :is(strong,a) {margin-right:12px;}
+.revision-source small {display:inline-block;}
+@media (max-width:680px) {
+  #dialog:has(.report-revision) {padding:14px;}
+  .revision-item > summary {grid-template-columns:1fr 1fr 14px; gap:6px; padding:12px 3px;}
+  .revision-name {grid-column:1 / 3;}
+  .revision-item summary::after {grid-area:1 / 3;}
+  .revision-status {grid-column:1 / 3; justify-self:start;}
+  .revision-toolbar {gap:8px 12px;}
+  .revision-toolbar select {flex:1 0 100%;}
+  .revision-list {max-height:43dvh;}
+}
