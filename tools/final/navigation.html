@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第11组　光伏研究室　终期材料</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:1120px; padding:42px 5vw; font:16px/1.7 system-ui,"PingFang SC",sans-serif; color:#203853 }
+header { display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #07549b; padding-bottom:14px; gap:1em; flex-wrap:wrap }
+header img { width:115px } small,header { color:#526885; font-size:14px }
+h1,h2 { color:#064986; line-height:1.35 } h1 { font-size:clamp(27px,4vw,38px); margin:.92em 0 .28em }
+h2 { margin:1.15em 0 .55em;font-size:21px } p { margin:.5em 0 1em }
+a { color:#0059a8; text-underline-offset:4px } a:hover { color:#062e54 }
+main { display:grid; grid-template-columns:1.25fr 1fr; gap:5% }
+video { width:100%; aspect-ratio:16/9; background:#eef4fb; border:1px solid #d6e3ef }
+ul { list-style:none; padding:0; margin:0 } li { border-bottom:1px solid #dce7ef; padding:7px 0 }
+pre { font:14px/1.7 monospace; background:#f0f5fa; padding:14px 18px; white-space:pre-wrap; overflow-wrap:anywhere }
+footer { border-top:1px solid #ccdce8; margin-top:2em; padding-top:1em; font-size:14px }
+@media(max-width:760px){main{display:block}body{padding-top:22px}header img{width:95px}}
+</style>
+<header><img src="assets/brand/char_blue.png" alt="浙江大学"><span>软件工程管理　　第 11 组　　2026-12-13</span></header>
+<h1>产业智能报告生成系统</h1>
+<p>终期候选版 v1.0　　光伏研究工作台　　应用版本 adfb26a</p>
+<main>
+<section>
+<h2>从旧报告生成一页简报</h2>
+<video controls preload="metadata" poster="presentations/03-final/ppt/media/revision-1440.png" src="presentations/03-final/video/第11组_项目展示_v1.0.mp4"></video>
+<small>操作实录 1 分 26 秒，含合成旁白。原稿 E5 和新稿 E2 指向哪一页？</small>
+<p><a href="presentations/03-final/evidence/demo/brief.pdf">导出简报</a>　<a href="presentations/03-final/evidence/demo/approved-revision.json">新旧稿对照</a>　<a href="presentations/03-final/evidence/demo/evidence.json">证据记录</a></p>
+<h2>终期答辩</h2>
+<p><a href="presentations/03-final/ppt/第11组-终期答辩.pptx">带备注的纯图片 PPTX</a>　<a href="presentations/03-final/ppt/第11组-终期答辩.pdf">展示 PDF</a>　<a href="presentations/03-final/ppt/逐页讲稿.md">逐页讲稿</a></p>
+</section>
+<section>
+<h2>项目文档</h2>
+<ul>
+<li><a href="presentations/01-opening/report/第11组_项目计划书.pdf">项目计划书</a>　<small>开题归档</small></li>
+<li><a href="presentations/03-final/report/第11组_软件需求规格书_v1.0.pdf">软件需求规格书</a></li>
+<li><a href="presentations/02-midterm/report/第11组_系统设计报告_v1.2.pdf">系统设计报告</a>　<a href="presentations/03-final/report/第11组_终期设计变更说明_v1.0.pdf">终期变更说明</a></li>
+<li><a href="presentations/03-final/report/第11组_系统测试报告_v1.0.pdf">系统测试报告</a>　<a href="presentations/03-final/evidence/tests/README.md">用例记录</a></li>
+<li><a href="presentations/03-final/report/第11组_过程总结报告_v1.0.pdf">过程总结报告</a>　<a href="presentations/03-final/evidence/README.md">证据索引</a></li>
+</ul>
+<h2>组内待补</h2>
+<p>三轮会议须按实际记录补填，成员复核意见尚待确认。以下底稿仅供组内核实。</p>
+<a href="presentations/03-final/report/第11组_会议纪要汇编_工作底稿_v0.1.docx">填写 Word 表</a>　<a href="presentations/03-final/report/第11组_会议纪要汇编_工作底稿_v0.1.pdf">查证提示 PDF</a>
+</section>
+</main>
+<h2>在本机体验</h2>
+<p>完整解压后，在本页所在目录打开终端。需要 Python 3.12 和 Typst，首次安装依赖需要联网。以下为 macOS 和 Linux 命令。</p>
+<pre>python3.12 -m venv .venv
+.venv/bin/python -m pip install -r code/requirements-midterm.txt
+.venv/bin/python code/run.py --port 8765</pre>
+<p>启动后打开<a href="http://127.0.0.1:8765/">本机工作台</a>，点击“制作离线价格简报”。试选典型价和三个年度，核对原稿后导出 PDF。离线演示无需密钥，自定义讨论与写作需要模型配置。</p>
+<footer><a href="presentations/03-final/README.md">演示步骤与提交清单</a>　<a href="README.md">完整运行说明</a>　<a href="docs/code-guide.md">实现与故障处理</a>　<a href="VERSION.txt">版本记录</a></footer>
+</html>

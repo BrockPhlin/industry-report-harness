@@ -1,0 +1,491 @@
+{
+  "start": "2026-12-13T01:11:16+08:00",
+  "code_sha256": "a0ca3c0fde6bd38c0c557417e0e8f8d00cf1bf7fa24af19edc3ba83904121b5f",
+  "machine": "arm64",
+  "macos": "27.0.1",
+  "python": "3.12.16",
+  "sqlite": "3.53.1",
+  "typst": "typst 0.15.1 (unknown commit)",
+  "node": "v24.14.0",
+  "playwright": "1.62.1",
+  "chromium": "159.0.8154.59",
+  "langgraph": "1.2.24",
+  "candidate_commit": "adfb26a78f6a65abc707589c51d849569e428b63",
+  "tracked_application_changes": "",
+  "prior_defect": {
+    "commit": "3da6114b2d023bfa17d0590356ffa144e4a7322c",
+    "result": {
+      "first": "2024年中国标准晶硅组件年度典型价",
+      "change_to": "2024年中国标准晶硅组件月度现货价",
+      "saved_scope": "2024年中国标准晶硅组件年度典型价",
+      "confirmation": "admitted",
+      "launch_count": 1
+    }
+  },
+  "regression": {
+    "tests": 14,
+    "tests_midterm": 161
+  },
+  "end": "2026-12-13T01:11:34+08:00",
+  "checks": {
+    "TC01": {
+      "first": "2024年中国标准晶硅组件年度典型价",
+      "change_to": "2024年中国标准晶硅组件月度现货价",
+      "saved_scope": "2024年中国标准晶硅组件月度现货价",
+      "confirmation": "scope_source_gap",
+      "launch_count": 0
+    },
+    "TC02": {
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "columns": [
+        "标准晶硅组件年度最低价",
+        "标准晶硅组件年度典型价",
+        "标准晶硅组件年度最高价"
+      ],
+      "unit": "元/W",
+      "values": [
+        [
+          "0.90",
+          "1.00",
+          "1.80"
+        ],
+        [
+          "0.62",
+          "0.70",
+          "0.98"
+        ],
+        [
+          "0.60",
+          "0.69",
+          "0.90"
+        ]
+      ]
+    },
+    "TC03": "test_final_options.FinalOptionsTests.test_socket_read_timeout_recovers_and_does_not_redo_first_chapter",
+    "TC04": {
+      "full": [
+        "覆盖2024年中国光伏组件制造与发电新增装机。数据来自公开发布的历史统计。",
+        "## 发电新增装机",
+        "- 2024年，全国光伏发电新增装机：2.78 亿千瓦 [NEA]",
+        "口径说明：新增装机按发电建设口径统计。组件产量按制造环节统计，两项不能相加。"
+      ],
+      "missing": [
+        "- 2024年1—12月，全国光伏组件产量：588 GW [MIIT]",
+        "- 待核实：全国光伏发电新增装机。本次资料未覆盖。"
+      ],
+      "lookup_stages": [
+        "initial",
+        "supplement",
+        "draft",
+        "initial",
+        "supplement",
+        "draft"
+      ],
+      "review": {
+        "correct_controls": 3,
+        "baseline_falsely_flagged_controls": 1,
+        "new_matched_controls": 3,
+        "draft_accepted_controls": 3,
+        "injected_errors": 6,
+        "baseline_flagged_errors": 3,
+        "draft_flagged_errors": 6,
+        "new_confirmed_mismatches": 6,
+        "expected_manual_review": 3,
+        "new_referred_to_review": 3
+      }
+    },
+    "TC05": {
+      "markdown_sha256": "fca3c0addbb6539f7840bae0b9d0335a0cbbaddeda94dfa1841e9dcab5a4ca60",
+      "pdf_sha256": "8e660488c79a8f4eee7a38cd3e1b89c2feb14361ca371b6fda85922c41d5be3a",
+      "bytes": 155793
+    },
+    "TC06": {
+      "value": "0.70",
+      "unit": "元/W",
+      "metric": "标准晶硅组件年度典型价",
+      "locator": "PDF 第13页（印刷第11页），表6 · 中国 · 2024年 · 标准晶硅组件年度典型价 · 元/W",
+      "version_id": "98b885a5d2c7d753ce3fac140f6ed73545551207e04cd3b0bd2a7835e50617be",
+      "reports": [
+        {
+          "id": "sample-price",
+          "title": "中国标准晶硅组件年度价格",
+          "ref": "E5"
+        }
+      ]
+    },
+    "TC07": {
+      "matrix": [
+        {
+          "years": [
+            2023,
+            2024
+          ],
+          "column": "min",
+          "values": {
+            "2023": "0.90",
+            "2024": "0.62"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2023,
+            2024
+          ],
+          "column": "typical",
+          "values": {
+            "2023": "1.00",
+            "2024": "0.70"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2023,
+            2024
+          ],
+          "column": "max",
+          "values": {
+            "2023": "1.80",
+            "2024": "0.98"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2023,
+            2025
+          ],
+          "column": "min",
+          "values": {
+            "2023": "0.90",
+            "2025": "0.60"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2023,
+            2025
+          ],
+          "column": "typical",
+          "values": {
+            "2023": "1.00",
+            "2025": "0.69"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2023,
+            2025
+          ],
+          "column": "max",
+          "values": {
+            "2023": "1.80",
+            "2025": "0.90"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2024,
+            2025
+          ],
+          "column": "min",
+          "values": {
+            "2024": "0.62",
+            "2025": "0.60"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2024,
+            2025
+          ],
+          "column": "typical",
+          "values": {
+            "2024": "0.70",
+            "2025": "0.69"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2024,
+            2025
+          ],
+          "column": "max",
+          "values": {
+            "2024": "0.98",
+            "2025": "0.90"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 2,
+            "added": 0,
+            "removed": 7
+          }
+        },
+        {
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "column": "min",
+          "values": {
+            "2023": "0.90",
+            "2024": "0.62",
+            "2025": "0.60"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 3,
+            "added": 0,
+            "removed": 6
+          }
+        },
+        {
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "column": "typical",
+          "values": {
+            "2023": "1.00",
+            "2024": "0.70",
+            "2025": "0.69"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 3,
+            "added": 0,
+            "removed": 6
+          }
+        },
+        {
+          "years": [
+            2023,
+            2024,
+            2025
+          ],
+          "column": "max",
+          "values": {
+            "2023": "1.80",
+            "2024": "0.98",
+            "2025": "0.90"
+          },
+          "counts": {
+            "changed": 0,
+            "updated": 0,
+            "unverified": 0,
+            "retained": 3,
+            "added": 0,
+            "removed": 6
+          }
+        }
+      ],
+      "price_2024": {
+        "before": [
+          "E5"
+        ],
+        "after": [
+          "E2"
+        ],
+        "version": "98b885a5d2c7d753ce3fac140f6ed73545551207e04cd3b0bd2a7835e50617be",
+        "locator": "PDF 第13页（印刷第11页），表6 · 中国 · 2024年 · 标准晶硅组件年度典型价 · 元/W",
+        "precondition_status": 409,
+        "approved_pdf": true
+      },
+      "archive_unchanged": true,
+      "invalid_400": [
+        {
+          "years": [
+            2024
+          ]
+        },
+        {
+          "years": [
+            2024,
+            2024
+          ]
+        },
+        {
+          "years": [
+            2024,
+            2026
+          ]
+        },
+        {
+          "column": "average"
+        },
+        {
+          "confirm": false
+        }
+      ],
+      "browser": [
+        {
+          "width": 1440,
+          "id": "239cdc20d9214e46a8f9acf2603b24f0",
+          "retained": 3,
+          "removed": 6,
+          "source": "E5",
+          "current": "E2",
+          "pdfBytes": 74426
+        },
+        {
+          "width": 390,
+          "id": "4eb41435733240d7a87dac2cddb93779",
+          "retained": 3,
+          "removed": 6,
+          "source": "E5",
+          "current": "E2",
+          "pdfBytes": 74426
+        }
+      ]
+    },
+    "TC08": {
+      "query": {
+        "period": "half_year",
+        "metric": "central_new",
+        "regions": [
+          "江西",
+          "湖北",
+          "浙江"
+        ]
+      },
+      "result": {
+        "region": "江西",
+        "before": "17.6",
+        "after": "-41.9",
+        "delta": "-59.5",
+        "growth_pct": "-338.07",
+        "growth_note": "",
+        "before_rank": 3,
+        "rank": 3
+      }
+    },
+    "TC09": {
+      "rejected_400": {
+        "799": "请选择写作方式和版式，正文字数须在800至10000之间",
+        "10001": "请选择写作方式和版式，正文字数须在800至10000之间"
+      },
+      "cross_origin_403": {
+        "code": "origin_mismatch",
+        "message": "请求来源与本地服务不一致"
+      },
+      "research_count": 0,
+      "placeholder_in_responses": false
+    },
+    "TC10": {
+      "query": "knowledge?q=2024+%E5%B9%B4%E7%BB%84%E4%BB%B6%E5%85%B8%E5%9E%8B%E4%BB%B7&report_id=sample-price",
+      "ms": [
+        1.614,
+        1.656,
+        1.418,
+        1.32,
+        1.583,
+        1.624,
+        1.6,
+        1.416,
+        1.316,
+        1.412,
+        1.479,
+        1.432,
+        1.568,
+        1.486,
+        1.437,
+        1.468,
+        1.621,
+        1.473,
+        1.521,
+        1.378
+      ],
+      "median_ms": 1.476,
+      "p95_ms": 1.624,
+      "threshold_ms": 1000
+    },
+    "TC11": {
+      "old": "0.70",
+      "corrected": "0.71",
+      "distinctVersions": true,
+      "explicitSwitchPersisted": true,
+      "archiveRef": "E5",
+      "archiveHashesUnchanged": [
+        "markdown",
+        "evidence.json",
+        "pdf"
+      ],
+      "provider": "local fixture"
+    }
+  }
+}

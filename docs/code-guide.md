@@ -4,7 +4,15 @@
 
 [README](../README.md)有本地启动和 PDF 导出命令。网页首页是光伏研究工作台。先用离线样例核对 Markdown、审阅和导出，再配置本机模型跑联网案例。
 
-离线简报用 LangGraph 运行检索、补查和写作节点。联网长报告由 Python 按阶段调度，用 SQLite 保存断点。[中期验证记录](../presentations/02-midterm/evidence/README.md)里的 DeepSeek Harness 和 Pi CLI 试验分别用本机模拟模型调用同一只读检索工具。
+离线价格简报从归档样稿直接取数计算。缺资料演示用 LangGraph 运行检索、补查和写作节点。联网长报告由 Python 按阶段调度，用 SQLite 保存断点。[中期验证记录](../presentations/02-midterm/evidence/README.md)里的 DeepSeek Harness 和 Pi CLI 试验分别用本机模拟模型调用同一只读检索工具。
+
+## 从旧稿交接一条价格记录
+
+1. 网页从样稿已引用的证据生成预览。确认时只提交年份和价格列，后端 [create_price_brief](../code/report_app/price_brief.py) 根据原稿版本重新取数。至少选两年，原表找不到唯一记录时停止。程序按年份排序，用 Decimal 做减法。跨年选择显示“较上个所选年份变化”，不推算中间年份。
+2. 新稿独立保存，沿用原来的核对和导出步骤。[compare_with_parent](../code/report_app/report_revision.py) 读取已保存的原稿关系，按两稿正文实际引用的观测配对。只有显示值且无法还原原值，或同稿命中多个版本时，列为“待核对”。非数值来源在 JSON 的 text_refs 中单列。
+3. GET /api/research/{id}/revision 显示对照，加 .json 可下载。草稿和确认稿都有自己的正文摘要，确认后重新下载对照件，以便同证据文件及 Markdown 的 SHA-256 一起校验。找不到原稿、缺少对应证据或正文已经过期时，先检查原稿和保存状态。
+
+用[浏览器回归](../code/web/tests/final-handoff.cjs)对照[录制时导出的材料](../presentations/03-final/evidence/README.md)。E 编号只在本稿内有效，不能跨稿直接连接。
 
 ## 智能体怎样调用工具
 

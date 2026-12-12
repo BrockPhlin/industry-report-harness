@@ -38,22 +38,18 @@ CI包检查仅依赖Python标准库：`python -S tools/check_package.py`可验�
 
 计划书提交稿不显示文档版本号，构建读取日期，PDF标题与页眉不附加发布标识；历史修改由Git记录。业务中的资料、模板、产物版本管理术语保留。
 
-## 生成终期设计变更说明
+## 重建终期材料
 
-在仓库根目录使用与中期报告相同的材料依赖。变更说明使用封面与目录合页的版式。
+使用下节中期材料的依赖、XeLaTeX 和 LibreOffice Writer。在仓库根目录执行以下两条命令。按名称可只编译一份报告，例如在第一条命令后加 `软件需求规格书`。报告从 Markdown 编译，演示从 slides.json 生成 PDF、逐页图片 PPTX 和带操作提示的讲稿。
 
 ```sh
-python3 - <<'PY'
-from pathlib import Path
-
-from tools.build_pdfs import register_fonts, render_report
-
-report = Path("presentations/03-final/report")
-register_fonts()
-render_report(report / "设计变更与验收对照.md", report / "第11组_终期设计变更说明_v0.1.pdf",
-              "终期设计变更说明", 15, 10000, "## 复现资料")
-PY
+.venv/bin/python tools/final/build_reports.py
+.venv/bin/python tools/final/build_defense.py
 ```
+
+会议 Word 表是独立编辑件。改完后另存，核对日期、成员和决定再输出实际纪要。报告构建脚本只读取 Markdown，不会把 Word 改动写回底稿。视频及本次验收记录保留录制时的版本，[复验说明](../presentations/03-final/evidence/tests/README.md)中的脚本将新一轮结果写入独立目录。
+
+从 Git 仓库执行 `python3 tools/final/package_delivery.py`，将当前 HEAD 的交付文件打包到 .build 目录。可追加新 ZIP 路径，已有文件不会覆盖。脚本排除个人配置、运行库和课件，核对程序指纹、讲稿及演示证据，写入版本记录、SHA-256 清单和解压后可打开的 index.html。未提交的修改不会进入包。
 
 ## 重新生成中期提交件
 
