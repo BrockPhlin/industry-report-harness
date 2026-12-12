@@ -4,7 +4,7 @@
 
 ## 打开工作台
 
-在项目根目录按[运行说明](../../README.md)安装 Python 3.12 依赖和 Typst。已装好依赖的演示机使用以下命令。Windows 可将解释器路径换成 `.venv\Scripts\python.exe`。
+在解压后的项目根目录，可用 `python3 -B -S code/run.py --port 8765` 直接演示单列价格简报。已在 macOS 自带 Python 3.9.6 上验证该流程，生成 PDF 另需 Typst。完整应用请按[运行说明](../../README.md)安装 Python 3.12 依赖，并改用以下命令。Windows 可将解释器路径换成 `.venv\Scripts\python.exe`。
 
 ```sh
 .venv/bin/python code/run.py --port 8765

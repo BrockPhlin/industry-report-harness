@@ -6,7 +6,9 @@
 
 ## 启动工作台
 
-需要 Python 3.12，导出新 PDF 还需要 Typst（终端运行 `typst --version` 可检查）。在仓库根目录执行：
+**只演示离线价格简报**时，在解压后的项目根目录执行 `python3 -B -S code/run.py --port 8765`。这条路径在 macOS 自带的 Python 3.9.6 上通过了样稿、选价、对照和 PDF 下载检查。导出新 PDF 还要安装 Typst，终端运行 `typst --version` 可检查。无需填写模型配置。
+
+**完整功能**使用 Python 3.12。需要 LangGraph 的资料缺失示例、联网研究和完整测试请使用以下环境。如已启动上面的演示，请先按 Ctrl+C 退出，再执行以下命令。
 
 ```sh
 python3.12 -m venv .venv
