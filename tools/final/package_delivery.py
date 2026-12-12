@@ -50,9 +50,9 @@ def package(destination):
             raise ValueError("程序与验收记录不匹配，请核对代码版本和样稿。")
         index = snapshot / "index.html"
         index.write_bytes((snapshot / "tools/final/navigation.html").read_bytes())
-        CheckLinks(snapshot).feed(index.read_text(encoding="utf-8"))
         (snapshot / "VERSION.txt").write_text(
             f"材料提交 {revision}\n应用提交 {run['candidate_commit']}\n应用与样稿指纹 {stamp}\n", encoding="utf-8")
+        CheckLinks(snapshot).feed(index.read_text(encoding="utf-8"))
         files = sorted(p for p in snapshot.rglob("*") if p.is_file())
         paths = [p.relative_to(snapshot).as_posix() for p in files]
         manifest = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {path}\n" for p,path in zip(files, paths))
