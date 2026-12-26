@@ -1,0 +1,1464 @@
+{
+  "title": "产业智能报告生成系统",
+  "version": "v1.2",
+  "date": "2026-12-27",
+  "software_commit": "ae93537",
+  "formal_slides": 12,
+  "heading_size": 38,
+  "subtitle_size": 21,
+  "slides": [
+    {
+      "id": "cover",
+      "title": "产业智能报告生成系统",
+      "subtitle": "",
+      "seconds": 14,
+      "speech": "老师、同学们好，我是第十一组的程文博。我们做了一个光伏研究工作台。今天，请大家跟我一起接手一份同事留下的报告。",
+      "cue": "放映停在首页。浏览器打开工作台首页、成果包首页和已导出的样张。现场生成后，从浏览器的最新下载项打开新文件。",
+      "sources": [
+        "presentations/03-final/report/软件需求规格书.md",
+        "presentations/03-final/README.md"
+      ],
+      "items": [
+        {
+          "type": "image",
+          "path": "assets/brand/char_blue.png",
+          "x": 70,
+          "y": 55,
+          "w": 320,
+          "h": 108
+        },
+        {
+          "type": "text",
+          "text": "产业智能报告生成系统",
+          "x": 70,
+          "y": 187,
+          "w": 1140,
+          "h": 87,
+          "size": 57,
+          "bold": false,
+          "color": "#003F88",
+          "font": "title"
+        },
+        {
+          "type": "text",
+          "text": "《软件工程管理》第十一组小组终期答辩",
+          "x": 76,
+          "y": 353,
+          "w": 1100,
+          "h": 60,
+          "size": 32,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "光伏研究室　换人接手，怎样用对旧稿的数据？",
+          "x": 74,
+          "y": 450,
+          "w": 740,
+          "h": 42,
+          "size": 28,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "第 11 组组长　程文博",
+          "x": 74,
+          "y": 515,
+          "w": 695,
+          "h": 40,
+          "size": 23,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "组员　田亦洁、李佳雨、许子萌、崔大元、郭润航",
+          "x": 74,
+          "y": 560,
+          "w": 705,
+          "h": 44,
+          "size": 23,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "展示人　程文博",
+          "x": 74,
+          "y": 606,
+          "w": 575,
+          "h": 46,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/03-final/ppt/media/home-1440.png",
+          "x": 727,
+          "y": 438,
+          "w": 472,
+          "h": 206,
+          "crop": [
+            446,
+            191,
+            1209,
+            522
+          ]
+        }
+      ]
+    },
+    {
+      "id": "need",
+      "title": "同一年有三个价，下一份报告该沿用哪个？",
+      "subtitle": "听取老师的建议后，我们聚焦光伏产业。同一种组件有连续三年公开价格表，选错一列就能查出来。",
+      "seconds": 31,
+      "speech": "开题后，老师建议选一个行业做深。为什么选光伏？同一种组件，连续三年都有公开价格表，可拿来核对系统选的列对不对。\n\n比如，二〇二五年每瓦六毛九。跟上年最右边的典型价七毛比，降了一分。要是拿最低价六毛二来比，就成了涨七分。数字都抄对了，结论却反了。",
+      "cue": "指向表 6 最后一列 0.70，再指最低价 0.62。图中的价格均为中国标准晶硅组件价格，单位是元/W。",
+      "sources": [
+        "code/data/studies/china-module-prices.csv",
+        "presentations/02-midterm/evidence/README.md",
+        "presentations/02-midterm/ppt/media/pvps-2024-table6.png",
+        "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "2025 年典型价每瓦 0.69 元，涨了还是降了？",
+          "x": 65,
+          "y": 160,
+          "w": 725,
+          "h": 42,
+          "size": 29,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/ppt/media/pvps-2024-table6.png",
+          "x": 63,
+          "y": 238,
+          "w": 710,
+          "h": 178
+        },
+        {
+          "type": "text",
+          "text": "IEA PVPS《2024 年中国光伏应用调查》PDF 第 13 页，表 6",
+          "x": 67,
+          "y": 429,
+          "w": 695,
+          "h": 44,
+          "size": 18,
+          "bold": false,
+          "color": "#536D8A"
+        },
+        {
+          "type": "text",
+          "text": "与上年典型价比，降一分。错用上年最低价，就成了涨七分。",
+          "x": 66,
+          "y": 491,
+          "w": 732,
+          "h": 42,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "同事交来一个新任务",
+          "x": 815,
+          "y": 162,
+          "w": 395,
+          "h": 42,
+          "size": 26,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "用旧稿里的数据做一页简报，比较 2023 至 2025 年中国标准晶硅组件的典型价。",
+          "x": 815,
+          "y": 210,
+          "w": 390,
+          "h": 104,
+          "size": 23,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "接手人要先弄清三件事",
+          "x": 815,
+          "y": 341,
+          "w": 398,
+          "h": 42,
+          "size": 26,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "上次用的是哪一列？\n现有资料能回答新问题吗？\n改一个数字会影响哪些结论？",
+          "x": 815,
+          "y": 396,
+          "w": 403,
+          "h": 146,
+          "size": 22,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 572,
+          "w": 1150,
+          "h": 74,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "我们把中期老师认可的两点放进这次交接。动笔前聊清楚要比什么，写完后让下一份报告能沿用核对过的数据。",
+          "x": 81,
+          "y": 587,
+          "w": 1110,
+          "h": 56,
+          "size": 21,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "title": "改问月价后，智能体还会按年价写吗？",
+      "subtitle": "参考 Gemini Deep Research 的计划确认方式。改题后先更新任务书，再检查资料是否够用。",
+      "seconds": 33,
+      "speech": "中期老师肯定了先聊再写。我们参考了 Gemini 的研究计划确认功能，又多追问了一步。聊到第二轮，我改问月价呢？\n\n看右边，用同一组模拟回复回放。旧版仍按年价进了写作流程。新版先更新任务书，资料不够就停下来。左边是离线简报，选逐月走势，也会提示缺逐月报价。",
+      "cue": "先指右表。TC01 只固定模型回复，实际运行两版程序。再指左图。现场要演示的是离线简报的选项检查，不会发起新的模型请求。",
+      "sources": [
+        "presentations/03-final/evidence/tests/observations.json",
+        "code/report_app/research.py",
+        "code/report_app/module_prices.py",
+        "code/report_app/price_brief.py",
+        "presentations/02-midterm/evidence/module-prices/session.json",
+        "https://blog.google/products-and-platforms/products/gemini/google-gemini-deep-research/",
+        "https://github.com/deepseek-ai/chat-demo"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "离线简报　先检查资料够不够",
+          "x": 65,
+          "y": 158,
+          "w": 610,
+          "h": 42,
+          "size": 26,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/03-final/ppt/media/monthly-1440.png",
+          "x": 63,
+          "y": 216,
+          "w": 587,
+          "h": 304,
+          "crop": [
+            430,
+            267,
+            1011,
+            561
+          ]
+        },
+        {
+          "type": "text",
+          "text": "只有年表。选“逐月走势”后，生成按钮停用。",
+          "x": 66,
+          "y": 527,
+          "w": 603,
+          "h": 44,
+          "size": 17,
+          "bold": false,
+          "color": "#536D8A"
+        },
+        {
+          "type": "text",
+          "text": "固定回复回放　写作启动了几次？",
+          "x": 683,
+          "y": 158,
+          "w": 535,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "检查项",
+              "中期版",
+              "终期版"
+            ],
+            [
+              "第二轮改问",
+              "月度现货价",
+              "月度现货价"
+            ],
+            [
+              "任务书记录",
+              "仍是年价",
+              "改为月价"
+            ],
+            [
+              "只有年表时",
+              "启动 1 次",
+              "启动 0 次"
+            ]
+          ],
+          "x": 683,
+          "y": 221,
+          "w": 535,
+          "h": 235,
+          "size": 20,
+          "widths": [
+            0.28,
+            0.32,
+            0.4
+          ]
+        },
+        {
+          "type": "text",
+          "text": "TC01 用相同的两轮输入和固定回复，统计写作调用次数。",
+          "x": 686,
+          "y": 481,
+          "w": 511,
+          "h": 44,
+          "size": 17,
+          "bold": false,
+          "color": "#536D8A"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 577,
+          "w": 1150,
+          "h": 63,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "用户确认的是最后谈妥的范围。若从旧窗口提交，系统会请他先核对最新版任务书。",
+          "x": 81,
+          "y": 592,
+          "w": 1110,
+          "h": 45,
+          "size": 22,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "title": "智能体负责讨论和起草，哪些工作交给程序？",
+      "subtitle": "工作台按任务选择处理方式。SQLite 保存研究进度。研究员核对并确认后，系统用 Typst 排版，导出 PDF。",
+      "seconds": 36,
+      "speech": "模型跟人讨论，按章起草。查表、计算、保存进度交给程序。比如一会儿要做的简报，价格已经核过，本机直接算，省得模型再抄一遍。\n\n查表为什么单独做成工具？我们用真实查询和模拟回复做了两次实验。在 DeepSeek Harness 里，出处能传回下一轮。换成 Pi，查询代码还能用。工作台本身不依赖这两个工具。",
+      "cue": "指向第三行，引出现场操作。两次接入实验分别验证出处回传和查询复用，均用模拟回复。演示工作台无需运行这两个 CLI。",
+      "sources": [
+        "code/report_app/reference_catalog.py",
+        "code/report_app/long_report.py",
+        "code/report_app/research.py",
+        "presentations/02-midterm/evidence/deepseek-harness.json",
+        "presentations/02-midterm/evidence/pi-cli.json",
+        "tools/midterm/pi_evidence.mjs",
+        "tools/midterm/dsh_probe.py"
+      ],
+      "items": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "研究任务",
+              "从哪里取数",
+              "怎样生成结果"
+            ],
+            [
+              "研究新问题",
+              "Python 按任务书查指定来源，保存当时的资料。",
+              "模型分章起草，程序检查引用并保存每章进度。"
+            ],
+            [
+              "复查固定样例",
+              "LangGraph 安排只读查询。缺项时，在同批资料中补查一次。",
+              "程序按证据填数。补查后仍找不到的指标标为“待核实”。"
+            ],
+            [
+              "接手旧稿",
+              "选定价格列，按旧稿保存的原表版本取数。",
+              "本机计算价差，生成单列简报。现场演示这一项。"
+            ]
+          ],
+          "x": 65,
+          "y": 156,
+          "w": 1150,
+          "h": 259,
+          "size": 20,
+          "widths": [
+            0.178,
+            0.404,
+            0.418
+          ]
+        },
+        {
+          "type": "text",
+          "text": "DeepSeek Harness　出处能带回下一轮吗？",
+          "x": 65,
+          "y": 447,
+          "w": 567,
+          "h": 42,
+          "size": 23,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "按调用编号配对。下一轮同时收到 2024 年全国光伏新增装机 2.78 亿千瓦和能源局原文位置。",
+          "x": 65,
+          "y": 492,
+          "w": 550,
+          "h": 85,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "Pi CLI　换一个智能体还要重写查询吗？",
+          "x": 664,
+          "y": 447,
+          "w": 550,
+          "h": 42,
+          "size": 23,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "把同一段 Python 查询注册为只读工具。换到 Pi，仍能查回这条装机数据和出处。",
+          "x": 664,
+          "y": 492,
+          "w": 551,
+          "h": 85,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 597,
+          "w": 1150,
+          "h": 60,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "两次实验都实际运行了查询工具，模型回复由测试程序模拟。工作台的研究流程由我们自己实现。",
+          "x": 81,
+          "y": 612,
+          "w": 1110,
+          "h": 42,
+          "size": 21,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "现场演示　从一份旧研究生成一页新简报",
+      "subtitle": "旧稿由 GLM 起草，经核对后归档。现场从这份旧稿选取典型价，生成简报、对照两稿并下载 PDF，全程在本机完成。",
+      "seconds": 90,
+      "speech": "先打开这份旧稿。上次用大模型起草，核对后存了档。这里能看到当时的讨论，最后定的是中国标准晶硅组件，按年比。点开二〇二四年的 E5，表六最后一列，典型价每瓦七毛。\n\n现在做离线简报。选逐月走势，缺报价，生成按钮点不了。改回年度价格，选典型价，保留三年，确认生成。\n\n每瓦一块、七毛、六毛九。点“与原稿对照”。旧稿三年、三列，共九个价格，这里沿用了三个。点“沿用”，展开二〇二四年。原来的 E5，在这里叫 E2。下面列出了用到它的句子和两段价差。\n\n我勾一下试算，看看中间这一年多一分钱会怎样。关掉试算，还是七毛。核对完，确认导出，下载。现在打开的，就是刚才在这台电脑上生成的简报。",
+      "cue": "0–22 秒，打开样稿和页末“研究范围讨论”，返回正文点 E5。22–40 秒，点“制作离线价格简报”，选逐月走势，再选年度价格、典型价和三年，确认生成。40–68 秒，点“与原稿对照”，筛选沿用，展开 2024 年，勾选试算再取消。68–90 秒，关对照窗，核对、确认、下载 PDF。从最新下载项打开新文件，回第 6 页。",
+      "sources": [
+        "presentations/03-final/video/第11组_项目展示_v1.2.mp4",
+        "code/demo.py",
+        "code/web/tests/final-handoff.cjs",
+        "presentations/03-final/evidence/demo/brief.pdf",
+        "presentations/03-final/evidence/demo/revision.json"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "输入　选定要比较的年份和价格列",
+          "x": 65,
+          "y": 155,
+          "w": 471,
+          "h": 42,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/03-final/ppt/media/options-1440.png",
+          "x": 69,
+          "y": 207,
+          "w": 389,
+          "h": 382,
+          "crop": [
+            433,
+            160,
+            1008,
+            728
+          ]
+        },
+        {
+          "type": "text",
+          "text": "输出　2023 至 2025 年的典型价",
+          "x": 520,
+          "y": 155,
+          "w": 690,
+          "h": 42,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/03-final/ppt/media/brief-1440.png",
+          "x": 520,
+          "y": 204,
+          "w": 703,
+          "h": 321,
+          "crop": [
+            464,
+            566,
+            1022,
+            821
+          ]
+        },
+        {
+          "type": "text",
+          "text": "每瓦先降 0.30 元，再降 0.01 元。年表给出价格，程序计算价差。",
+          "x": 522,
+          "y": 541,
+          "w": 690,
+          "h": 44,
+          "size": 18,
+          "bold": false,
+          "color": "#536D8A"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 606,
+          "w": 1150,
+          "h": 56,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "打开旧稿查 E5，试选逐月走势，再确认年度典型价。生成后对照两稿，核对并下载 PDF。",
+          "x": 81,
+          "y": 621,
+          "w": 1110,
+          "h": 38,
+          "size": 21,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "旧稿 E5 到了新稿变成 E2，怎么认出同一条价格？",
+      "subtitle": "NotebookLM 让读者能从引用查原文。我们还希望研究员换一份报告，也能认出同一条价格，查到当时用的是哪一版。",
+      "seconds": 31,
+      "speech": "中期老师说，可以把 E1、E2 做成知识单元。但旧稿的 E2 是二〇二三年最低价，新稿的 E2 却是二〇二四年典型价。\n\n所以我们只在本篇里用编号。跨稿时，先对齐来源、年份、价格列和单位，再核对原值、位置和原表版本。这样，原表以后更新了，也能查到当时用的那一版。",
+      "cue": "指左侧 E5 到 E2 以及原表位置。同一观测按来源网址、机构、地区、指标、年份、单位匹配。版本还包含快照指纹、原值、定位等信息。",
+      "sources": [
+        "code/report_app/knowledge.py",
+        "code/report_app/report_revision.py",
+        "presentations/03-final/evidence/demo/approved-revision.json",
+        "presentations/02-midterm/evidence/module-prices/evidence.json",
+        "https://support.google.com/gemininotebook/answer/16179559"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "每份报告都从 E1 开始编号",
+          "x": 66,
+          "y": 159,
+          "w": 671,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/03-final/ppt/media/revision-1440.png",
+          "x": 64,
+          "y": 208,
+          "w": 687,
+          "h": 296,
+          "crop": [
+            304,
+            173,
+            1137,
+            509
+          ]
+        },
+        {
+          "type": "text",
+          "text": "原稿有 9 条价格记录，新稿沿用 3 条典型价，另 6 条这次未引用。",
+          "x": 67,
+          "y": 517,
+          "w": 669,
+          "h": 44,
+          "size": 17,
+          "bold": false,
+          "color": "#536D8A"
+        },
+        {
+          "type": "text",
+          "text": "先认出同一条数据",
+          "x": 789,
+          "y": 161,
+          "w": 430,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "核对发布机构和来源网址。地区、指标、年份、单位都要一致，最低价和典型价分开记。",
+          "x": 790,
+          "y": 203,
+          "w": 420,
+          "h": 90,
+          "size": 22,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "再核对当时用的版本",
+          "x": 789,
+          "y": 309,
+          "w": 422,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "核对原值、原表位置和资料快照的指纹。即使来源更新，旧稿仍能查回原版。",
+          "x": 790,
+          "y": 351,
+          "w": 422,
+          "h": 118,
+          "size": 22,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "2024 年典型价　0.70 元/W",
+          "x": 788,
+          "y": 477,
+          "w": 432,
+          "h": 55,
+          "size": 26,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 578,
+          "w": 1150,
+          "h": 64,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "旧稿的 E2 是 2023 年最低价。新稿的 E2 是 2024 年典型价。只看编号，会把两条不同的价格连在一起。",
+          "x": 81,
+          "y": 593,
+          "w": 1110,
+          "h": 46,
+          "size": 22,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "title": "中间一年的价格多一分，哪两处计算会变？",
+      "subtitle": "从正文能查到出处，从一条价格也能反查本稿里用到它的句子和计算。这样，复核人知道改一个数要重查哪几处。",
+      "seconds": 25,
+      "speech": "二〇二四年连着两段价差。假设每瓦多一分，前一段就少降一分，后一段反而多降一分。\n\n所以接手人点开 E2，既要能找到原句，也得看到这两处计算。试算只改屏幕上的预览，导出的还是每瓦七毛。",
+      "cue": "只做假设，0.71 元/W 不是出版方修订。左图为本次试算。TC11 另行在独立测试库切换版本，二者的证据分开。",
+      "sources": [
+        "presentations/03-final/evidence/demo/revision.json",
+        "code/report_app/price_brief.py",
+        "code/web/report-revision.js",
+        "code/tests_midterm/test_price_brief.py",
+        "presentations/03-final/evidence/tests/observations.json"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "点开 E2，哪些句子和计算用了这个价格？",
+          "x": 65,
+          "y": 160,
+          "w": 678,
+          "h": 42,
+          "size": 26,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/03-final/ppt/media/impact-1440.png",
+          "x": 67,
+          "y": 212,
+          "w": 602,
+          "h": 247,
+          "crop": [
+            311,
+            513,
+            806,
+            684
+          ]
+        },
+        {
+          "type": "text",
+          "text": "左侧两句话都引用了 E2。程序按选中的年份依次相减。如果只选 2023、2025 年，就直接比较这两年。",
+          "x": 67,
+          "y": 476,
+          "w": 608,
+          "h": 86,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "假设 0.70 变为 0.71 元/W",
+          "x": 710,
+          "y": 161,
+          "w": 510,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "比较区间",
+              "原来降了",
+              "试算后降了"
+            ],
+            [
+              "2023 至 2024",
+              "0.30 元/W",
+              "0.29 元/W"
+            ],
+            [
+              "2024 至 2025",
+              "0.01 元/W",
+              "0.02 元/W"
+            ]
+          ],
+          "x": 705,
+          "y": 226,
+          "w": 511,
+          "h": 200,
+          "size": 21,
+          "widths": [
+            0.36,
+            0.32,
+            0.32
+          ]
+        },
+        {
+          "type": "text",
+          "text": "前一段少降一分，后一段多降一分。",
+          "x": 707,
+          "y": 469,
+          "w": 515,
+          "h": 78,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 576,
+          "w": 1150,
+          "h": 66,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "试算只改变浏览器预览。原表、正文和导出的简报都保留 0.70 元/W。",
+          "x": 81,
+          "y": 591,
+          "w": 1110,
+          "h": 48,
+          "size": 22,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "表里九格都填满了，模型为什么还说缺资料？",
+      "subtitle": "用 GLM-5.3-Flash 试写时，表格和文字互相矛盾。我们回看了模型在最后一步收到的材料。",
+      "seconds": 31,
+      "speech": "这是我们用真实模型试写时遇到的问题。左边九个价格都在，右边却说缺最高价和最低价。回查当时发给模型的内容，最后一步只给了部分记录。\n\n后来改用程序逐格核对。九格全在就通过。测试时拿掉二〇二四年的最高价，程序只报这一格。",
+      "cue": "左表统一为元/W，右侧是同稿原话节选。第一轮记录与后来确认的成稿分开归档。缺一格属于人工构造的回归测试。",
+      "sources": [
+        "presentations/02-midterm/evidence/module-price-first-run.json",
+        "presentations/02-midterm/evidence/README.md",
+        "code/report_app/module_prices.py",
+        "code/tests_midterm/test_module_prices.py"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "同一版草稿里的价格表",
+          "x": 65,
+          "y": 161,
+          "w": 593,
+          "h": 42,
+          "size": 27,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "年份",
+              "最低价",
+              "典型价",
+              "最高价"
+            ],
+            [
+              "2023",
+              "0.90",
+              "1.00",
+              "1.80"
+            ],
+            [
+              "2024",
+              "0.62",
+              "0.70",
+              "0.98"
+            ],
+            [
+              "2025",
+              "0.60",
+              "0.69",
+              "0.90"
+            ]
+          ],
+          "x": 65,
+          "y": 223,
+          "w": 545,
+          "h": 244,
+          "size": 23,
+          "widths": [
+            0.22,
+            0.26,
+            0.26,
+            0.26
+          ]
+        },
+        {
+          "type": "text",
+          "text": "同一版草稿，单位为元/W。",
+          "x": 65,
+          "y": 496,
+          "w": 561,
+          "h": 44,
+          "size": 18,
+          "bold": false,
+          "color": "#536D8A"
+        },
+        {
+          "type": "text",
+          "text": "同一版草稿里的文字",
+          "x": 657,
+          "y": 161,
+          "w": 550,
+          "h": 42,
+          "size": 27,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "“最低价与最高价的具体数值\n未在证据样例中出现”",
+          "x": 657,
+          "y": 221,
+          "w": 546,
+          "h": 104,
+          "size": 27,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "回看模型当时收到了什么",
+          "x": 657,
+          "y": 346,
+          "w": 556,
+          "h": 42,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "查表时取到了九个价格。最后让模型判断缺项时，却只给了其中一部分。",
+          "x": 657,
+          "y": 390,
+          "w": 547,
+          "h": 104,
+          "size": 23,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 574,
+          "w": 1150,
+          "h": 69,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "修复后由程序逐年、逐列核对。九格齐全时通过。测试中删去 2024 年最高价，程序只报这一项。",
+          "x": 81,
+          "y": 589,
+          "w": 1110,
+          "h": 51,
+          "size": 21,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "数字和单位都对，年份也可能写错",
+      "subtitle": "测试把江西 2025 年上半年集中式光伏新增并网容量 17.6 万千瓦写进了 2026 年上半年。",
+      "seconds": 28,
+      "speech": "我们故意把江西的数据挪到下一年。数字没变，旧规则就漏了。加查地区、统计期和指标后，六个错句从查出三个变成六个。三句正确的都通过，另三句涉及出处或因果，交给人判断。这个结果只限这十二句。",
+      "cue": "只改统计期，故意保留相同的数和单位。右侧 4 种年份组合指三年任选两年或全部三年。11 组按需求验收，178 项按 Python 测试项计，两者有重合。",
+      "sources": [
+        "presentations/03-final/evidence/tests/claim-review.json",
+        "presentations/03-final/evidence/tests/observations.json",
+        "presentations/03-final/evidence/tests/suites.json",
+        "code/report_app/claim_audit.py",
+        "presentations/03-final/report/系统测试报告.md"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "12 句构造样本，按同一套答案复查",
+          "x": 65,
+          "y": 162,
+          "w": 750,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "句子类型",
+              "旧检查",
+              "新检查"
+            ],
+            [
+              "6 句刻意写错",
+              "查出 3 句",
+              "查出 6 句"
+            ],
+            [
+              "3 句正确",
+              "误报 1 句",
+              "全部通过"
+            ],
+            [
+              "3 句需要判断",
+              "提醒 2 句",
+              "3 句都交人核查"
+            ]
+          ],
+          "x": 65,
+          "y": 221,
+          "w": 692,
+          "h": 247,
+          "size": 21,
+          "widths": [
+            0.35,
+            0.28,
+            0.37
+          ]
+        },
+        {
+          "type": "text",
+          "text": "TC04 只检验这些例句，不能据此推算整篇报告的准确率。",
+          "x": 66,
+          "y": 503,
+          "w": 683,
+          "h": 44,
+          "size": 18,
+          "bold": false,
+          "color": "#536D8A"
+        },
+        {
+          "type": "text",
+          "text": "再看三项实际操作",
+          "x": 800,
+          "y": 162,
+          "w": 394,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "4 种年份组合乘 3 列价格，共 12 组，逐项与原表核对一致。",
+          "x": 799,
+          "y": 218,
+          "w": 400,
+          "h": 84,
+          "size": 22,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "固定简报模拟第二章超时。恢复后只续写第二章。",
+          "x": 799,
+          "y": 333,
+          "w": 401,
+          "h": 84,
+          "size": 22,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "未确认不能下载正式稿。桌面和手机宽度下均完成导出。",
+          "x": 799,
+          "y": 442,
+          "w": 410,
+          "h": 111,
+          "size": 22,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 576,
+          "w": 1150,
+          "h": 66,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "8 项需求对应 11 组验收，全部通过。178 项 Python 回归也通过了，两者有重合，不能相加。",
+          "x": 81,
+          "y": 591,
+          "w": 1110,
+          "h": 48,
+          "size": 22,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "2026 年 12 月 26 日，本机复测应用 ae93537。范围与执行记录见《系统测试报告》。",
+          "x": 65,
+          "y": 650,
+          "w": 1100,
+          "h": 44,
+          "size": 15,
+          "bold": false,
+          "color": "#536D8A"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "删掉一份来源，六个人怎样一起验收？",
+      "subtitle": "按老师的建议，我们围绕智能体要完成的任务分工。删掉一份来源，哪些数字应当保留？六个人用两份导出稿一起判断。",
+      "seconds": 28,
+      "speech": "六个人怎么分工？我们拿同一道题验收。删掉能源局资料，新增装机要标待核实，组件产量还得在。\n\n田亦洁写验收条件，崔大元查原文，许子萌梳理补查流程。郭润航独立跑两遍，李佳雨把结果放在一起对照。我合并、联调，终期再用这道题复测。",
+      "cue": "上半页用郭润航 11 月 24 日的离线复跑图。设计、展示、来源和技术供稿为 PR 10 至 13，合入中期交付分支。终期 TC04 用同样条件重查结果。",
+      "sources": [
+        "presentations/02-midterm/evidence/郭润航_样张说明.md",
+        "presentations/02-midterm/evidence/中期来源表.md",
+        "presentations/03-final/evidence/tests/observations.json",
+        "presentations/03-final/report/过程总结报告.md",
+        "https://github.com/BrockPhlin/industry-report-harness/pull/10",
+        "https://github.com/BrockPhlin/industry-report-harness/pull/11",
+        "https://github.com/BrockPhlin/industry-report-harness/pull/12",
+        "https://github.com/BrockPhlin/industry-report-harness/pull/13"
+      ],
+      "items": [
+        {
+          "type": "image",
+          "path": "presentations/02-midterm/evidence/发电新增装机_同栏对照_郭润航fixture.png",
+          "x": 65,
+          "y": 157,
+          "w": 1151,
+          "h": 202
+        },
+        {
+          "type": "text",
+          "text": "郭润航分别导出两份 PDF。移除装机来源后，工信部公布的 2024 年组件产量 588 GW 仍能核对。",
+          "x": 67,
+          "y": 366,
+          "w": 1140,
+          "h": 44,
+          "size": 17,
+          "bold": false,
+          "color": "#536D8A"
+        },
+        {
+          "type": "text",
+          "text": "先约定什么算通过",
+          "x": 67,
+          "y": 417,
+          "w": 345,
+          "h": 42,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "田亦洁写验收条件，崔大元把每个指标对应到原文段落。",
+          "x": 67,
+          "y": 460,
+          "w": 342,
+          "h": 104,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "用两组资料分别跑一遍",
+          "x": 449,
+          "y": 417,
+          "w": 370,
+          "h": 42,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "许子萌梳理检索与补查流程，郭润航在独立目录中复跑。",
+          "x": 449,
+          "y": 460,
+          "w": 354,
+          "h": 104,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "合并后按同一标准复测",
+          "x": 844,
+          "y": 417,
+          "w": 360,
+          "h": 42,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "李佳雨对齐两份样张。程文博合入四份供稿，联调后复测。",
+          "x": 844,
+          "y": 460,
+          "w": 367,
+          "h": 103,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 589,
+          "w": 1150,
+          "h": 67,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "同一道验收题从中期留到终期。装机补查一次仍无来源，标为“待核实”。有依据的产量和价格保留。",
+          "x": 81,
+          "y": 604,
+          "w": 1110,
+          "h": 49,
+          "size": 20,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "开题的目标，到终期兑现了多少？",
+      "subtitle": "开题计划覆盖两个产业、两种 PDF 版式。聚焦光伏后，我们优先解决接手人怎样确认范围、复用数据和核对差异。",
+      "seconds": 28,
+      "speech": "开题想做两个产业、两套版式。我们先把光伏从提问做到交接。风电只跑过固定样例，一稿两种版式也还没验收。\n\n中期四份供稿都挤到展示前一天合并。终期改了顺序，先留一版能演示的程序，后面每改一处，都有上次的结果可以比。",
+      "cue": "计划来自开题计划书。11 月 29 日集中合入供稿，11 月 30 日展示。12 月 13 日形成可运行候选，12 月 26 日按新代码复测。此处不推算节省工时。",
+      "sources": [
+        "presentations/01-opening/report/第11组_项目计划书.pdf",
+        "presentations/03-final/report/过程总结报告.md",
+        "presentations/03-final/report/终期设计变更说明.md",
+        "presentations/03-final/evidence/tests/observations.json"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "原计划和新增需求，逐项看结果",
+          "x": 65,
+          "y": 162,
+          "w": 720,
+          "h": 42,
+          "size": 26,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "原计划",
+              "终期可交付的结果",
+              "还有哪些差距"
+            ],
+            [
+              "多产业调研",
+              "光伏研究可讨论、查证和接续旧稿",
+              "风电只验证了固定样例"
+            ],
+            [
+              "长报告与多种版式",
+              "分章生成、人工核对、导出 PDF",
+              "同稿双版式尚未验收"
+            ],
+            [
+              "跨稿复用（新增）",
+              "引用回原表，新旧稿可逐条对照",
+              "尚未请组外研究员独立试用"
+            ]
+          ],
+          "x": 65,
+          "y": 219,
+          "w": 1150,
+          "h": 237,
+          "size": 21,
+          "widths": [
+            0.212,
+            0.424,
+            0.364
+          ]
+        },
+        {
+          "type": "text",
+          "text": "中期合并太晚，终期把完整演示提前",
+          "x": 65,
+          "y": 487,
+          "w": 1108,
+          "h": 42,
+          "size": 24,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "中期 4 份供稿在展示前一天才合并。终期先跑通一份完整简报，后续修改都用同一批输入复测。",
+          "x": 65,
+          "y": 530,
+          "w": 1147,
+          "h": 63,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "box",
+          "x": 65,
+          "y": 607,
+          "w": 1150,
+          "h": 55,
+          "fill": "#ECF3FA"
+        },
+        {
+          "type": "text",
+          "text": "12 月 13 日留存可运行版本。12 月 26 日复测改题拦截、两稿对照和价差试算。录屏使用同一版程序。",
+          "x": 81,
+          "y": 622,
+          "w": 1110,
+          "h": 37,
+          "size": 20,
+          "bold": true,
+          "color": "#003F88"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "原表更新后，哪些旧稿需要重查？",
+      "subtitle": "现在能查一条价格在本稿里用在哪。下一步，如果发布方修订了这条价格，接手人还需要知道团队有哪几份旧稿受影响。",
+      "seconds": 24,
+      "speech": "回到开头的七毛钱。今天能查到出处，也能看到本稿里哪两段计算用了它。下一步，如果原表修订了，我们希望系统能把用过这条价格的旧稿找出来。再请一位新同学独立接手，看他能不能选对列、查回原表。谢谢大家。",
+      "cue": "结束后留在此页接问答。图为本次实际导出的简报节选。跨报告批量提醒、陌生用户测试、同稿双版式均为后续目标。",
+      "sources": [
+        "presentations/03-final/evidence/demo/brief.pdf",
+        "presentations/03-final/report/软件需求规格书.md",
+        "presentations/03-final/report/过程总结报告.md",
+        "presentations/03-final/report/系统测试报告.md"
+      ],
+      "items": [
+        {
+          "type": "text",
+          "text": "本次交付的一页简报",
+          "x": 66,
+          "y": 157,
+          "w": 510,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "image",
+          "path": "presentations/03-final/ppt/media/brief-pdf.png",
+          "x": 63,
+          "y": 198,
+          "w": 470,
+          "h": 427,
+          "crop": [
+            100,
+            90,
+            969,
+            942
+          ]
+        },
+        {
+          "type": "text",
+          "text": "先验证会不会漏报、误报",
+          "x": 578,
+          "y": 158,
+          "w": 637,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "准备两份引用同一数据的报告和一份无关报告。\n模拟原表更新，检查是否只提醒前两份，并保留原稿。",
+          "x": 578,
+          "y": 206,
+          "w": 622,
+          "h": 100,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "再请没参与开发的同学接手",
+          "x": 578,
+          "y": 331,
+          "w": 637,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "只给旧稿和新问题，观察他在哪一步选错列、漏查出处或需要求助，优先改这些地方。",
+          "x": 578,
+          "y": 383,
+          "w": 627,
+          "h": 98,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "用同一份内容试两种版式",
+          "x": 578,
+          "y": 503,
+          "w": 629,
+          "h": 42,
+          "size": 25,
+          "bold": true,
+          "color": "#003F88"
+        },
+        {
+          "type": "text",
+          "text": "把同一份 Markdown 排成简报和详版，\n逐项比对两份 PDF 的数字、引用和分页。",
+          "x": 578,
+          "y": 550,
+          "w": 627,
+          "h": 93,
+          "size": 21,
+          "bold": false,
+          "color": "#233042"
+        },
+        {
+          "type": "text",
+          "text": "系统实际导出，图示为 PDF 正文节选。",
+          "x": 67,
+          "y": 634,
+          "w": 493,
+          "h": 44,
+          "size": 16,
+          "bold": false,
+          "color": "#536D8A"
+        }
+      ]
+    }
+  ]
+}

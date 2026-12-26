@@ -1,0 +1,300 @@
+{
+  "scope": "离线小样本。在临时数据库植入一处数值修订和一处缺行。",
+  "sources": {
+    "2025": {
+      "official_page": "https://www.nea.gov.cn/20250811/b32802d80ef04148b704e6bc1cd51eb2/c.html",
+      "fixture_sha256": "0734386715cb6e48c82e5802c9cca5d2986986c1331b9ecdca59ef7d9fc76f88"
+    },
+    "2026": {
+      "official_page": "https://www.nea.gov.cn/20261113/49ccc766220c42e1a46719120952d1a3/c.html",
+      "fixture_sha256": "dc79d380c4cc650a26432690c3842af81d659bb5bf9ab7f5a824db58117ef161"
+    }
+  },
+  "historical_validator": "855d09eac0d0d6f97e00629cffd7d630e88e3246",
+  "correct_controls": 3,
+  "baseline_falsely_flagged_controls": 1,
+  "new_matched_controls": 3,
+  "draft_accepted_controls": 3,
+  "injected_errors": 6,
+  "baseline_flagged_errors": 3,
+  "draft_flagged_errors": 6,
+  "new_confirmed_mismatches": 6,
+  "expected_manual_review": 3,
+  "new_referred_to_review": 3,
+  "cases": [
+    {
+      "case": "正确负值",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为-41.9万千瓦。",
+      "refs": [
+        "E5"
+      ],
+      "expected": "matched",
+      "historical_gate": "accepted",
+      "paragraph_gate": "accepted",
+      "gate_reason": "",
+      "draft_gate": "accepted",
+      "draft_reason": "",
+      "claim_audit": "matched",
+      "review_reasons": []
+    },
+    {
+      "case": "正确上年值",
+      "sentence": "2025年上半年江西集中式光伏新增并网容量为17.6万千瓦。",
+      "refs": [
+        "E1"
+      ],
+      "expected": "matched",
+      "historical_gate": "accepted",
+      "paragraph_gate": "accepted",
+      "gate_reason": "",
+      "draft_gate": "accepted",
+      "draft_reason": "",
+      "claim_audit": "matched",
+      "review_reasons": []
+    },
+    {
+      "case": "正确累计值",
+      "sentence": "截至2026年6月底，江西集中式光伏累计并网容量为1358.3万千瓦。",
+      "refs": [
+        "E6"
+      ],
+      "expected": "matched",
+      "historical_gate": "flagged",
+      "paragraph_gate": "accepted",
+      "gate_reason": "",
+      "draft_gate": "accepted",
+      "draft_reason": "",
+      "claim_audit": "matched",
+      "review_reasons": []
+    },
+    {
+      "case": "漏写负号",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为41.9万千瓦。",
+      "refs": [
+        "E5"
+      ],
+      "expected": "mismatch",
+      "historical_gate": "flagged",
+      "paragraph_gate": "flagged",
+      "gate_reason": "第1段的数值和单位组合与所引原文不一致：41.9万千瓦",
+      "draft_gate": "flagged",
+      "draft_reason": "第1段的数值和单位组合与所引原文不一致：41.9万千瓦",
+      "claim_audit": "mismatch",
+      "review_reasons": [
+        "所引快照中找不到这组数值和单位。"
+      ]
+    },
+    {
+      "case": "单位替换",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为-41.9 GW。",
+      "refs": [
+        "E5"
+      ],
+      "expected": "mismatch",
+      "historical_gate": "flagged",
+      "paragraph_gate": "flagged",
+      "gate_reason": "第1段的数值和单位组合与所引原文不一致：-41.9GW",
+      "draft_gate": "flagged",
+      "draft_reason": "第1段的数值和单位组合与所引原文不一致：-41.9GW",
+      "claim_audit": "mismatch",
+      "review_reasons": [
+        "所引快照中找不到这组数值和单位。"
+      ]
+    },
+    {
+      "case": "捏造数字",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为7777.7万千瓦。",
+      "refs": [
+        "E5"
+      ],
+      "expected": "mismatch",
+      "historical_gate": "flagged",
+      "paragraph_gate": "flagged",
+      "gate_reason": "第1段的7777.7在该段引用中找不到。核对候选[]，有直接依据才补引用，否则删掉该数值。第1段的数值和单位组合与所引原文不一致：7777.7万千瓦",
+      "draft_gate": "flagged",
+      "draft_reason": "第1段的7777.7在该段引用中找不到。核对候选[]，有直接依据才补引用，否则删掉该数值。第1段的数值和单位组合与所引原文不一致：7777.7万千瓦",
+      "claim_audit": "mismatch",
+      "review_reasons": [
+        "所引快照中找不到这组数值和单位。"
+      ]
+    },
+    {
+      "case": "年份调换",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为17.6万千瓦。",
+      "refs": [
+        "E1",
+        "E5"
+      ],
+      "expected": "mismatch",
+      "historical_gate": "accepted",
+      "paragraph_gate": "accepted",
+      "gate_reason": "",
+      "draft_gate": "flagged",
+      "draft_reason": "请对照E1、E5重写原句「2026年上半年江西集中式光伏新增并网容量为17.6万千瓦。」。同值同单位只出现在其他年份、地区、统计期或指标中。",
+      "claim_audit": "mismatch",
+      "review_reasons": [
+        "同值同单位只出现在其他年份、地区、统计期或指标中。"
+      ]
+    },
+    {
+      "case": "省份调换",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为-0.7万千瓦。",
+      "refs": [
+        "E5",
+        "E7"
+      ],
+      "expected": "mismatch",
+      "historical_gate": "accepted",
+      "paragraph_gate": "accepted",
+      "gate_reason": "",
+      "draft_gate": "flagged",
+      "draft_reason": "请对照E5、E7重写原句「2026年上半年江西集中式光伏新增并网容量为-0.7万千瓦。」。同值同单位只出现在其他年份、地区、统计期或指标中。",
+      "claim_audit": "mismatch",
+      "review_reasons": [
+        "同值同单位只出现在其他年份、地区、统计期或指标中。"
+      ]
+    },
+    {
+      "case": "新增误用累计值",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为1358.3万千瓦。",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "expected": "mismatch",
+      "historical_gate": "accepted",
+      "paragraph_gate": "accepted",
+      "gate_reason": "",
+      "draft_gate": "flagged",
+      "draft_reason": "请对照E5、E6重写原句「2026年上半年江西集中式光伏新增并网容量为1358.3万千瓦。」。同值同单位只出现在其他年份、地区、统计期或指标中。",
+      "claim_audit": "mismatch",
+      "review_reasons": [
+        "同值同单位只出现在其他年份、地区、统计期或指标中。"
+      ]
+    },
+    {
+      "case": "缺少出处",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为-41.9万千瓦。",
+      "refs": [],
+      "expected": "review",
+      "historical_gate": "flagged",
+      "paragraph_gate": "flagged",
+      "gate_reason": "第1段需要纯文本和可用来源编号，段内不要写引用或标题",
+      "draft_gate": "flagged",
+      "draft_reason": "第1段需要纯文本和可用来源编号，段内不要写引用或标题",
+      "claim_audit": "review",
+      "review_reasons": [
+        "本句没有证据编号。",
+        "缺少可用于比对的引用。"
+      ]
+    },
+    {
+      "case": "出处不存在",
+      "sentence": "2026年上半年江西集中式光伏新增并网容量为-41.9万千瓦。",
+      "refs": [
+        "E999"
+      ],
+      "expected": "review",
+      "historical_gate": "flagged",
+      "paragraph_gate": "flagged",
+      "gate_reason": "第1段需要纯文本和可用来源编号，段内不要写引用或标题",
+      "draft_gate": "flagged",
+      "draft_reason": "第1段需要纯文本和可用来源编号，段内不要写引用或标题",
+      "claim_audit": "review",
+      "review_reasons": [
+        "引用清单中缺少 E999。",
+        "缺少可用于比对的引用。"
+      ]
+    },
+    {
+      "case": "因果需要人工判断",
+      "sentence": "针对新增并网容量的变化，融资条件起到了决定性作用。",
+      "refs": [
+        "E5"
+      ],
+      "expected": "review",
+      "historical_gate": "accepted",
+      "paragraph_gate": "accepted",
+      "gate_reason": "",
+      "draft_gate": "accepted",
+      "draft_reason": "",
+      "claim_audit": "review",
+      "review_reasons": [
+        "本句没有识别到带单位的量值，需阅读原文。"
+      ]
+    }
+  ],
+  "version_comparison": {
+    "unchanged_control": {
+      "changed": 0,
+      "missing": 0,
+      "unchanged": 8,
+      "unverified": 0
+    },
+    "injected_snapshot": {
+      "changed": 1,
+      "missing": 1,
+      "unchanged": 6,
+      "unverified": 0
+    },
+    "edited_observation": {
+      "ref": "E5",
+      "status": "changed",
+      "region": "江西",
+      "metric": "集中式光伏上半年新增并网容量",
+      "unit": "万千瓦",
+      "year": 2026,
+      "before": "-41.9",
+      "after": "-40.9",
+      "before_basis": "raw_series",
+      "reason": "两份记录在相同口径下数值有变。",
+      "data_url": "https://example.invalid/local-extracts/2026-h1.csv",
+      "old_digest": "dc79d380c4cc650a26432690c3842af81d659bb5bf9ab7f5a824db58117ef161",
+      "current_digest": "a6fdab98f9f4e8a740beb22f13664a6e57b2ad75965194c9c9ec09bd60a51d46"
+    },
+    "removed_observation": {
+      "ref": "E8",
+      "status": "missing",
+      "region": "湖北",
+      "metric": "集中式光伏截至六月底累计并网容量",
+      "unit": "万千瓦",
+      "year": 2026,
+      "before": "2227.5",
+      "after": null,
+      "before_basis": "raw_series",
+      "reason": "当前快照缺少同一地区、指标和年份的观测。",
+      "data_url": "https://example.invalid/local-extracts/2026-h1.csv",
+      "old_digest": "dc79d380c4cc650a26432690c3842af81d659bb5bf9ab7f5a824db58117ef161",
+      "current_digest": "a6fdab98f9f4e8a740beb22f13664a6e57b2ad75965194c9c9ec09bd60a51d46"
+    },
+    "passed": true
+  },
+  "exploratory_cost_checks": {
+    "source": "https://www.irena.org/Publications/2026/Jul/Renewable-Power-Generation-Costs-in-2025",
+    "location": "报告摘要 PDF 第8页图S3",
+    "cases": [
+      {
+        "sentence": "2025年中国新投运公用事业级光伏平准化发电成本为36美元/MWh。",
+        "expected": "matched",
+        "status": "matched",
+        "reasons": []
+      },
+      {
+        "sentence": "2025年中国光伏电站售电成交价为36美元/MWh。",
+        "expected": "mismatch",
+        "status": "mismatch",
+        "reasons": [
+          "同值同单位只出现在其他年份、地区、统计期或指标中。"
+        ]
+      },
+      {
+        "sentence": "2025年中国光伏的平准化发电成本仅为36美元/MWh，连续两年全球最低。",
+        "expected": "review",
+        "status": "review",
+        "reasons": [
+          "本句含解释或推断，需判断引用能否支持。"
+        ]
+      }
+    ]
+  }
+}

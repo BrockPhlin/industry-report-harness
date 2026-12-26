@@ -1,10 +1,18 @@
-# 光伏研究工作台接手指南
+# 光伏研究室使用与代码指南
 
 ## 运行与检查
 
-[README](../README.md)有本地启动和 PDF 导出命令。网页首页是光伏研究工作台。先用离线样例核对 Markdown、审阅和导出，再配置本机模型跑联网案例。
+先看[运行说明](../README.md)。答辩用 `code/demo.py`，打开归档旧稿，离线完成一页简报。做新研究或保留任务记录时，用 `code/run.py` 启动完整工作台，按需配置模型。
 
-离线简报用 LangGraph 运行检索、补查和写作节点。联网长报告由 Python 按阶段调度，用 SQLite 保存断点。[中期验证记录](../presentations/02-midterm/evidence/README.md)里的 DeepSeek Harness 和 Pi CLI 试验分别用本机模拟模型调用同一只读检索工具。
+两种离线任务用的流程不同。价格简报按旧稿取数，在本机计算。缺资料实验用 LangGraph 运行固定简报的检索、补查和写作步骤。自定义研究由 Python 分阶段调度，SQLite 保存进度。[中期验证记录](../presentations/02-midterm/evidence/README.md)里的 DeepSeek Harness 和 Pi CLI 实验使用真实框架、只读查询和模拟模型回复。
+
+## 从旧稿交接一条价格记录
+
+1. 网页从样稿已引用的证据生成预览。确认时只提交年份和价格列，后端 [create_price_brief](../code/report_app/price_brief.py) 根据原稿版本重新取数。至少选两年，原表找不到唯一记录时停止。程序按年份排序，用 Decimal 做减法。跨年选择显示“较上个所选年份变化”，不推算中间年份。
+2. 新稿独立保存，沿用原来的核对和导出步骤。[compare_with_parent](../code/report_app/report_revision.py) 读取已保存的原稿关系，按两稿正文实际引用的观测配对。只有显示值且无法还原原值，或同稿命中多个版本时，列为“待核对”。非数值来源在 JSON 的 text_refs 中单列。
+3. GET /api/research/{id}/revision 显示对照，加 .json 可下载。草稿和确认稿都有自己的正文摘要，确认后重新下载对照件，以便同证据文件及 Markdown 的 SHA-256 一起校验。找不到原稿、缺少对应证据或正文已经过期时，先检查原稿和保存状态。
+
+用[浏览器回归](../code/web/tests/final-handoff.cjs)对照[录制时导出的材料](../presentations/03-final/evidence/README.md)。E 编号只在本稿内有效，不能跨稿直接连接。
 
 ## 智能体怎样调用工具
 
@@ -12,15 +20,24 @@
 
 [可缩放的 SVG 原图](figures/pv-agent-harness.svg) · [可直接用于投影的 PNG](figures/pv-agent-harness.png)
 
-自定义研究可以联网。模型拟定检索范围后，Python 根据地区、年份、指标和用户选定的来源安排任务。例如，程序可以读取国家能源局的发布目录，按标题和年份筛选相关发布，再打开原文；组件价格则访问已登记的 IEA PVPS 年报，用原件指纹核对已审核的价格表。当前接入的是定向来源检索，通用网页搜索引擎尚未接入。[联网调度与目录检索](../code/report_app/solar_data.py) · [价格表及版本核对](../code/report_app/module_prices.py)
+自定义研究按已接入的来源联网取材。模型拟定检索范围，Python 按地区、年份、指标和已选来源安排任务。查装机时可从国家能源局发布目录筛出相关年份的原文。查组件价格时读取登记的 IEA PVPS 年度调查，核对文件指纹。尚未接入通用网页搜索。[联网调度与目录检索](../code/report_app/solar_data.py) · [价格表及版本核对](../code/report_app/module_prices.py)
 
 固定简报的模型工具入口是 `search_evidence`，在本次选定的本地资料里查指标。自定义研究的联网采集、分省比较和引用检查由程序调度。DeepSeek Harness 和 Pi CLI 的接入实验分别验证了调用编号回传和检索工具扩展，日常写作由本组的 Python 流程运行。[固定简报编排](../code/report_app/pv_agent.py) · [自定义报告生成](../code/report_app/long_report.py) · [工具接入实录](../presentations/02-midterm/evidence/README.md)
 
-## 组内演示
+## 完整工作台联调，用模型研究一个新问题
 
-1. 从首页提出组件年度价格问题，核对任务书，再改问“月度现货价”。查看哪些资料缺失；如果只选了年度价格原表，先调整范围再写。[可复跑的年度任务参数](../code/examples/module-price-scope.json)
+1. 配置模型后，在首页提出年度价格问题，再改问月度现货价。查看任务书如何更新。若手里只有年度表，先核对缺项，再决定是否改回年度问题。[可复跑的年度任务参数](../code/examples/module-price-scope.json)
 2. 在[归档价格样稿](http://127.0.0.1:8765/#sample-price)中找到“2024 年典型价 0.70 元/W”，点引文查看 IEA PVPS 中国调查 PDF 第 13 页表 6。无密钥时也能阅读和下载这份样稿。
-3. 通过“接着研究”选用这条价格，在新任务中确认范围、生成简报。核对两份稿的原文位置和数值版本，再分享新稿的 Markdown、证据 JSON 和 PDF。
+3. 点“接着研究”，在新任务中选择要沿用的证据并确认范围。生成后，两份稿里的 E 编号可以不同。核对原文位置和版本，再一起下载 Markdown、证据 JSON 和 PDF。课堂上的[90 秒演示](../presentations/03-final/README.md)另走“制作离线价格简报”。
+
+## 终期交接从哪里看代码
+
+- **启动与原表**　`demo.py` 在临时目录创建 SQLite 库，只监听本机。样稿仍来自中期归档。打开 E5 时，`showPriceTable` 读取三年摘录，核对原表指纹、定位和原值。三者有一项对不上，就不把截图当作这次引用的依据。
+- **讨论与限制**　新问题经 `research.py` 保存任务书修订。年度问题改成月价时，不能继续执行旧任务。离线简报另用 `check_price_scope` 检查选项。页面禁用按钮后，服务端仍会独立检查。缺月度报价或成交权重时生成接口返回 409。
+- **对照与计算**　`knowledge.py` 区分观测和版本，`report_revision.py` 比较实际引用。原稿 E5 和新稿 E2 指向同一个 2024 年典型价。对能逐行核实的价格简报，`brief_uses` 关联实际句子和相邻价差。只选 2023、2025 两年时，结果表示两年间的变化。
+- **试算与确认**　`code/web/report-revision.js` 在浏览器中按整数分试算。原表和导出结果保持原值。另有主动切换来源版本的研究流程。两者分别由 TC07 和 TC11 检验。
+
+[操作实录](../presentations/03-final/video/第11组_项目展示_v1.2.mp4) · [演示原始下载件](../presentations/03-final/evidence/demo/approved-revision.json) · [验收步骤](../presentations/03-final/evidence/tests/README.md)
 
 ## 交互与竞品参考
 

@@ -7,6 +7,7 @@ import re
 import struct
 import zipfile
 import xml.etree.ElementTree as ET
+from final.check_evidence import check_final
 
 ROOT = Path(__file__).resolve().parents[1]
 ns = {
@@ -215,4 +216,5 @@ with zipfile.ZipFile(deck_pptx) as file:
                       for para in body.findall("a:p", ns)]
         assert slide["speech"] in speech and slide["speech"] == "\n".join(paragraphs)
 
-print('All package checks passed: opening and midterm artifacts, links and speech notes.')
+check_final()
+print('All package checks passed: three stages, links, speech notes and final handoff evidence.')

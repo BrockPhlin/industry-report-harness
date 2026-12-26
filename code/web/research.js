@@ -46,6 +46,7 @@ function dialog(title, ...children) {
   $("dialog").showModal();
 }
 $("dismiss").onclick = () => $("dialog").close();
+$("offline-brief").onclick = priceBriefDialog;
 $("dialog").onclick = e => { if (e.target === $("dialog")) $("dialog").close(); };
 function nav(show) {
   document.body.classList.toggle("nav-open", show);
@@ -302,11 +303,43 @@ function showFixtureSource(source, metricLine) {
   }
   dialog(source.id + " · 核对来源", section);
 }
+async function showPriceTable(area, source) {
+  // Never attach a newer extract to an older observation merely because its year matches.
+  if (source.publisher !== "IEA PVPS" || source.region !== "China" || source.unit !== "元/W" ||
+      source.raw_series?.length !== 1) return;
+  const [year, price] = source.raw_series[0];
+  let tables;
+  try {
+    tables = await requestJSON("/api/samples/module-prices/tables");
+  } catch { return; } // The archived citation is useful even when the optional extract is missing.
+  if (!area.isConnected) return;
+  const table = tables.find(t=>t.year === year && t.digest === source.digest &&
+    t.url === (source.data_url || source.url) && source.locator?.startsWith(t.locator+" · "));
+  if (!table?.columns.some(col=>col.metric === source.metric && col.value === price)) return;
+  const cells = element("div", undefined, "source-prices");
+  for (const {label,metric,value} of table.columns) {
+    const part = element("div");
+    if (source.metric === metric) part.className = "source-selected";
+    part.append(element("small",label), element("b",value+" 元/W"));
+    cells.append(part);
+  }
+  area.append(element("small", year+" 年同表摘录 · 蓝色标明本次引用的价格"), cells);
+  if (year === 2024 && source.digest === "7eb8ca73b827ab6bc6ed368cb28554c29b44083d266f1aeb50b5f90dbe43942a") {
+    const img = element("img");
+    img.alt = "IEA PVPS 2024 年中国调查表 6 原图，从左到右为年份、最低价、最高价和典型价。";
+    img.src = "/api/samples/module-prices/table-2024.png";
+    img.onerror = () => img.remove();
+    area.append(img);
+  }
+}
+
 function showEvidence(source) {
   const meta = [source.publisher, source.fetched && "采集于 " + source.fetched.slice(0,10),
     source.digest && "快照 " + source.digest.slice(0,10)].filter(Boolean);
+  const prices = element("div", undefined, "source-extract");
   dialog(source.ref+" · 数据出处", element("h3",source.title), element("p",source.locator),
-    element("blockquote",source.text), element("p",meta.join(" · "), "caption"), ...evidenceSourceLinks(source));
+    element("blockquote",source.text), prices, element("p",meta.join(" · "), "caption"), ...evidenceSourceLinks(source));
+  showPriceTable(prices, source);
 }
 // Only body and appendix citations count. Retrieved candidates and reading references stay separate.
 function citedEvidence(row) {
@@ -563,9 +596,10 @@ function render(row) {
   } else {
     const title = row.spec && row.status === "ready" ? row.markdown.match(/^# (.+)$/m)?.[1] : null;
     article.append(element("h1", title || row.question, "study-title"),element("div",
-      row.mode === "live" ? (row.archived ? "已生成的归档报告 · " : "研究模型 · ") + row.model : "光伏研究室 / 固定资料示例", "byline"));
+      row.mode === "live" ? (row.archived ? "已生成的归档报告 · " : "研究模型 · ") + row.model :
+      "离线价格简报 · IEA PVPS 中国年度调查", "byline"));
   }
-  if (row.spec?.parent_report_id) {
+  if (row.spec?.parent_report_id && row.status !== "ready") {
     const prior=element("a","打开上次使用的报告");
     prior.href="#"+row.spec.parent_report_id;
     article.append(prior);
@@ -623,7 +657,8 @@ function render(row) {
   } else {
     if (row.spec) {
       const info = element("details",undefined,"details");
-      info.append(element("summary","取数记录 · 正文 "+row.length+" 字 / 目标 "+row.spec.target+" 字"));
+      const target = row.spec.target ? " / 目标 "+row.spec.target+" 字" : "";
+      info.append(element("summary","取数记录 · 正文 "+row.length+" 字"+target));
       for (const n of row.retrieval || []) info.append(element("p",n.source+" · "+n.result));
       article.append(info);
       if (row.operations?.length) article.append(operationsView(row.operations));
@@ -647,6 +682,13 @@ function render(row) {
       }
     }
     const actions = element("div", undefined, "actions");
+    if (row.archived) actions.append(button("制作离线价格简报", priceBriefDialog, "secondary-action"));
+    if (row.spec?.parent_report_id) {
+      const compare = button("与原稿对照", () => openReportRevision(row), "secondary-action");
+      compare.id = "compare-revision";
+      compare.setAttribute("aria-haspopup", "dialog");
+      actions.append(compare);
+    }
     if (brief) {
       const md = element("a","下载 Markdown");
       md.href = exportBase(row) + "/markdown";

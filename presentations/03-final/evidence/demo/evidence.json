@@ -1,0 +1,141 @@
+{
+  "id": "635575f2108a497da05e032ad755dce6",
+  "question": "2023—2025 年中国标准晶硅组件典型价",
+  "revision": "c43a2458f1e08fb5bd6632f7b4a7cc4602583de62372855ff97e8478bcde9e38",
+  "length": 75,
+  "outline": [
+    "价格变化"
+  ],
+  "approved": true,
+  "evidence": [
+    {
+      "source": 1,
+      "title": "IEA PVPS《2023 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/01/IEA-PVPS-Task-1-NSR-China-2023.pdf#page=9",
+      "digest": "4d397b51436b5467a9599512f11c9ac126ae77f4fe3d90b7c821e06ffcb1f6b2",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第9页（印刷第8页），表6 · 中国 · 2023年 · 标准晶硅组件年度典型价 · 元/W",
+      "metric": "标准晶硅组件年度典型价",
+      "unit": "元/W",
+      "region": "China",
+      "unit_id": "6e6a712c72c3e908957b5b879be4f382903ebe4dca0cb05d6cb331e907a328fd",
+      "version_id": "b49da5db4d56bb2927d95fabeacadb80667cdc38daebffcaa896777465996559",
+      "text": "China，标准晶硅组件年度典型价：2023年 1.00 元/W。",
+      "series": [
+        [
+          2023,
+          "1.00"
+        ]
+      ],
+      "raw_series": [
+        [
+          2023,
+          "1.00"
+        ]
+      ],
+      "knowledge_selected": true,
+      "knowledge_reports": [
+        {
+          "id": "sample-price",
+          "title": "中国标准晶硅组件年度价格",
+          "ref": "E1"
+        }
+      ],
+      "ref": "E1"
+    },
+    {
+      "source": 2,
+      "title": "IEA PVPS《2024 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2025/10/IEA-PVPS-Task-1-NSR-China-2024.pdf#page=13",
+      "digest": "7eb8ca73b827ab6bc6ed368cb28554c29b44083d266f1aeb50b5f90dbe43942a",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第11页），表6 · 中国 · 2024年 · 标准晶硅组件年度典型价 · 元/W",
+      "metric": "标准晶硅组件年度典型价",
+      "unit": "元/W",
+      "region": "China",
+      "unit_id": "2d283297594a5e5e4c56cf68900d90d1e74a70f99d0705646a1a603812bf0b9a",
+      "version_id": "98b885a5d2c7d753ce3fac140f6ed73545551207e04cd3b0bd2a7835e50617be",
+      "text": "China，标准晶硅组件年度典型价：2024年 0.70 元/W。",
+      "series": [
+        [
+          2024,
+          "0.70"
+        ]
+      ],
+      "raw_series": [
+        [
+          2024,
+          "0.70"
+        ]
+      ],
+      "knowledge_selected": true,
+      "knowledge_reports": [
+        {
+          "id": "sample-price",
+          "title": "中国标准晶硅组件年度价格",
+          "ref": "E5"
+        }
+      ],
+      "ref": "E2"
+    },
+    {
+      "source": 3,
+      "title": "IEA PVPS《2025 年中国光伏应用调查》组件价格表",
+      "publisher": "IEA PVPS",
+      "url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "data_url": "https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13",
+      "digest": "70088a7636359e191970015f46bd42dd0b2d04ddf3a2a0acdf4a11535e9e237f",
+      "fetched": "2026-11-29",
+      "locator": "PDF 第13页（印刷第12页），表7 · 中国 · 2025年 · 标准晶硅组件年度典型价 · 元/W",
+      "metric": "标准晶硅组件年度典型价",
+      "unit": "元/W",
+      "region": "China",
+      "unit_id": "db7a88741e5c3f2aef5e319c42c9d026186b587a21c1f6b5af6b05666517dd7f",
+      "version_id": "c480b7cea2b1f4aa680cb480d5c9af93a870149dc2ccc9dbad222b31d9109e4b",
+      "text": "China，标准晶硅组件年度典型价：2025年 0.69 元/W。",
+      "series": [
+        [
+          2025,
+          "0.69"
+        ]
+      ],
+      "raw_series": [
+        [
+          2025,
+          "0.69"
+        ]
+      ],
+      "knowledge_selected": true,
+      "knowledge_reports": [
+        {
+          "id": "sample-price",
+          "title": "中国标准晶硅组件年度价格",
+          "ref": "E9"
+        }
+      ],
+      "ref": "E3"
+    }
+  ],
+  "retrieval": [
+    {
+      "source": "IEA PVPS《2023 年中国光伏应用调查》组件价格表",
+      "result": "PDF 第9页（印刷第8页），表6 · 中国 · 2023年 · 标准晶硅组件年度典型价 · 元/W"
+    },
+    {
+      "source": "IEA PVPS《2024 年中国光伏应用调查》组件价格表",
+      "result": "PDF 第13页（印刷第11页），表6 · 中国 · 2024年 · 标准晶硅组件年度典型价 · 元/W"
+    },
+    {
+      "source": "IEA PVPS《2025 年中国光伏应用调查》组件价格表",
+      "result": "PDF 第13页（印刷第12页），表7 · 中国 · 2025年 · 标准晶硅组件年度典型价 · 元/W"
+    }
+  ],
+  "operations": [],
+  "writing_references": [],
+  "writing_notes_offered": {},
+  "markdown_sha256": "c43a2458f1e08fb5bd6632f7b4a7cc4602583de62372855ff97e8478bcde9e38"
+}

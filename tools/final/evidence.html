@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目证据 · 光伏研究室</title>
+<style>
+@font-face{font-family:WenKai;src:url("assets/fonts/LXGWWenKai-Medium.ttf");font-display:swap}
+*{box-sizing:border-box}
+body{color:#1c354d;font:16px/1.78 "PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:20px clamp(16px,5vw,60px) 50px;max-width:1150px}
+a{color:#005097;text-decoration:underline;text-decoration-color:#b7cde1;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:#00457e;text-decoration-color:currentColor}
+header,nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+header{color:#385879;border-bottom:2px solid #004586;padding-bottom:12px;font-size:15px}
+h1,h2{font:32px/1.3 WenKai,serif;color:#004586;margin:28px 0 15px}
+h2{font-size:25px}p{margin:0 0 15px}
+nav{justify-content:flex-start;column-gap:22px;margin:16px 0;font-size:15px}
+#grid{display:grid;grid-template-columns:3fr 2fr;grid-gap:0 42px}
+#grid>div{min-width:0}
+.case,.source>div{border-top:1px solid #cfdce8}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,a:focus-visible{outline:2px solid #cd7603;outline-offset:2px}
+summary{position:relative;padding:13px 30px 13px 0;font-weight:500}
+summary::after{content:"+";position:absolute;right:8px;top:50%;font:22px/1 monospace;color:#004586;transform:translateY(-50%)}
+details[open]>summary::after{content:"−"}
+details[open]>summary{color:#004586}
+summary span,small{display:block;color:#546d85;font:14px/1.8 Menlo,monospace}
+section{background:#f0f5fb;padding:18px;border-radius:8px;margin-bottom:12px}
+dt{color:#004586;margin-top:10px;font-weight:550}
+dd{margin:0}
+pre,code{white-space:pre-wrap;word-break:break-all;font:13px/1.65 Menlo,monospace}
+pre{background:white;padding:12px;max-height:340px;overflow:auto}
+.source>div{padding:14px 0 0;font-size:15px}
+.source p{margin:6px 0 12px;font-size:14px}
+.source strong{font-weight:550}
+@media(max-width:780px){#grid{grid-template-columns:1fr}h1{font-size:26px}.source{font-size:15px}header{font-size:14px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">返回光伏研究室</a><span>第 11 组　·　终期验收　·　ae93537</span></header>
+<h1>用哪项测试回答哪个问题？</h1>
+<p>12 月 26 日，11 组自动化验收全部通过，覆盖 8 项需求。本轮人工复核结果尚未登记。另有 178 项 Python 回归测试通过。部分验收直接引用回归断言，两个数字不能相加。展开各组可核对输入、预期、实测结果和原始记录。</p>
+<nav aria-label="原件">
+<a href="presentations/03-final/report/第11组_系统测试报告___VERSION__.pdf">系统测试报告</a>
+<a href="presentations/03-final/evidence/tests/README.md">执行表与复跑命令</a>
+<a href="presentations/03-final/evidence/tests/observations.json">实测 JSON</a>
+<a href="presentations/03-final/evidence/tests/suites.json">178 项清单</a>
+<a href="presentations/03-final/evidence/README.md">证据总索引</a>
+</nav>
+<div id="grid">
+<div><h2>按用户任务查证</h2>__CASE_ROWS__</div>
+<div class="source"><h2>按答辩页码查原件</h2>__PAGE_REFS__</div>
+</div>
+</body>
+</html>
