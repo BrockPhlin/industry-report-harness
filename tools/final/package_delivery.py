@@ -1,5 +1,6 @@
 """Package a committed snapshot, leaving the working files and previous exports alone."""
 import argparse
+from datetime import datetime
 from hashlib import sha256
 from html.parser import HTMLParser
 import io
@@ -20,7 +21,6 @@ ROOT = Path(__file__).resolve().parents[2]
 INCLUDE = ["README.md", "启动光伏研究室.command", "code", "docs", "assets", "presentations", "team", "tools",
            "materials/references/*.md", "materials/references/output-report-targets.json",
            "materials/*.csv"]
-NAME = "第11组_终期成果_v1.1"
 
 
 class CheckLinks(HTMLParser):
@@ -42,6 +42,14 @@ def navigation(snapshot):
     page = (templates / "navigation.html").read_text(encoding="utf-8")
     captions = (stage / "video/旁白.vtt").read_text(encoding="utf-8")
     chapters = json.loads((stage / "video/chapters.json").read_text(encoding="utf-8"))
+    deck = json.loads((stage / "ppt/slides.json").read_text(encoding="utf-8"))
+    if chapters["stamp"] != deck["software_commit"]:
+        raise ValueError("演示视频与答辩所用应用版本不一致。")
+    date = datetime.strptime(chapters["date"], "%Y-%m-%d %H:%M %z")
+    minutes, seconds = divmod(round(chapters["seconds"]), 60)
+    summary = f"实录 {minutes:02d}:{seconds:02d}　·　{date.month} 月 {date.day} 日 {date:%H:%M}　·　{chapters['stamp']}"
+    page = page.replace("__RECORDING__", summary).replace("__VERSION__", deck["version"])
+    page = page.replace("__DELIVERY_DATE__", deck["date"].replace("-", "."))
     stamps = []
     for i, label in [(2, "查原表"), (3, "改问月价"), (7, "试算一分"), (8, "确认导出")]:
         start = chapters["markers"][i]["start"]
@@ -50,7 +58,7 @@ def navigation(snapshot):
     html = page.replace("__SUBTITLES__", quote(captions)).replace("__CHAPTERS__", "".join(stamps))
     (snapshot / "index.html").write_text(html, encoding="utf-8")
     # Keep this small enough to move to a phone or second screen by itself.
-    slides = json.loads((stage / "ppt/slides.json").read_text(encoding="utf-8"))["slides"]
+    slides = deck["slides"]
     questions = []
     for part in (stage / "ppt/答辩问答.md").read_text(encoding="utf-8").split("<!-- pagebreak -->"):
         for entry in part.strip().split("\n## ")[1:]:
@@ -79,6 +87,10 @@ def package(destination):
                     ".sqlite", ".sqlite3", ".pem", ".key", ".log", ".pyc"}:
                     raise ValueError(f"请检查打包范围 {entry}")
             source.extractall(snapshot)
+        metadata = json.loads((snapshot / "presentations/03-final/ppt/slides.json").read_text(encoding="utf-8"))
+        release_name = "第11组_终期成果_" + metadata["version"]
+        if destination is None:
+            destination = ROOT / ".build" / (release_name + ".zip")
         (snapshot / "启动光伏研究室.command").chmod(0o755)
         subprocess.run([sys.executable, "-B", "-S", "tools/check_package.py"], cwd=snapshot, check=True)
         stamp = subprocess.check_output([sys.executable, "-B", "-S", "-c",
@@ -98,10 +110,10 @@ def package(destination):
         destination.parent.mkdir(parents=True, exist_ok=True)
         with ZipFile(destination, "x", compression=ZIP_DEFLATED, compresslevel=6) as output:
             for item, path in zip(files, paths):
-                output.write(item, NAME + "/" + path)
-            output.writestr(NAME + "/SHA256SUMS.txt", manifest)
+                output.write(item, release_name + "/" + path)
+            output.writestr(release_name + "/SHA256SUMS.txt", manifest)
         with ZipFile(destination) as z:
-            assert z.getinfo(NAME + "/启动光伏研究室.command").external_attr >> 16 & 0o111
+            assert z.getinfo(release_name + "/启动光伏研究室.command").external_attr >> 16 & 0o111
             error = z.testzip()
             if error:
                 raise ValueError(error)
@@ -110,5 +122,5 @@ def package(destination):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("destination", type=Path, nargs="?", default=ROOT / ".build" / (NAME + ".zip"))
+    parser.add_argument("destination", type=Path, nargs="?")
     package(parser.parse_args().destination)

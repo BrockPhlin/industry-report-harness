@@ -84,4 +84,5 @@ def page(root):
             sources.append(link(ref, title))
         pointers.append(f'<div><strong>{i:02d}　{escape(slide["title"])}</strong><p>{"　".join(sources)}</p></div>')
     template = (root / "tools/final/evidence.html").read_text(encoding="utf-8")
+    template = template.replace("__VERSION__", deck["version"])
     return template.replace("__CASE_ROWS__", "\n".join(entries)).replace("__PAGE_REFS__", "\n".join(pointers))

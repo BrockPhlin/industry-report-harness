@@ -1,4 +1,5 @@
 """Compile the presenter's script from slides.json, plus a separate two-page Q&A."""
+from datetime import datetime
 from pathlib import Path
 import json
 import re
@@ -42,6 +43,8 @@ def section(heading, text, hint):
 def build():
     deck = json.loads(SOURCE.read_text(encoding="utf-8"))
     slides = deck["slides"]
+    clip = json.loads((PPT.parent / "video/chapters.json").read_text(encoding="utf-8"))
+    recorded = datetime.strptime(clip["date"], "%Y-%m-%d %H:%M %z")
     if len(slides) != 12 or slides[4]["seconds"] != 90:
         raise ValueError("请核对总页数、演示步骤与上台提示。")
     prefix = layout.PREAMBLE.split("\n", 2)[2].replace("系统设计报告", "终期讲稿与答疑")
@@ -64,17 +67,17 @@ def build():
             sections.append(section(item["title"], item["speech"], item["cue"]))
         if page == 5:
             sections.extend([r"\vspace{8pt}{\color{hair}\hrule height .7pt}\vspace{5pt}",
-                section("上台前，留好三个窗口",
-                        "放映打开第 1 页。Mac 上双击“启动光伏研究室.command”，等终端显示 PDF 导出可用。把浏览器停在首页，另开成果包首页和一页简报。主讲人负责投屏，互评员到前两排就座。",
-                        "先试一次导出，按 Ctrl+C 结束，再开干净的演示。下载过的文件留在下载目录。"),
+                section("上台前，准备好三个浏览器标签页",
+                        "将幻灯片停在第 1 页。Mac 上双击“启动光伏研究室.command”，等终端显示 PDF 导出可用。把浏览器停在工作台首页，另开成果包首页和已导出的简报。主讲人负责投屏，互评员到前两排就座。",
+                        "先试一次导出，按 Ctrl+C 结束后重启。正式演示时从最新下载项打开新文件。"),
                 section("现场操作的四个时间点",
-                        "1:54 切到工作台。2:16 前看完旧稿讨论和 E5。2:34 前让月价停下来，再改回年价生成。3:02 前看完两稿对照，关闭试算。3:24 前打开刚下载的 PDF，回到第 6 页。",
+                        "1:54 切到工作台。2:16 前看完旧稿讨论和 E5。2:34 前展示缺少月价时的提示，改回年价生成。3:02 前看完两稿对照，关闭试算。3:24 前打开刚下载的 PDF，回到第 6 页。",
                         "如果切屏慢，先让大家看到原表、沿用的三项和新 PDF。一分钱的变化可以留到第 7 页讲。"),
                 section("如果遇到故障",
-                        "先说清哪一步失败。导出遇阻时，保留现场页面，展示同一版本先前导出的文件，并明确说明它的来源。需要补演时，从成果包首页跳到相应视频段落。",
-                        "录像时间为 2026 年 12 月 26 日 22:29，程序 ae93537，全长 79.32 秒，中文合成旁白。"),
+                        "说明卡在哪一步，保留现场页面。需要补演时，先说明这是同版本的预录操作，再从成果包首页跳到相应片段。没有音响就静音，自己讲。",
+                        f"实录拍摄于 {recorded:%Y 年 %m 月 %d 日 %H:%M}，程序 {clip['stamp']}，全长 {clip['seconds']:.2f} 秒，中文合成旁白。"),
                 section("老师追问时，先给答案，再指出能查到的地方",
-                        "问产品定位或智能体，翻下一页。问版本、缺陷、测试和协作，翻最后一页。", "")])
+                        "产品和智能体见本讲稿第 6 页。版本、缺陷、测试和协作见本讲稿第 7 页。", "")])
     questions = (PPT / "答辩问答.md").read_text(encoding="utf-8").strip().split("<!-- pagebreak -->")
     if len(questions) != 2:
         raise ValueError("答疑应为两页。")

@@ -2,6 +2,9 @@
 from hashlib import sha256
 import json
 import re
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .build_defense import PPT, SOURCE, STAGE, STEM, check_inputs, inspect_pptx, manuscript
 
@@ -10,7 +13,30 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def check_fresh_catalog():
+    """Recount the three status labels displayed for references in a new local workspace."""
+    sys.path.insert(0, str(STAGE.parents[1] / "code"))
+    try:
+        from report_app.reference_catalog import catalog
+        from report_app.solar_data import SolarLibrary
+        from report_app.store import Store
+    finally:
+        sys.path.pop(0)
+
+    with TemporaryDirectory() as tmp:
+        sources = SolarLibrary(Store(Path(tmp) / "catalog.sqlite")).summary()["sources"]
+    reports = catalog()
+    by_id = {s["reference_id"]: s for s in sources
+             if s.get("reference_id") and (s["observations"] or s["passages"])}
+    verified = [by_id[r["id"]] for r in reports if r["id"] in by_id]
+    data = sum(bool(s["observations"]) for s in verified)
+    methods = sum(r["role"] == "method" for r in reports)
+    assert (len(reports), methods, data, len(verified) - data, len(reports) - len(verified)) == (
+        43, 2, 16, 22, 5), "资料库更新后，请同步答辩问答第 4 题及使用说明。"
+
+
 def check_final():
+    check_fresh_catalog()
     deck = load(SOURCE)
     check_inputs(deck)
     slides = deck["slides"]
@@ -73,6 +99,9 @@ def check_final():
     meetings = (reports / "会议纪要汇编.md").read_text(encoding="utf-8")
     assert re.findall(r"^# (M\d\d)", meetings, flags=re.MULTILINE) == [f"M{i:02d}" for i in range(1, 7)]
     assert meetings.count("记录人　程文博") == 6 and meetings.count("会议日期　") == 6
+    for report_source in reports.glob("*.md"):
+        front = report_source.read_text(encoding="utf-8").split("<!-- pagebreak -->", 1)[0]
+        assert f"**版本**：{version}" in front, f"请核对 {report_source.name} 封面的材料版本。"
     for pdf in [PPT / (STEM + ".pdf"), PPT / "第11组-终期讲稿与答疑.pdf",
                 demo / "brief.pdf", *reports.glob("*.pdf")]:
         with pdf.open("rb") as stream:
@@ -83,6 +112,8 @@ def check_final():
         assert stream.read(8)[4:] == b"ftyp"
     timed = load(clip / "chapters.json")
     assert timed["stamp"] == deck["software_commit"]
+    assert 0 < timed["seconds"] <= slides[4]["seconds"], "录屏超出第 5 页现场演示时段"
+    assert f'{timed["seconds"]:.2f} 秒' in (STAGE / "README.md").read_text(encoding="utf-8")
     elapsed = 0
     for marker in timed["markers"]:
         assert abs(marker["start"] - elapsed) < 0.01

@@ -59,8 +59,7 @@ def render_page(page, index, *, compact=False):
 
 
 def build(name):
-    stem = "设计变更与验收对照" if name == "终期设计变更说明" else name
-    source = (REPORTS / (stem + ".md")).read_text(encoding="utf-8")
+    source = (REPORTS / (name + ".md")).read_text(encoding="utf-8")
     pages = [page.strip() for page in source.split("<!-- pagebreak -->")]
     cover, *body, appendix = pages
     version = re.search(r"\*\*版本\*\*：([vV]\d+(?:\.\d+)+)", cover)

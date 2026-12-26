@@ -7,6 +7,7 @@ const assert=require("node:assert/strict");
 const root=path.resolve(process.argv[2]);
 const captures=process.env.NAV_SCREENS;
 const source=JSON.parse(fs.readFileSync(path.join(root,"presentations/03-final/ppt/slides.json"),"utf8"));
+const clip=JSON.parse(fs.readFileSync(path.join(root,"presentations/03-final/video/chapters.json"),"utf8"));
 const local=file=>pathToFileURL(path.join(root,file)).href;
 async function verify(browser,width){
   const page=await browser.newPage({viewport:{width,height:width<600?844:940}});
@@ -29,8 +30,12 @@ async function verify(browser,width){
     }
     await page.locator("summary").click();
     await show("help");
-    await page.waitForFunction(()=>document.querySelector("video").duration>79);
-    assert.ok(Math.abs(await page.locator('video').evaluate(v=>v.duration)-79.32)<.35);
+    assert.equal(clip.stamp,source.software_commit);
+    assert.equal(clip.markers.length,10);
+    assert.ok(clip.seconds>0 && clip.seconds<=source.slides[4].seconds);
+    assert.ok(!(await page.locator("body").innerText()).includes("__RECORDING__"));
+    await page.waitForFunction(()=>Number.isFinite(document.querySelector("video").duration));
+    assert.ok(Math.abs(await page.locator('video').evaluate(v=>v.duration)-clip.seconds)<.35);
     await page.locator("video").evaluate(v=>{v.muted=true;v.textTracks[0].mode="showing"});
     await page.waitForFunction(()=>document.querySelector("video").textTracks[0]?.cues?.length>=20);
     for(const button of await page.locator("[data-start]").all()){
