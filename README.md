@@ -2,13 +2,22 @@
 
 给产业研究员的本地工作台。先聊清楚要比较哪种组件、哪几年的哪一列，再取数写稿。下一位同事接手时，可以打开上次的报告，找回当时采用的数值和原表，逐条对照新稿。
 
-[终期材料与演示步骤](presentations/03-final/README.md) · [操作视频](presentations/03-final/video/第11组_项目展示_v1.0.mp4) · [一页价格简报](presentations/03-final/evidence/demo/brief.pdf)
+[终期材料与演示步骤](presentations/03-final/README.md) · [操作视频](presentations/03-final/video/第11组_项目展示_v1.1.mp4) · [一页价格简报](presentations/03-final/evidence/demo/brief.pdf)
 
-## 启动工作台
+## 现场演示
 
-**只演示离线价格简报**时，在解压后的项目根目录执行 `python3 -B -S code/run.py --port 8765`。这条路径在 macOS 自带的 Python 3.9.6 上通过了样稿、选价、对照和 PDF 下载检查。导出新 PDF 还要安装 Typst，终端运行 `typst --version` 可检查。无需填写模型配置。
+解压完整项目，在 Mac 上双击根目录的 **启动光伏研究室.command**。也可以在根目录运行 `python3 -B -S code/demo.py`。浏览器会自动打开本机地址。演示使用临时数据库，退出前先下载想留的文件。回终端按 Ctrl+C 结束。录像和演示均使用程序 ae93537。
 
-**完整功能**使用 Python 3.12。需要 LangGraph 的资料缺失示例、联网研究和完整测试请使用以下环境。如已启动上面的演示，请先按 Ctrl+C 退出，再执行以下命令。
+请先运行 `python3 --version` 和 `typst --version`。演示可用 macOS 的 Python 3.9.6，不用装 Python 包或配置模型。导出新 PDF 需要 Typst，验收用 0.15.1。Mac 已安装 Homebrew 时可用 `brew install typst` 安装。若系统限制双击执行，可用上面的 Python 命令。每次启动自动选空闲端口。
+
+1. 点“阅读一份组件价格研究样稿”，展开“研究范围讨论”。回正文点 2024 年典型价 E5。PDF 第 13 页表 6 最后一列为 0.70 元/W。[三年价格摘录](code/data/studies/china-module-prices.csv)
+2. 点“制作离线价格简报”。试选“逐月走势”，查看为什么不能生成。改回“年度价格”，选择典型价和三年，点“确认并生成简报”。
+3. 在“与原稿对照”筛选“沿用”，展开 2024 年。上次的 E5 在这次叫 E2。试算加一分钱，前一段降幅变成 0.29 元/W，后一段变成 0.02 元/W。关掉试算，原表和正文保持原值。
+4. 关闭对照窗，点“核对并导出 PDF”，确认后下载新简报。下载件应保留 1.00、0.70、0.69 元/W。原稿仍可查看。
+
+## 完整工作台
+
+完整功能使用 Python 3.12。研究任务默认保存到 code/runtime。以下环境可运行固定简报、分省对比及自定义研究。联网写作还需配置下节的模型服务。
 
 ```sh
 python3.12 -m venv .venv
@@ -16,11 +25,7 @@ python3.12 -m venv .venv
 .venv/bin/python code/run.py --port 8765
 ```
 
-打开 <http://127.0.0.1:8765/>。以下三步无需模型密钥。打开外部机构的原文链接需要网络。
-
-1. 打开[组件价格研究样稿](http://127.0.0.1:8765/#sample-price)。点 2024 年典型价 0.70 元/W 的出处，核实 E5 来自 IEA PVPS 中国年度调查 PDF 第 13 页表 6。
-2. 点“制作离线价格简报”，选典型价和 2023—2025 三年，确认生成。表格会列出每瓦 1.00、0.70、0.69 元，以及相邻两次的变化量。
-3. 点“与原稿对照”，筛选“沿用”，展开 2024 年。新稿 E2 对应原稿 E5。核对后导出 PDF，也可下载 Markdown、证据和对照记录。[三份原表的摘录](code/data/studies/china-module-prices.csv)
+打开 <http://127.0.0.1:8765/>。演示中的[组件价格研究样稿](http://127.0.0.1:8765/#sample-price)也可在此打开。访问发布机构原文需要网络。
 
 在[资料库](http://127.0.0.1:8765/#library)的“参考报告”里可以按标题、机构或主题搜索，例如“组件回收”“中国市场”或“装机成本”。展开“可参考的章节”能看到具体页码；勾选报告后可用于本次写作。
 
@@ -41,3 +46,5 @@ python3.12 -m venv .venv
 ## 小组协作
 
 成员按任务提交分支和 PR，组长负责联调和课堂展示。中期材料列有六人的交接件、四份供稿 PR、离线复跑和真实模型样张。[中期材料与分工](presentations/02-midterm/README.md) · [命令行复跑步骤](presentations/02-midterm/evidence/README.md)
+
+[六轮会议纪要](presentations/03-final/report/会议纪要汇编.md) · [终期复核分工](team/终期交付路线.md) · [测试结果和复跑命令](presentations/03-final/evidence/tests/README.md) · [终期证据索引](presentations/03-final/evidence/README.md)

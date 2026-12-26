@@ -1,14 +1,16 @@
 # 第11组终期证据索引
 
-## 2026-12-13　终期候选 v1.0，程序 adfb26a
+## 2026-12-26　终期交付 v1.1，程序 ae93537
 
 | 任务 | 入口 | 核对方式 |
 | --- | --- | --- |
-| R01—R08 的验收与缺陷复测 | [11 组验收表](tests/README.md) · [实测 JSON](tests/observations.json) · [175 项通过清单](tests/suites.json) | TC01 对比两版程序对追问的处理。TC04 另附[逐句核对](tests/claim-review.json)，其中旧版结果为留存记录。 |
+| R01—R08 的验收与缺陷复测 | [11 组验收表](tests/README.md) · [实测 JSON](tests/observations.json) · [178 项通过清单](tests/suites.json) | TC01 对比两版程序对追问的处理。TC04 另附[逐句核对](tests/claim-review.json)，其中旧版结果为留存记录。 |
 | R06 追溯证据 | [归档原稿](../../02-midterm/evidence/module-prices/report.pdf) · [原始证据](../../02-midterm/evidence/module-prices/evidence.json) · [三年价格摘录](../../../code/data/studies/china-module-prices.csv) | 对照三个年份的典型价。2024 年原稿 E5 对应 PDF 第 13 页表 6。 |
-| R07 新旧稿交接 | [实录](../video/第11组_项目展示_v1.0.mp4) · [确认前的对照](demo/revision.json) · [确认后的对照](demo/approved-revision.json) | 两次的任务 ID 和数值对照相同。确认后状态及正文摘要变化。9 条数值中 3 条沿用，6 条本稿未引用。另有 E4、E8、E12 三条非数值依据。 |
+| R07 新旧稿交接 | [实录](../video/第11组_项目展示_v1.1.mp4) · [确认前的对照](demo/revision.json) · [确认后的对照](demo/approved-revision.json) | 两次的任务 ID 和数值对照相同。确认后状态及正文摘要变化。9 条数值中 3 条沿用，6 条本稿未引用。另有 E4、E8、E12 三条非数值依据。 |
 | R05 核对与导出 | [确认稿 PDF](demo/brief.pdf) · [Markdown](demo/brief.md) · [证据](demo/evidence.json) | Markdown 文件 SHA-256 和证据的 markdown_sha256、确认后对照的 current.markdown_sha256 相同，以 c43a2458f1e0 开头。 |
-| 分工与过程 | [过程总结](../report/过程总结报告.md) · [归档中期交接](../../02-midterm/README.md) | 对照供稿、合并记录和独立复跑。尚无三轮实际会议记录或本轮人工签验，现有[补录底稿](../report/会议纪要汇编_工作底稿.md)仅列核实线索。 |
+| 分工与过程 | [过程总结](../report/过程总结报告.md) · [归档中期交接](../../02-midterm/README.md) | 对照供稿、合并记录和独立复跑。[六轮纪要](../report/会议纪要汇编.md)按组员发言、组长确认及交付物整理。 |
+
+[归档研究对话](../ppt/media/discussion.png) · [参考报告与入库状态](../ppt/media/library.png) · [逐月问题拦截](tests/check-scope.png) · [同一价格与两段变化](tests/trial.png) · [新旧稿对照](tests/price-comparison.png) · [最新离线录像](../video/第11组_项目展示_v1.1.mp4)
 
 ## 2026-11-21　中期补充试验归档
 

@@ -8,7 +8,7 @@
     "markdown_sha256": "fca3c0addbb6539f7840bae0b9d0335a0cbbaddeda94dfa1841e9dcab5a4ca60"
   },
   "current": {
-    "id": "27f188c3d86c415eaf7528870f4717ed",
+    "id": "b754841212104d309400d893ce437d25",
     "title": "2023—2025 年中国标准晶硅组件典型价",
     "approved": false,
     "revision": "e1669d9af1a60000babc708537ed8f313a369834e0a905f5f53b26e5fa693304",
@@ -75,7 +75,22 @@
           ],
           "selected": true
         }
-      ]
+      ],
+      "uses": {
+        "sentences": [
+          "2025 年典型价低于 2023 年。2023 至 2024 年的变化更大。 [E1] [E2] [E3]",
+          "2023 年，中国标准晶硅组件年度典型价为 1.00 元/W。 [E1]"
+        ],
+        "changes": [
+          {
+            "start": 2023,
+            "end": 2024,
+            "before": "1.00",
+            "after": "0.70",
+            "delta": "-0.30"
+          }
+        ]
+      }
     },
     {
       "unit_id": "2d283297594a5e5e4c56cf68900d90d1e74a70f99d0705646a1a603812bf0b9a",
@@ -129,7 +144,29 @@
           ],
           "selected": true
         }
-      ]
+      ],
+      "uses": {
+        "sentences": [
+          "2025 年典型价低于 2023 年。2023 至 2024 年的变化更大。 [E1] [E2] [E3]",
+          "2024 年，中国标准晶硅组件年度典型价为 0.70 元/W。 [E2]"
+        ],
+        "changes": [
+          {
+            "start": 2023,
+            "end": 2024,
+            "before": "1.00",
+            "after": "0.70",
+            "delta": "-0.30"
+          },
+          {
+            "start": 2024,
+            "end": 2025,
+            "before": "0.70",
+            "after": "0.69",
+            "delta": "-0.01"
+          }
+        ]
+      }
     },
     {
       "unit_id": "db7a88741e5c3f2aef5e319c42c9d026186b587a21c1f6b5af6b05666517dd7f",
@@ -183,7 +220,22 @@
           ],
           "selected": true
         }
-      ]
+      ],
+      "uses": {
+        "sentences": [
+          "2025 年典型价低于 2023 年。2023 至 2024 年的变化更大。 [E1] [E2] [E3]",
+          "2025 年，中国标准晶硅组件年度典型价为 0.69 元/W。 [E3]"
+        ],
+        "changes": [
+          {
+            "start": 2024,
+            "end": 2025,
+            "before": "0.70",
+            "after": "0.69",
+            "delta": "-0.01"
+          }
+        ]
+      }
     },
     {
       "unit_id": "c22915d820b136a2ae845e7b89d90241227fc60ca802ae7f22c4fd9b019b1c96",

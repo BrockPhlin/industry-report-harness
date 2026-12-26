@@ -1,7 +1,7 @@
 {
   "tests": {
     "tests": 14,
-    "elapsed_seconds": 3.07,
+    "elapsed_seconds": 3.176,
     "passed": [
       "test_baseline.HttpTests.test_cross_site_post_rejected_without_writes",
       "test_baseline.HttpTests.test_demo_facts_and_archived_model_samples",
@@ -20,8 +20,8 @@
     ]
   },
   "tests_midterm": {
-    "tests": 161,
-    "elapsed_seconds": 7.41,
+    "tests": 164,
+    "elapsed_seconds": 7.756,
     "passed": [
       "test_claim_audit.ClaimAuditTests.test_cumulative_month_progression_needs_review",
       "test_claim_audit.ClaimAuditTests.test_metric_confusion_and_unsupported_ranking",
@@ -126,6 +126,9 @@
       "test_price_brief.PriceBriefTests.test_bad_scope_never_creates_a_report",
       "test_price_brief.PriceBriefTests.test_respects_original_edition_and_does_not_promote_drafts",
       "test_price_brief.PriceBriefTests.test_source_column_and_nonconsecutive_years_match_chart_and_text",
+      "test_price_brief.PriceBriefTests.test_two_adjacent_differences_have_one_price_in_common",
+      "test_price_brief.PriceBriefTests.test_unsupported_requests_are_rejected_at_write_time",
+      "test_price_brief.PriceBriefTests.test_uses_follow_selected_rows_and_skip_inconsistent_tables",
       "test_price_sample_exports.PriceSampleTests.test_read_only_replay_and_downloads_match_confirmed_scope",
       "test_province_comparison.ProvinceComparisonTests.test_blanks_and_annual_geography_change_do_not_enter_ranking",
       "test_province_comparison.ProvinceComparisonTests.test_changed_archive_is_rejected",

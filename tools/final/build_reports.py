@@ -21,7 +21,7 @@ LIMITS = {
     "系统测试报告": (12, 8000),
     "终期设计变更说明": (15, 10000),
     "过程总结报告": (10, 7000),
-    "会议纪要汇编_工作底稿": (9, 6000),
+    "会议纪要汇编": (9, 6000),
 }
 
 
@@ -31,7 +31,12 @@ def render_page(page, index, *, compact=False):
         parts.append(r"\pagenumbering{arabic}")
     parts.append(r"\hypertarget{reportpart" + str(index) + r"}{}")
     for kind, content in layout.blocks(page):
-        if kind == "head":
+        if kind == "text" and content.startswith("会议日期　__________"):
+            field = (r"\TextField[name=meetingDate" + str(index)
+                     + r",width=29mm,height=5mm,borderwidth=0.5,bordercolor={0.65 0.74 0.84},"
+                     + r"backgroundcolor={0.965 0.981 1},charsize=11pt,maxlen=10]{}")
+            parts.append("会议日期　" + field + r"\hfill 记录人　程文博\par")
+        elif kind == "head":
             parts.append(r"\pdfbookmark[1]{" + layout.escape(content) + r"}{outline" + str(index) + "}")
             parts.append(r"\chaptertitle{" + layout.escape(content) + "}")
         elif kind == "subhead":
@@ -72,8 +77,12 @@ def build(name):
         if len(body) > max_pages or count > max_words:
             raise ValueError(f"{name} 篇幅超出课程要求：{len(body)} 页，{count} 字")
         manuscript = [preamble, layout.cover(cover, headings)]
+        if name == "会议纪要汇编":
+            manuscript.append(r"\begin{Form}")
         manuscript.extend(render_page(page, i, compact=name == "系统测试报告")
                           for i, page in enumerate(pages[1:], 1))
+        if name == "会议纪要汇编":
+            manuscript.append(r"\end{Form}")
         manuscript.extend([
             r"\fancyfoot[R]{\small\color{muted}参考资料}",
             r"\subhead{篇幅统计}",

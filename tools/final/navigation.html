@@ -1,60 +1,132 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第11组　光伏研究室　终期材料</title>
+<title>光伏研究室 · 第11组终期答辩</title>
 <style>
-* { box-sizing:border-box }
-body { margin:0 auto; max-width:1120px; padding:42px 5vw; font:16px/1.7 system-ui,"PingFang SC",sans-serif; color:#203853 }
-header { display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #07549b; padding-bottom:14px; gap:1em; flex-wrap:wrap }
-header img { width:115px } small,header { color:#526885; font-size:14px }
-h1,h2 { color:#064986; line-height:1.35 } h1 { font-size:clamp(27px,4vw,38px); margin:.92em 0 .28em }
-h2 { margin:1.15em 0 .55em;font-size:21px } p { margin:.5em 0 1em }
-a { color:#0059a8; text-underline-offset:4px } a:hover { color:#062e54 }
-main { display:grid; grid-template-columns:1.25fr 1fr; gap:5% }
-video { width:100%; aspect-ratio:16/9; background:#eef4fb; border:1px solid #d6e3ef }
-ul { list-style:none; padding:0; margin:0 } li { border-bottom:1px solid #dce7ef; padding:7px 0 }
-pre { font:14px/1.7 monospace; background:#f0f5fa; padding:14px 18px; white-space:pre-wrap; overflow-wrap:anywhere }
-footer { border-top:1px solid #ccdce8; margin-top:2em; padding-top:1em; font-size:14px }
-@media(max-width:760px){main{display:block}body{padding-top:22px}header img{width:95px}}
+@font-face{font-family:WenKai;src:url("assets/fonts/LXGWWenKai-Medium.ttf");font-display:swap}
+@font-face{font-family:Display;src:url("assets/fonts/SmileySans-Oblique.ttf");font-display:swap}
+:root{--blue:#034683;--navy:#122e50;--gray:#536a80;--line:#d5e0ea;--pale:#edf4fa;background:#fff;color:var(--navy);font:16px/1.72 "PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p,dl,dd{margin:0}
+body{max-width:1375px;margin:0 auto;padding:0 clamp(20px,5.6vw,90px) 32px}
+header,footer,.tools,.pair,.meta,.navtitle{display:flex;align-items:center;gap:16px}
+header{padding:23px 0 17px;border-bottom:2px solid var(--blue)}
+header img{width:122px;height:auto}
+header strong{font:19px WenKai,serif;color:var(--blue);border-left:1px solid var(--line);padding-left:18px}
+header span{margin-left:auto;font-size:14px;color:var(--gray)}
+a{color:var(--blue);text-decoration:none;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d99018;outline-offset:4px}
+.hero{display:grid;grid-template-columns:.875fr 1.125fr;gap:5%;align-items:center;padding:42px 0 37px}
+h1{font:500 clamp(44px,4.2vw,64px)/1.1 Display,WenKai,serif;letter-spacing:.025em;color:var(--blue)}
+.eyebrow{font:17px WenKai,serif;color:var(--gray);margin-bottom:15px}
+.lead{font:clamp(20px,1.65vw,25px)/1.6 WenKai,serif;margin:20px 0 26px;max-width:22em;text-wrap:pretty}
+.tools{flex-wrap:wrap;gap:10px}
+.btn{padding:10px 19px;line-height:1.5;border:1px solid #b1c5d7;border-radius:8px;background:white;white-space:nowrap}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn:hover{background:var(--pale);text-decoration:none}
+.btn.primary:hover{background:#003568}
+.pair{font-size:15px;gap:22px;margin:15px 0 0}
+.pair a{border-bottom:1px solid #b6c8d9}
+.pair a:hover{text-decoration:none;border-color:var(--blue)}
+.meta{gap:12px;color:var(--gray);font-size:13px;flex-wrap:wrap;margin-bottom:9px;justify-content:space-between}
+.meta b{font-size:15px;color:var(--navy);font-weight:550}
+video{width:100%;display:block;background:#122e50;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:11px}
+#chapter{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px}
+button{cursor:pointer;background:white;border:none;padding:3px;color:var(--blue);font:14px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+button:hover{background:var(--pale)}
+button span{font-size:13px;color:var(--gray);font-variant-numeric:tabular-nums;margin-right:5px}
+.quick{background:var(--pale);padding:16px 22px;display:grid;align-items:baseline;grid-template-columns:116px auto;gap:9px}
+.quick h2{font:22px WenKai,serif;color:var(--blue)}
+.quick p{font-size:15px}
+details{font-size:14px;color:#314d6a;margin-top:6px}
+summary{cursor:pointer;color:var(--blue)}
+ol{margin:9px 0 6px;padding-left:1.5em}
+code{font:14px Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.resources{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:34px 0}
+h2{font:26px WenKai,serif}
+.navtitle {border-bottom:1.5px solid #336592;padding-bottom:10px;justify-content:space-between}
+.navtitle small{font-size:13px;color:var(--gray)}
+dl>div{border-bottom:1px solid var(--line);padding:12px 0;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+dt{font-weight:500}dt small{font-weight:400;color:var(--gray);margin-left:9px}dd{display:flex;gap:15px;font-size:15px;white-space:nowrap}
+footer{color:var(--gray);font-size:13px;flex-wrap:wrap;justify-content:space-between}
+footer span{display:flex;gap:19px;flex-wrap:wrap}
+@media(max-width:1040px){.hero{gap:3%}.lead{font-size:20px}dt small{display:none}#chapter{gap:1px}button span{display:none}.meta{font-size:12px}}
+@media(max-width:820px){.hero,.resources{grid-template-columns:1fr;gap:30px}.hero{padding-block:28px}dt small{display:inline}.lead{max-width:none;margin:12px 0 18px}.eyebrow{margin-bottom:12px}header span{display:none}.quick{display:block}.quick h2{margin-bottom:5px}.meta{font-size:13px}button span{display:inline}.pair{margin-top:11px}}
+@media(max-width:520px){.navtitle small,dt small{display:none}header{gap:10px;padding-block:16px 12px}header img{width:90px}header strong{font-size:16px;padding-left:10px}h1{font-size:44px}.eyebrow,.lead{font-size:18px}.meta{gap:0;flex-wrap:wrap}.meta span{font-size:12px}#chapter{display:grid;grid-template-columns:1fr 1fr;gap:4px}button{text-align:left;padding:4px 0;font-size:15px}.quick{padding:16px}.quick p{font-size:14px}footer{gap:7px}.resources{margin:27px 0}.btn{padding:10px 13px}.pair{font-size:14px}}
 </style>
-<header><img src="assets/brand/char_blue.png" alt="浙江大学"><span>软件工程管理　　第 11 组　　2026-12-13</span></header>
-<h1>产业智能报告生成系统</h1>
-<p>终期候选版 v1.0　　光伏研究工作台　　应用版本 adfb26a</p>
+</head>
+<body>
+<header><img src="assets/brand/char_blue.png" alt="浙江大学"><strong>软件工程管理　·　第十一组</strong><span>终期答辩　／　2026.12.26</span></header>
 <main>
-<section>
-<h2>从旧报告生成一页简报</h2>
-<video controls preload="metadata" poster="presentations/03-final/ppt/media/revision-1440.png" src="presentations/03-final/video/第11组_项目展示_v1.0.mp4">
-<track kind="subtitles" srclang="zh" label="简体中文" src="data:text/vtt;charset=utf-8,__SUBTITLES__">
+<section class="hero">
+<div>
+<p class="eyebrow">产业智能报告生成系统</p>
+<h1>光伏研究室</h1>
+<p class="lead">接手一份旧报告，先查清每瓦七毛取自哪一列。换了题目，哪些数字还能沿用？</p>
+<div class="tools">
+<a class="btn primary" href="presentations/03-final/ppt/第11组-终期答辩.pptx" download>放映版 PPTX ↓</a>
+<a class="btn" href="presentations/03-final/ppt/第11组-终期答辩.pdf">查看 12 页 PDF</a>
+</div>
+<div class="pair">
+<a href="演讲提词.html">打开计时提词页</a>
+<a href="presentations/03-final/ppt/第11组-终期讲稿与答疑.pdf">讲稿与答疑 PDF</a>
+</div>
+</div>
+<div>
+<div class="meta"><b>从旧稿到新简报</b><span>实录 01:19　·　12 月 26 日 22:29　·　ae93537</span></div>
+<video id="demo" controls playsinline preload="metadata" poster="presentations/03-final/ppt/media/reference-1440.png" src="presentations/03-final/video/第11组_项目展示_v1.1.mp4" aria-label="第11组光伏研究室操作实录">
+<track kind="subtitles" srclang="zh" label="简体中文" default src="data:text/vtt;charset=utf-8,__SUBTITLES__">
 </video>
-<small>操作实录 1 分 26 秒，含合成旁白。原稿 E5 和新稿 E2 指向哪一页？</small>
-<p><a href="presentations/03-final/evidence/demo/brief.pdf">导出简报</a>　<a href="presentations/03-final/evidence/demo/approved-revision.json">新旧稿对照</a>　<a href="presentations/03-final/evidence/demo/evidence.json">证据记录</a></p>
-<h2>终期答辩</h2>
-<p><a href="presentations/03-final/ppt/第11组-终期答辩.pptx">带备注的纯图片 PPTX</a>　<a href="presentations/03-final/ppt/第11组-终期答辩.pdf">展示 PDF</a>　<a href="presentations/03-final/ppt/逐页讲稿.md">逐页讲稿</a></p>
+<div id="chapter" aria-label="跳转到演示片段">__CHAPTERS__</div>
+</div>
+</section>
+<section class="quick">
+<h2>现场运行</h2>
+<div><p>Mac 上双击根目录的 <b>启动光伏研究室.command</b>，在浏览器打开组件价格样稿。导出新 PDF 需安装 Typst。</p>
+<details><summary>查看启动命令和 90 秒操作顺序</summary>
+<p>从完整解压后的根目录运行 <code>python3 -B -S code/demo.py</code>。无需网络或密钥。终端提示“PDF 导出可用”后，可下载新简报。</p>
+<ol><li>展开旧稿的“研究范围讨论”，回正文点击 2024 年典型价 E5，看表 6 最后一列。</li>
+<li>制作离线价格简报。先选逐月走势，确认程序提示缺逐月报价。再选年度价格、典型价、三年。</li>
+<li>确认生成后，打开“与原稿对照”，筛选“沿用”。展开 2024 年，看 E5 如何变成 E2。勾选一分钱试算再取消。</li>
+<li>核对并导出 PDF，确认后下载。三年价格分别为 1.00、0.70、0.69 元/W。</li></ol>
+<p>按 Ctrl+C 结束，临时数据会清除。要保留研究进度或从零做一次研究，请按 <a href="README.md">完整运行说明</a> 启动。</p></details>
+</div>
+</section>
+<div class="resources">
+<section>
+<div class="navtitle"><h2>课程报告</h2><small>正文与附录可检索</small></div>
+<dl>
+<div><dt>软件需求规格书<small>8 项需求</small></dt><dd><a href="presentations/03-final/report/第11组_软件需求规格书_v1.1.pdf">PDF</a><a href="presentations/03-final/report/软件需求规格书.md">源稿</a></dd></div>
+<div><dt>系统测试报告<small>11 组验收</small></dt><dd><a href="presentations/03-final/report/第11组_系统测试报告_v1.1.pdf">PDF</a><a href="presentations/03-final/report/系统测试报告.md">源稿</a></dd></div>
+<div><dt>会议纪要汇编<small>后五轮日期留空</small></dt><dd><a href="presentations/03-final/report/第11组_会议纪要汇编_v1.1.pdf">填日期</a><a href="presentations/03-final/report/会议纪要汇编.md">源稿</a></dd></div>
+<div><dt>过程总结报告<small>从计划到交付</small></dt><dd><a href="presentations/03-final/report/第11组_过程总结报告_v1.1.pdf">PDF</a><a href="presentations/03-final/report/过程总结报告.md">源稿</a></dd></div>
+<div><dt>设计变更说明<small>接续与复用</small></dt><dd><a href="presentations/03-final/report/第11组_终期设计变更说明_v1.1.pdf">PDF</a><a href="presentations/03-final/report/设计变更与验收对照.md">源稿</a></dd></div>
+</dl>
 </section>
 <section>
-<h2>项目文档</h2>
-<ul>
-<li><a href="presentations/01-opening/report/第11组_项目计划书.pdf">项目计划书</a>　<small>开题归档</small></li>
-<li><a href="presentations/03-final/report/第11组_软件需求规格书_v1.0.pdf">软件需求规格书</a></li>
-<li><a href="presentations/02-midterm/report/第11组_系统设计报告_v1.2.pdf">系统设计报告</a>　<a href="presentations/03-final/report/第11组_终期设计变更说明_v1.0.pdf">终期变更说明</a></li>
-<li><a href="presentations/03-final/report/第11组_系统测试报告_v1.0.pdf">系统测试报告</a>　<a href="presentations/03-final/evidence/tests/README.md">用例记录</a></li>
-<li><a href="presentations/03-final/report/第11组_过程总结报告_v1.0.pdf">过程总结报告</a>　<a href="presentations/03-final/evidence/README.md">证据索引</a></li>
-</ul>
-<h2>组内待补</h2>
-<p>三轮会议须按实际记录补填，成员复核意见尚待确认。以下底稿仅供组内核实。</p>
-<a href="presentations/03-final/report/第11组_会议纪要汇编_工作底稿_v0.1.docx">填写 Word 表</a>　<a href="presentations/03-final/report/第11组_会议纪要汇编_工作底稿_v0.1.pdf">查证提示 PDF</a>
+<div class="navtitle"><h2>项目与证据</h2><small>按任务查找原件</small></div>
+<dl>
+<div><dt>旧稿与年度简报</dt><dd><a href="presentations/02-midterm/evidence/module-prices/report.pdf">归档原稿</a><a href="presentations/03-final/evidence/demo/brief.pdf">新简报</a></dd></div>
+<div><dt>2024 年典型价</dt><dd><a href="presentations/02-midterm/ppt/media/pvps-2024-table6.png">查原表</a><a href="presentations/03-final/evidence/demo/approved-revision.json">引用对照</a></dd></div>
+<div><dt>真实运行记录</dt><dd><a href="验收证据.html">逐项查证</a><a href="presentations/03-final/evidence/tests/observations.json">验收数据</a></dd></div>
+<div><dt>项目归档</dt><dd><a href="presentations/01-opening/report/第11组_项目计划书.pdf">开题计划书</a><a href="presentations/02-midterm/report/第11组_系统设计报告_v1.2.pdf">中期设计</a></dd></div>
+<div><dt>现场准备</dt><dd><a href="team/终期交付路线.md">六人分工</a><a href="presentations/03-final/video/第11组_项目展示_v1.1.mp4">实录 MP4</a></dd></div>
+</dl>
 </section>
+</div>
 </main>
-<h2>在本机体验</h2>
-<p>完整解压后，在本页所在目录打开终端。只演示离线价格简报，在本组的 Mac 上可直接运行以下命令。导出 PDF 需要 Typst。</p>
-<pre>python3 -B -S code/run.py --port 8765</pre>
-<p>打开<a href="http://127.0.0.1:8765/">本机工作台</a>，点击“制作离线价格简报”。选典型价和三个年度，核对原稿后导出 PDF。离线演示无需密钥。</p>
-<details><summary>安装完整功能所需的 Python 3.12 依赖</summary>
-<p>如已启动演示，请先在终端按 Ctrl+C 停止。以下为 macOS 和 Linux 命令，首次安装依赖需要联网。自定义讨论与写作还要配置模型。</p>
-<pre>python3.12 -m venv .venv
-.venv/bin/python -m pip install -r code/requirements-midterm.txt
-.venv/bin/python code/run.py --port 8765</pre>
-</details>
-<footer><a href="presentations/03-final/README.md">演示步骤与提交清单</a>　<a href="README.md">完整运行说明</a>　<a href="docs/code-guide.md">实现与故障处理</a>　<a href="VERSION.txt">版本记录</a></footer>
+<footer><span>程文博 主讲　·　终期材料 v1.1　·　实录配有合成旁白和简体中文字幕</span><span><a href="README.md">完整运行说明</a><a href="VERSION.txt">版本</a><a href="SHA256SUMS.txt">文件校验</a></span></footer>
+<script>
+const film=document.getElementById('demo');
+for(const button of document.querySelectorAll('[data-start]')){
+  button.onclick=()=>{
+    film.currentTime=Number(button.dataset.start);
+    film.play().catch(()=>{film.controls=true});
+  }
+}
+</script>
+</body>
 </html>

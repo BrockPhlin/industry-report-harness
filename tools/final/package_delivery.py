@@ -11,11 +11,16 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote
 from zipfile import ZIP_DEFLATED, ZipFile
 
+if __package__:
+    from .evidence_index import page as evidence_page
+else:
+    from evidence_index import page as evidence_page
+
 ROOT = Path(__file__).resolve().parents[2]
-INCLUDE = ["README.md", "code", "docs", "assets", "presentations", "team", "tools",
+INCLUDE = ["README.md", "启动光伏研究室.command", "code", "docs", "assets", "presentations", "team", "tools",
            "materials/references/*.md", "materials/references/output-report-targets.json",
            "materials/*.csv"]
-NAME = "第11组_终期交付候选_v1.0"
+NAME = "第11组_终期成果_v1.1"
 
 
 class CheckLinks(HTMLParser):
@@ -25,9 +30,41 @@ class CheckLinks(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for name, relative in attrs:
-            if name in {"href", "src", "poster"} and not relative.startswith(("http://127.0.0.1:", "data:text/vtt;")):
-                if not (self.folder / relative).is_file():
+            if name in {"href", "src", "poster"} and not relative.startswith(("http://127.0.0.1:", "https://", "data:text/vtt;")):
+                if relative != "SHA256SUMS.txt" and not (self.folder / relative).is_file():
                     raise FileNotFoundError(relative)
+
+
+def navigation(snapshot):
+    stage = snapshot / "presentations/03-final"
+    templates = snapshot / "tools/final"
+    # Local file pages cannot reliably load sibling WebVTT tracks in Chromium.
+    page = (templates / "navigation.html").read_text(encoding="utf-8")
+    captions = (stage / "video/旁白.vtt").read_text(encoding="utf-8")
+    chapters = json.loads((stage / "video/chapters.json").read_text(encoding="utf-8"))
+    stamps = []
+    for i, label in [(2, "查原表"), (3, "改问月价"), (7, "试算一分"), (8, "确认导出")]:
+        start = chapters["markers"][i]["start"]
+        m, s = divmod(int(start), 60)
+        stamps.append(f'<button data-start="{start:.2f}"><span>{m:02d}:{s:02d}</span>{label}</button>')
+    html = page.replace("__SUBTITLES__", quote(captions)).replace("__CHAPTERS__", "".join(stamps))
+    (snapshot / "index.html").write_text(html, encoding="utf-8")
+    # Keep this small enough to move to a phone or second screen by itself.
+    slides = json.loads((stage / "ppt/slides.json").read_text(encoding="utf-8"))["slides"]
+    questions = []
+    for part in (stage / "ppt/答辩问答.md").read_text(encoding="utf-8").split("<!-- pagebreak -->"):
+        for entry in part.strip().split("\n## ")[1:]:
+            q, a, hint = entry.strip().split("\n\n")
+            questions.append([q, a, hint.removeprefix("> ")])
+    contents = {"slides": [{k: s[k] for k in ["title", "cue", "speech", "seconds"]} for s in slides],
+                "questions": questions}
+    model = json.dumps(contents, ensure_ascii=False).replace("<", r"\u003c")
+    timer = (templates / "presenter.html").read_text(encoding="utf-8").replace("__REHEARSAL__", model)
+    (snapshot / "演讲提词.html").write_text(timer, encoding="utf-8")
+    evidence = evidence_page(snapshot)
+    (snapshot / "验收证据.html").write_text(evidence, encoding="utf-8")
+    CheckLinks(snapshot).feed(evidence)
+    CheckLinks(snapshot).feed(html)
 
 
 def package(destination):
@@ -42,6 +79,7 @@ def package(destination):
                     ".sqlite", ".sqlite3", ".pem", ".key", ".log", ".pyc"}:
                     raise ValueError(f"请检查打包范围 {entry}")
             source.extractall(snapshot)
+        (snapshot / "启动光伏研究室.command").chmod(0o755)
         subprocess.run([sys.executable, "-B", "-S", "tools/check_package.py"], cwd=snapshot, check=True)
         stamp = subprocess.check_output([sys.executable, "-B", "-S", "-c",
             "from tools.final.verify_delivery import source_stamp; print(source_stamp())"],
@@ -49,15 +87,12 @@ def package(destination):
         run = json.loads((snapshot / "presentations/03-final/evidence/tests/observations.json").read_text(encoding="utf-8"))
         if stamp != run["code_sha256"]:
             raise ValueError("程序与验收记录不匹配，请核对代码版本和样稿。")
-        index = snapshot / "index.html"
-        # Local file pages cannot reliably load sibling WebVTT tracks in Chromium.
-        page = (snapshot / "tools/final/navigation.html").read_text(encoding="utf-8")
-        captions = (snapshot / "presentations/03-final/video/旁白.vtt").read_text(encoding="utf-8")
-        index.write_text(page.replace("__SUBTITLES__", quote(captions)), encoding="utf-8")
         (snapshot / "VERSION.txt").write_text(
             f"材料提交 {revision}\n应用提交 {run['candidate_commit']}\n应用与样稿指纹 {stamp}\n", encoding="utf-8")
-        CheckLinks(snapshot).feed(index.read_text(encoding="utf-8"))
+        navigation(snapshot)
         files = sorted(p for p in snapshot.rglob("*") if p.is_file())
+        if any(p.suffix in {".key", ".pem", ".log", ".pyc"} or p.name == ".env" for p in files):
+            raise ValueError("打包目录含运行时配置或临时文件。")
         paths = [p.relative_to(snapshot).as_posix() for p in files]
         manifest = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {path}\n" for p,path in zip(files, paths))
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -66,6 +101,7 @@ def package(destination):
                 output.write(item, NAME + "/" + path)
             output.writestr(NAME + "/SHA256SUMS.txt", manifest)
         with ZipFile(destination) as z:
+            assert z.getinfo(NAME + "/启动光伏研究室.command").external_attr >> 16 & 0o111
             error = z.testzip()
             if error:
                 raise ValueError(error)
