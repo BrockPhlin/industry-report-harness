@@ -124,4 +124,13 @@ def compare_with_parent(research, key):
             raise ValueError("invalid report evidence")
     except (OSError, ValueError, KeyError, TypeError):
         raise AppError("本稿的正文或证据记录不完整，暂时无法对照。", 409, "invalid_current_report") from None
-    return compare_reports(research.store, original, current)
+    comparison = compare_reports(research.store, original, current)
+    if spec.get("workflow") == "price_brief":
+        from .price_brief import brief_uses
+        uses = brief_uses(current)
+        for item in comparison["items"]:
+            if len(item["after"]) == 1 and len(item["after"][0]["refs"]) == 1:
+                ref = item["after"][0]["refs"][0]
+                if ref in uses:
+                    item["uses"] = uses[ref]
+    return comparison

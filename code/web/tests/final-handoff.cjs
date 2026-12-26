@@ -32,10 +32,38 @@ async function exercise(browser, width) {
     await capture("sample");
     await byName("2024 年典型价 0.70 元/W 的来源 [E5]").first().click();
     assert.match(await page.locator("#dialog").innerText(),/第13页.*表6/);
+    await page.locator(".source-extract img").waitFor();
+    await page.locator(".source-extract img").evaluate(img=>img.decode());
+    assert.match(await page.locator(".source-selected").innerText(), /典型价\s*0\.70/);
     await capture("reference");
+    const refusedPreview = await page.evaluate(async () => {
+      const original = state.row.evidence.find(e=>e.ref==="E5");
+      const rejected = [];
+      for (const change of [{digest:"changed"}, {locator:"另一页"}, {raw_series:[[2024,"0.71"]]}]) {
+        const root = document.createElement("div");
+        document.body.append(root);
+        try {
+          await showPriceTable(root, {...original, ...change});
+          rejected.push(!root.children.length);
+        } finally {root.remove();}
+      }
+      return rejected;
+    });
+    assert.deepEqual(refusedPreview,[true,true,true]);
     await page.locator("#dismiss").click();
     await byName("制作离线价格简报").click();
     const go = byName("确认并生成简报");
+    await page.locator(".price-brief button:enabled").waitFor();
+    const topic = name => page.getByRole("radio", {name,exact:true});
+    await topic("逐月走势").check();
+    await page.locator(".scope-reply").filter({hasText:"逐月报价"}).waitFor();
+    assert.ok(await go.isDisabled());
+    assert.ok(await page.locator(".price-brief input[name=years]").first().isHidden());
+    await capture("monthly");
+    await topic("成交加权均价").check();
+    await page.locator(".scope-reply").filter({hasText:"成交量"}).waitFor();
+    assert.ok(await go.isDisabled());
+    await topic("年度价格").check();
     await page.locator(".price-brief button:enabled").waitFor();
     await page.getByRole("radio",{name:"最高价"}).check();
     assert.match(await page.locator(".price-brief").innerText(), /1.80 元\/W/);
@@ -61,7 +89,7 @@ async function exercise(browser, width) {
     await page.getByLabel("筛选对照结果").selectOption("retained");
     const retained = page.locator(".revision-item");
     assert.equal(await retained.count(),3);
-    const pair = retained.filter({hasText:"2024 年"});
+    const pair = retained.filter({has:page.locator("summary").filter({hasText:"2024 年"})});
     await pair.locator("summary").click();
     const details = await pair.innerText();
     assert.match(details,/E5/);
@@ -72,10 +100,20 @@ async function exercise(browser, width) {
     assert.match(await pair.getByRole("link").first().getAttribute("href"), /#page=13/);
     assert.ok(await pair.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
     await capture("revision");
+    const trial = pair.getByRole("checkbox");
+    await trial.check();
+    assert.match(await pair.innerText(), /-0\.30 → -0\.29/);
+    assert.match(await pair.innerText(), /-0\.01 → -0\.02/);
+    assert.match(await pair.innerText(), /0\.70 → 0\.71/);
+    await capture("impact");
     const download = page.waitForEvent("download");
     await byName("下载对照 JSON").click();
     const comparison = JSON.parse(await fs.readFile(await (await download).path(),"utf8"));
     assert.equal(comparison.counts.removed,6);
+    const used = comparison.items.find(item=>item.year===2024 && item.status==="retained").uses;
+    const actualDeltas = used.changes.map(item=>item.delta);
+    assert.deepEqual(actualDeltas,["-0.30","-0.01"]);
+    assert.ok(used.sentences.every(sentence=>row.markdown.includes(sentence)));
     assert.equal(comparison.counts.retained,3);
     const attachment = await page.request.get(route + "/revision.json");
     assert.match(attachment.headers()["content-disposition"], /report-revision\.json/);
@@ -94,6 +132,10 @@ async function exercise(browser, width) {
     await page.reload();
     await pdf.waitFor();
     await page.locator("#compare-revision").click();
+    await page.getByLabel("筛选对照结果").selectOption("retained");
+    await pair.locator("summary").click();
+    assert.ok(!await trial.isChecked());
+    assert.match(await pair.innerText(), /0\.70 − 1\.00 = -0\.30/);
     await page.getByLabel("筛选对照结果").selectOption("removed");
     assert.equal(await page.locator(".revision-item").count(),6);
     await page.getByRole("link", {name:"打开原稿"}).click();
@@ -101,7 +143,7 @@ async function exercise(browser, width) {
     assert.equal(new URL(page.url()).hash, "#sample-price");
     assert.deepEqual(await hashes(),before);
     assert.deepEqual(failures,[]);
-    console.log(JSON.stringify({width,id,retained:3,removed:6,source:"E5",current:"E2",pdfBytes:content.length}));
+    console.log(JSON.stringify({width,id,rejectedTablePreviews:refusedPreview.length,scopeBlocked:["monthly","weighted"],actualDeltas,trialDeltas:["-0.29","-0.02"],retained:3,removed:6,source:"E5",current:"E2",pdfBytes:content.length}));
   } finally {await page.close();}
 }
 

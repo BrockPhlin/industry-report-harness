@@ -120,6 +120,14 @@ def verify_briefs(fetch, table, report, trace, pdf):
         data = dict(years=[2024, 2025], column="typical", confirm=True)
         fetch("price-briefs", {**data, **change}, expected=400)
     assert not fetch("research")
+    unavailable = {}
+    for frequency in ("monthly", "weighted"):
+        data = dict(years=years, column="typical", frequency=frequency, confirm=True)
+        reply = fetch("price-briefs/scope", data)
+        assert not reply["allowed"]
+        rejected = fetch("price-briefs", data, expected=409)
+        assert rejected["error"]["code"] == "unsupported_price_scope" and not fetch("research")
+        unavailable[frequency] = dict(reply=reply, write_status=409)
     for length in (2, 3):
         for subset in combinations(years, length):
             for column_index, column in enumerate(("min", "typical", "max")):
@@ -133,7 +141,15 @@ def verify_briefs(fetch, table, report, trace, pdf):
                 assert len(diff["items"]) == 9
                 actual = {item["year"]:item["after"][0]["value"] for item in retained}
                 assert actual == {year:table[year - 2023][column_index] for year in subset}
-                cases.append(dict(years=subset, column=column, values=actual, counts=diff["counts"]))
+                dependencies = {item["year"]: item["uses"]["changes"] for item in retained}
+                for year, changes in dependencies.items():
+                    assert [(c["start"], c["end"]) for c in changes] == [
+                        (a,b) for a,b in zip(subset, subset[1:]) if year in (a,b)]
+                    assert all(int(round(float(c["delta"]) * 100)) ==
+                               int(actual[c["end"]].replace(".", "")) - int(actual[c["start"]].replace(".", ""))
+                               for c in changes)
+                cases.append(dict(years=subset, column=column, values=actual, counts=diff["counts"],
+                                  dependencies=dependencies))
                 if column == "typical" and length == 3:
                     fetch(route + "pdf", expected=409)
                     approved = fetch(route + "approve", dict(confirm=True))
@@ -151,12 +167,12 @@ def verify_briefs(fetch, table, report, trace, pdf):
     assert report == fetch(sample + "markdown", binary=True)
     assert pdf == fetch(sample + "pdf", binary=True)
     assert trace == fetch(sample + "evidence.json")
-    return dict(matrix=cases, price_2024=aliases, archive_unchanged=True, invalid_400=invalid)
+    return dict(matrix=cases, price_2024=aliases, scope_blocks=unavailable, archive_unchanged=True, invalid_400=invalid)
 
 
 def source_stamp():
     """Hash the distributed code and sample files, excluding user state and local options."""
-    paths = ["code/run.py", "code/pv_brief.py", "code/requirements-midterm.txt",
+    paths = ["code/run.py", "code/demo.py", "启动光伏研究室.command", "presentations/02-midterm/ppt/media/pvps-2024-table6.png", "code/pv_brief.py", "code/requirements-midterm.txt",
              "tools/evaluate_research_review.py", "tools/final/verify_delivery.py"]
     for name in ("code/report_app", "code/templates", "code/web", "code/examples", "code/data",
                  "code/tests", "code/tests_midterm", "presentations/02-midterm/evidence/module-prices"):

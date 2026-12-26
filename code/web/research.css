@@ -647,3 +647,36 @@ dialog::backdrop {background:#20232952;}
   .revision-toolbar select {flex:1 0 100%;}
   .revision-list {max-height:43dvh;}
 }
+
+/* Keep the preflight question and evidence in the same reading order on mobile. */
+#dialog:has(.price-brief) {width:min(595px,95vw);}
+.price-brief {gap:13px;}
+.price-brief .scope-choice label {flex:1; justify-content:center; padding:10px 5px; font-size:14px;}
+.scope-reply {background:#f0f6f6; border-radius:12px; padding:12px 15px; display:grid; gap:4px; font-size:14px;}
+.scope-reply b {color:var(--accent);}
+.scope-reply[data-blocked=true] {background:#fff6e7;}
+.scope-reply[data-blocked=true] b {color:var(--amber);}
+.price-uses {border-top:1px solid var(--rule); padding-top:9px; line-height:1.65;}
+.price-uses strong {display:block; color:var(--accent); font-size:14px; margin-bottom:4px;}
+.price-uses > div {overflow-wrap:anywhere;}
+.price-changes {font-variant-numeric:tabular-nums; margin:8px 0; display:flex; flex-wrap:wrap; gap:6px 20px;}
+.price-changes > div {display:flex; flex-wrap:wrap; gap:2px 12px;}
+.price-uses label {display:flex; align-items:center; gap:6px; cursor:pointer;}
+.price-uses input {margin:0; accent-color:var(--accent);}
+.price-uses small {margin-top:3px;}
+@media (max-width:530px) {
+  .price-brief .scope-choice label {font-size:12px; padding:9px 3px; gap:3px;}
+  .price-brief input {width:13px; height:13px;}
+  .price-brief .scope-choice {gap:4px;}
+  #dialog:has(.price-brief) {padding:14px; max-height:92dvh;}
+  .price-uses label {align-items:baseline;}
+}
+
+#dialog:has(.source-prices) {width:min(715px,95vw);}
+.source-extract img {width:100%; display:block;}
+.source-extract small {color:var(--muted); font-size:13px;}
+.source-prices {display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:5px 0 12px;}
+.source-prices > div {display:grid; gap:3px; padding:9px; border-radius:9px; background:#f4f6f9;}
+.source-prices .source-selected {color:var(--accent); background:#e9f1ff;}
+.source-prices .source-selected small {color:inherit;}
+.source-prices b {font-size:clamp(12px, 3.6vw, 17px); font-variant-numeric:tabular-nums;}

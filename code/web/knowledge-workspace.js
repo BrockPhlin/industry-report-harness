@@ -2,7 +2,18 @@
 
 function priceBriefDialog() {
   const form = element("form", undefined, "price-brief");
-  const intro = element("p", "沿用样稿引用的 IEA PVPS 中国年度调查。选择同一列，比较至少两个年度。");
+  const scope = element("fieldset", undefined, "scope-choice");
+  scope.append(element("legend", "这次想查什么？"));
+  for (const [value, label] of [["annual","年度价格"], ["monthly","逐月走势"], ["weighted","成交加权均价"]]) {
+    const input = element("input");
+    Object.assign(input, {type:"radio", name:"frequency", value, checked:value==="annual"});
+    const option = element("label");
+    option.append(input, label);
+    scope.append(option);
+  }
+  const answer = element("div", undefined, "scope-reply");
+  answer.setAttribute("role", "status");
+  let allowed = false, generation = 0;
   const columns = element("fieldset");
   columns.append(element("legend", "标准晶硅组件价格"));
   for (const [value, label] of [["min","最低价"], ["typical","典型价"], ["max","最高价"]]) {
@@ -18,10 +29,34 @@ function priceBriefDialog() {
   status.setAttribute("role", "status");
   const create = element("button", "确认并生成简报", "action");
   create.disabled = true;
-  form.append(intro, columns, years, status, create);
+  form.append(scope, answer, columns, years, status, create);
   dialog("制作离线价格简报", form);
   const choices = new Map();
+  async function checkScope() {
+    const revision = ++generation;
+    const frequency = scope.querySelector("input:checked").value;
+    allowed = false;
+    create.disabled = true;
+    columns.hidden = years.hidden = status.hidden = true;
+    answer.removeAttribute("data-blocked");
+    answer.textContent = "正在核对 IEA PVPS 中国年度调查的资料范围…";
+    try {
+      const result = await requestJSON("/api/price-briefs/scope", {frequency});
+      if (revision !== generation || !form.isConnected) return;
+      allowed = result.allowed;
+      columns.hidden = years.hidden = status.hidden = !allowed;
+      answer.dataset.blocked = String(!allowed);
+      answer.replaceChildren(element("b", allowed ? "IEA PVPS 中国年度调查" : "现有年表无法回答"), element("span", result.message));
+      refresh();
+    } catch (error) {
+      if (revision === generation) answer.textContent = error.message;
+    }
+  }
   function refresh() {
+    if (!allowed || !choices.size) {
+      create.disabled = true;
+      return;
+    }
     const label = columns.querySelector("input:checked").parentElement.textContent;
     for (const [year, parts] of choices) {
       const item = parts.records.find(r=>r.metric==="标准晶硅组件年度"+label);
@@ -33,6 +68,9 @@ function priceBriefDialog() {
     status.textContent = count < 2 ? "请至少选择两个有数据的年份。" :
       "已选 "+count+" 个年度。生成后可与原稿对照，核对后导出 PDF。";
   }
+  scope.onchange = checkScope;
+  columns.onchange = years.onchange = refresh;
+  checkScope();
   requestJSON("/api/knowledge?report_id=sample-price").then(({items})=>{
     for (const year of [...new Set(items.map(item=>item.year))].sort()) {
       const input = element("input");
@@ -43,7 +81,7 @@ function priceBriefDialog() {
       years.append(choice);
       choices.set(year,{input, value, records:items.filter(r=>r.year===year)});
     }
-    form.onchange = refresh;
+    if (!choices.size) status.textContent = "原稿中没有可引用的价格。";
     refresh();
   }).catch(err=>{status.textContent=err.message;});
   form.onsubmit = async event => {
@@ -52,10 +90,10 @@ function priceBriefDialog() {
     const data = new FormData(form);
     const version = state.version;
     create.disabled = true;
-    columns.disabled = years.disabled = true;
+    scope.disabled = columns.disabled = years.disabled = true;
     try {
       const row = await requestJSON("/api/price-briefs", {
-        years:data.getAll("years").map(Number), column:data.get("column"), confirm:true
+        frequency:data.get("frequency"), years:data.getAll("years").map(Number), column:data.get("column"), confirm:true
       });
       if (form.isConnected && $("dialog").open && state.version===version) {
         $("dialog").close();
@@ -64,7 +102,7 @@ function priceBriefDialog() {
       await historyList();
     } catch (error) {
       status.textContent = error.message;
-      columns.disabled = years.disabled = create.disabled = false;
+      scope.disabled = columns.disabled = years.disabled = create.disabled = false;
     }
   };
 }

@@ -17,6 +17,47 @@ function revisionValues(points, side) {
   return cell;
 }
 
+function priceUses(item) {
+  const uses = element("section", undefined, "price-uses");
+  const {changes, sentences} = item.uses;
+  uses.append(element("strong", "这条价格用在了哪里？"));
+  for (const sentence of sentences) uses.append(element("div", sentence));
+  const calculations = element("div", undefined, "price-changes");
+  const fen = text => Number(text.replace(".", ""));
+  const redraw = trial => {
+    calculations.replaceChildren();
+    for (const change of changes) {
+      const before = trial && change.start === item.year;
+      const after = trial && change.end === item.year;
+      const line = element("div");
+      line.append(element("span", change.start+" → "+change.end));
+      if (trial) {
+        // Frozen prices have exactly two decimals. Use integer fen for the counterfactual.
+        const value = (fen(change.after) + Number(after) - fen(change.before) - Number(before)) / 100;
+        line.append(element("b", change.delta+" → "+(value >= 0 ? "+" : "")+value.toFixed(2)+" 元/W"));
+      } else {
+        line.append(element("b", change.after+" − "+change.before+" = "+change.delta+" 元/W"));
+      }
+      calculations.append(line);
+    }
+  };
+  const trial = element("input");
+  trial.type = "checkbox";
+  const label = element("label");
+  label.append(trial, "试算这条价格上调 0.01 元/W 的影响");
+  const note = element("small", "仅在此处试算，不修改来源、报告和下载文件。");
+  note.setAttribute("role", "status");
+  const original = item.after[0].value;
+  const noteText = note.textContent;
+  trial.onchange = () => {
+    redraw(trial.checked);
+    note.textContent = (trial.checked ? "假设 "+item.year+" 年 "+original+" → "+((fen(original)+1)/100).toFixed(2)+" 元/W。" : "") + noteText;
+  };
+  redraw(false);
+  uses.append(calculations, label, note);
+  return uses;
+}
+
 function revisionItem(item) {
   const row = element("details", undefined, "revision-item");
   row.dataset.status = item.status;
@@ -46,6 +87,7 @@ function revisionItem(item) {
       detail.append(source);
     }
   }
+  if (item.uses?.changes?.length) detail.append(priceUses(item));
   row.append(detail);
   row.ontoggle = () => {
     if (!row.open || !row.isConnected) return;

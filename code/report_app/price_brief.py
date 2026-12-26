@@ -3,6 +3,7 @@ from contextlib import closing
 from decimal import Decimal
 import json
 from pathlib import Path
+import re
 from shutil import rmtree
 from tempfile import TemporaryDirectory
 from uuid import uuid4
@@ -10,6 +11,51 @@ from uuid import uuid4
 from . import knowledge, long_report, module_prices
 from .errors import AppError
 from .store import now
+
+
+def check_price_scope(data):
+    """Preflight and write share a fixed offline vocabulary. Free-form discussion stays in Research."""
+    frequency = data.get("frequency", "annual")
+    questions = {
+        "annual": ("比较年度价格", "每年选同一列。可以比较最低价、典型价或最高价。"),
+        "monthly": ("逐月走势", "三张年表没有逐月报价。请补充按月记录的同类组件价格，或改为比较年度价格。"),
+        "weighted": ("成交加权均价", "原表没有每笔成交量，无法算出成交加权均价。请补充成交量和成交价，或改为比较年度价格。"),
+    }
+    if not isinstance(frequency, str) or frequency not in questions:
+        raise AppError("请从年度价格、逐月走势和成交加权均价中选择。")
+    question, message = questions[frequency]
+    gap = module_prices.discussion_price_gap(question, ["module_prices"])
+    return dict(frequency=frequency, allowed=frequency == "annual" and not gap, message=message,
+                scope=question)
+
+
+def brief_uses(current):
+    """Map actual citations and adjacent calculations in a frozen price brief.
+
+    Only annotate the generator's known year/price/difference schema. Never infer
+    a dependency from a repeated digit or match an unrelated line by value.
+    """
+    rows = sorted((source["raw_series"][0][0], source["raw_series"][0][1], source["ref"])
+                  for source in current["evidence"] if len(source.get("raw_series") or []) == 1)
+    if len(rows) != len(current["evidence"]) or not 2 <= len(rows) <= 3:
+        return {}
+    lines = current["markdown"].splitlines()
+    uses = {}
+    for i, (year, value, ref) in enumerate(rows):
+        if not re.fullmatch(r"[0-9]+[.][0-9]{2}", str(value)) or ref in uses:
+            return {}
+        sentences = [line.strip() for line in lines if not line.lstrip().startswith(("#", "|", "表", "["))
+                     and f"[{ref}]" in line]
+        uses[ref] = dict(sentences=sentences, changes=[])
+        delta = "—" if i == 0 else f"{Decimal(value) - Decimal(rows[i-1][1]):+.2f}"
+        if f"| {year} | {value} | {delta} |" not in lines:
+            return {}
+        if i:
+            old, previous, previous_ref = rows[i-1]
+            change = dict(start=old, end=year, before=previous, after=value, delta=delta)
+            for related in (previous_ref, ref):
+                uses[related]["changes"].append(change)
+    return uses
 
 
 def _observations(research, years, metric):
@@ -75,6 +121,9 @@ def _brief(plan, evidence, metric):
 
 
 def create_price_brief(research, data):
+    scope = check_price_scope(data)
+    if not scope["allowed"]:
+        raise AppError(scope["message"], 409, "unsupported_price_scope")
     years = data.get("years")
     column = data.get("column")
     allowed = {table.year for table in module_prices.TABLES.values()}

@@ -57,3 +57,38 @@ class PriceBriefTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(AppError):
                 price_brief.create_price_brief(self.app, dict(self.request, **change))
         self.assertEqual(self.app.rows(), [])
+
+    def test_unsupported_requests_are_rejected_at_write_time(self):
+        self.assertTrue(price_brief.check_price_scope({})["allowed"])
+        for kind, gap in [("monthly", "逐月报价"), ("weighted", "成交量")]:
+            with self.subTest(frequency=kind):
+                data = dict(self.request, frequency=kind)
+                answer = price_brief.check_price_scope(data)
+                self.assertFalse(answer["allowed"])
+                self.assertIn(gap, answer["message"])
+                with self.assertRaises(AppError) as caught:
+                    price_brief.create_price_brief(self.app, data)
+                self.assertEqual(caught.exception.code, "unsupported_price_scope")
+        for invalid in (None, True, [], "arbitrary"):
+            with self.assertRaises(AppError):
+                price_brief.create_price_brief(self.app, dict(self.request, frequency=invalid))
+        self.assertEqual(self.app.rows(), [])
+
+    def test_two_adjacent_differences_have_one_price_in_common(self):
+        row = price_brief.create_price_brief(self.app, self.request)
+        comparison = compare_with_parent(self.app, row["id"])
+        self.assertTrue(all("uses" not in item for item in comparison["items"] if not item["after"]))
+        retained = {item["year"]:item["uses"] for item in comparison["items"] if item["after"]}
+        self.assertEqual([len(retained[y]["changes"]) for y in (2023, 2024, 2025)], [1, 2, 1])
+        self.assertEqual([r["delta"] for r in retained[2024]["changes"]], ["-0.30", "-0.01"])
+        self.assertIn("0.70 元/W。 [E2]", retained[2024]["sentences"][1])
+        self.assertTrue(all(s in row["markdown"] for s in retained[2024]["sentences"]))
+
+    def test_uses_follow_selected_rows_and_skip_inconsistent_tables(self):
+        row = price_brief.create_price_brief(self.app, dict(self.request, years=[2023, 2025]))
+        used = price_brief.brief_uses(row)
+        self.assertEqual(used["E1"]["changes"], used["E2"]["changes"])
+        self.assertEqual(used["E2"]["changes"][0]["start"], 2023)
+        self.assertEqual(used["E2"]["changes"][0]["delta"], "-0.31")
+        row["markdown"] = row["markdown"].replace("-0.31", "-0.32")
+        self.assertEqual(price_brief.brief_uses(row), {})

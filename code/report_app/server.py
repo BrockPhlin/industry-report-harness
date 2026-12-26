@@ -91,6 +91,18 @@ def make_server(service, host="127.0.0.1", port=8000):
                         return self.respond(200, knowledge.list_units(research, params.get("q",[""])[0],
                                                                       params.get("report_id",[""])[0],
                                                                       params.get("task_id",[""])[0]))
+                    if path == PRICE_SAMPLE + "/tables":
+                        from .module_prices import PREFIX, TABLES
+                        tables = [dict(url=table.url, year=table.year, digest=table.digest, locator=table.locator,
+                                       columns=[dict(metric=metric, label=metric.removeprefix(PREFIX), value=value)
+                                                for _, _, metric, _, value in table.observations])
+                                  for table in TABLES.values()]
+                        return self.respond(200, tables)
+                    if path == PRICE_SAMPLE + "/table-2024.png":
+                        snippet = SAMPLE_DIR.parent / "ppt/media/pvps-2024-table6.png"
+                        if not snippet.is_file():
+                            raise AppError("未附带此版本的原表截图。", 404)
+                        return self.respond(200, snippet.read_bytes(), "image/png")
                     if path == PRICE_SAMPLE + "/scope":
                         preset = WEB.parent / "examples/module-price-scope.json"
                         return self.respond(200, json.loads(preset.read_bytes()))
@@ -188,7 +200,7 @@ def make_server(service, host="127.0.0.1", port=8000):
                         name, kind = static[path]
                         return self.respond(200, (WEB / name).read_bytes(), kind + "; charset=utf-8")
                     raise AppError("页面或接口不存在", 404, "not_found")
-                if path not in {"/api/research", "/api/comparisons", "/api/price-briefs"} and not (task and task[2] in ("approve", "ask", "retry", "plan", "write", "edit", "scope", "knowledge")):
+                if path not in {"/api/research", "/api/comparisons", "/api/price-briefs", "/api/price-briefs/scope"} and not (task and task[2] in ("approve", "ask", "retry", "plan", "write", "edit", "scope", "knowledge")):
                     raise AppError("接口不存在", 404, "not_found")
                 if self.headers.get_content_type() != "application/json":
                     raise AppError("请求须为application/json", 415)
@@ -205,6 +217,9 @@ def make_server(service, host="127.0.0.1", port=8000):
                     raise AppError("请求不是完整有效的UTF-8 JSON") from None
                 if not isinstance(data, dict):
                     raise AppError("请求JSON必须为对象")
+                if path == "/api/price-briefs/scope":
+                    from .price_brief import check_price_scope
+                    return self.respond(200, check_price_scope(data))
                 if path == "/api/price-briefs":
                     from .price_brief import create_price_brief
                     return self.respond(201, create_price_brief(research, data))

@@ -303,11 +303,43 @@ function showFixtureSource(source, metricLine) {
   }
   dialog(source.id + " · 核对来源", section);
 }
+async function showPriceTable(area, source) {
+  // Never attach a newer extract to an older observation merely because its year matches.
+  if (source.publisher !== "IEA PVPS" || source.region !== "China" || source.unit !== "元/W" ||
+      source.raw_series?.length !== 1) return;
+  const [year, price] = source.raw_series[0];
+  let tables;
+  try {
+    tables = await requestJSON("/api/samples/module-prices/tables");
+  } catch { return; } // The archived citation is useful even when the optional extract is missing.
+  if (!area.isConnected) return;
+  const table = tables.find(t=>t.year === year && t.digest === source.digest &&
+    t.url === (source.data_url || source.url) && source.locator?.startsWith(t.locator+" · "));
+  if (!table?.columns.some(col=>col.metric === source.metric && col.value === price)) return;
+  const cells = element("div", undefined, "source-prices");
+  for (const {label,metric,value} of table.columns) {
+    const part = element("div");
+    if (source.metric === metric) part.className = "source-selected";
+    part.append(element("small",label), element("b",value+" 元/W"));
+    cells.append(part);
+  }
+  area.append(element("small", year+" 年同表摘录 · 蓝色标明本次引用的价格"), cells);
+  if (year === 2024 && source.digest === "7eb8ca73b827ab6bc6ed368cb28554c29b44083d266f1aeb50b5f90dbe43942a") {
+    const img = element("img");
+    img.alt = "IEA PVPS 2024 年中国调查表 6 原图，从左到右为年份、最低价、最高价和典型价。";
+    img.src = "/api/samples/module-prices/table-2024.png";
+    img.onerror = () => img.remove();
+    area.append(img);
+  }
+}
+
 function showEvidence(source) {
   const meta = [source.publisher, source.fetched && "采集于 " + source.fetched.slice(0,10),
     source.digest && "快照 " + source.digest.slice(0,10)].filter(Boolean);
+  const prices = element("div", undefined, "source-extract");
   dialog(source.ref+" · 数据出处", element("h3",source.title), element("p",source.locator),
-    element("blockquote",source.text), element("p",meta.join(" · "), "caption"), ...evidenceSourceLinks(source));
+    element("blockquote",source.text), prices, element("p",meta.join(" · "), "caption"), ...evidenceSourceLinks(source));
+  showPriceTable(prices, source);
 }
 // Only body and appendix citations count. Retrieved candidates and reading references stay separate.
 function citedEvidence(row) {
